@@ -30,6 +30,14 @@ On all 164 real MemoBench clips, Detail reached **0.73532 SSIM** and **19.693 dB
 
 Extract the Detail archive, install NumPy and OpenCV, then run `python demo.py` to generate a camera sweep. The v2 command below still runs the original model.
 
+## Parallax Fusion at 128 × 128
+
+[Download Fusion and the CPU demo](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-fusion.zip?download=true) · [Training and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_fusion) · [Paired scores](https://github.com/rizamohamedt/kinetic/blob/main/benchmark/parallax_fusion/scores.csv)
+
+Fusion combines camera corrections with a learned blend of image details at different depths. On the same 84 real MemoBench clips excluded from fitting, SSIM rose from 0.66049 for Align to **0.66645**. Fusion improved 56 clips. Excluding the supplied image, it scored 0.66228. Earlier experiments evaluated these clips, and scenes may overlap.
+
+Extract the ZIP, install NumPy and OpenCV and run `python demo.py` to render fusion.mp4. Supply your own 128 × 128 BGR image, camera path and intrinsics to `benchmark.parallax_fusion.model.predict`.
+
 ## Parallax Align at 128 × 128
 
 [Download Align and the CPU demo](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-align.zip?download=true) · [Training, scores and cross-validation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_align)
