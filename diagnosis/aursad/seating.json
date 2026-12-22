@@ -1,0 +1,344 @@
+{
+  "labels": [
+    "Normal",
+    "Damaged screw",
+    "Extra part",
+    "Missing screw"
+  ],
+  "cutoffs": {
+    "single": {
+      "Damaged screw": 0.96,
+      "Extra part": 0.6866666666666666,
+      "Missing screw": 0.41
+    },
+    "blend": {
+      "Damaged screw": 0.9266666666666667,
+      "Extra part": 0.645,
+      "Missing screw": 0.44666666666666666
+    }
+  },
+  "validation": {
+    "balanced": {
+      "correct": 1003,
+      "macro_f1": 0.8259227794597704,
+      "matrix": [
+        [
+          753,
+          33,
+          12,
+          5
+        ],
+        [
+          27,
+          63,
+          5,
+          2
+        ],
+        [
+          15,
+          1,
+          46,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          141
+        ]
+      ],
+      "faults_detected": 258,
+      "false_alarms": 50
+    },
+    "extra": {
+      "correct": 991,
+      "macro_f1": 0.8041610641931256,
+      "matrix": [
+        [
+          740,
+          29,
+          29,
+          5
+        ],
+        [
+          25,
+          59,
+          12,
+          1
+        ],
+        [
+          11,
+          0,
+          51,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          141
+        ]
+      ],
+      "faults_detected": 264,
+      "false_alarms": 63
+    },
+    "strict": {
+      "correct": 956,
+      "macro_f1": 0.5960002015623479,
+      "matrix": [
+        [
+          797,
+          0,
+          1,
+          5
+        ],
+        [
+          91,
+          4,
+          1,
+          1
+        ],
+        [
+          45,
+          0,
+          17,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          138
+        ]
+      ],
+      "faults_detected": 161,
+      "false_alarms": 6
+    },
+    "blend": {
+      "correct": 990,
+      "macro_f1": 0.8133710570215347,
+      "matrix": [
+        [
+          734,
+          44,
+          20,
+          5
+        ],
+        [
+          23,
+          65,
+          8,
+          1
+        ],
+        [
+          10,
+          2,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          141
+        ]
+      ],
+      "faults_detected": 267,
+      "false_alarms": 69
+    },
+    "blend_strict": {
+      "correct": 961,
+      "macro_f1": 0.6180207758906132,
+      "matrix": [
+        [
+          797,
+          1,
+          0,
+          5
+        ],
+        [
+          88,
+          8,
+          0,
+          1
+        ],
+        [
+          45,
+          0,
+          17,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          139
+        ]
+      ],
+      "faults_detected": 165,
+      "false_alarms": 6
+    }
+  },
+  "test": {
+    "balanced": {
+      "correct": 342,
+      "macro_f1": 0.8026489442922251,
+      "matrix": [
+        [
+          259,
+          4,
+          5,
+          2
+        ],
+        [
+          10,
+          22,
+          1,
+          1
+        ],
+        [
+          9,
+          2,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          49
+        ]
+      ],
+      "faults_detected": 87,
+      "false_alarms": 11
+    },
+    "extra": {
+      "correct": 340,
+      "macro_f1": 0.8119810985096545,
+      "matrix": [
+        [
+          253,
+          3,
+          12,
+          2
+        ],
+        [
+          9,
+          22,
+          2,
+          1
+        ],
+        [
+          6,
+          1,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          49
+        ]
+      ],
+      "faults_detected": 91,
+      "false_alarms": 17
+    },
+    "strict": {
+      "correct": 325,
+      "macro_f1": 0.6002754574697808,
+      "matrix": [
+        [
+          268,
+          0,
+          0,
+          2
+        ],
+        [
+          33,
+          0,
+          0,
+          1
+        ],
+        [
+          15,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          49
+        ]
+      ],
+      "faults_detected": 58,
+      "false_alarms": 2
+    },
+    "blend": {
+      "correct": 343,
+      "macro_f1": 0.8259925525262807,
+      "matrix": [
+        [
+          253,
+          4,
+          11,
+          2
+        ],
+        [
+          6,
+          26,
+          1,
+          1
+        ],
+        [
+          6,
+          2,
+          15,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          49
+        ]
+      ],
+      "faults_detected": 94,
+      "false_alarms": 17
+    },
+    "blend_strict": {
+      "correct": 325,
+      "macro_f1": 0.6119869143297526,
+      "matrix": [
+        [
+          268,
+          0,
+          0,
+          2
+        ],
+        [
+          32,
+          1,
+          0,
+          1
+        ],
+        [
+          15,
+          0,
+          8,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          48
+        ]
+      ],
+      "faults_detected": 58,
+      "false_alarms": 2
+    }
+  }
+}

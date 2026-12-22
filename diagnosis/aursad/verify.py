@@ -48,6 +48,16 @@ def main():
     summary = json.loads((ROOT / "contact.json").read_text())
     for name in ("contact", "aligned_alibi"):
         assert score(truth, np.array([r[name] for r in contact])) == summary[name]
+    modes = read("seating.csv")
+    assert [(r["episode"], r["truth"]) for r in modes] == [
+        (r["episode"], r["truth"]) for r in predictions
+    ]
+    metrics = json.loads((ROOT / "seating.json").read_text())
+    for name, expected in metrics["test"].items():
+        assert score(truth, np.array([r[name] for r in modes])) == expected
+        assert metrics["validation"][name]["false_alarms"] <= 6 or not name.endswith(
+            "strict"
+        )
     print("Verified", len(predictions), "held-out predictions")
 
 

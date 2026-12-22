@@ -1,0 +1,377 @@
+episode,truth,balanced,extra,strict,blend,blend_strict
+1029,Extra part,Normal,Normal,Normal,Normal,Normal
+1043,Extra part,Damaged screw,Extra part,Normal,Damaged screw,Normal
+1051,Extra part,Normal,Normal,Normal,Normal,Normal
+1059,Extra part,Extra part,Extra part,Extra part,Extra part,Extra part
+1067,Extra part,Normal,Extra part,Normal,Extra part,Normal
+1075,Extra part,Normal,Normal,Normal,Normal,Normal
+1077,Extra part,Normal,Normal,Normal,Normal,Normal
+1085,Extra part,Extra part,Extra part,Normal,Extra part,Normal
+1093,Extra part,Extra part,Extra part,Extra part,Extra part,Normal
+1101,Extra part,Normal,Normal,Normal,Normal,Normal
+1109,Extra part,Normal,Normal,Normal,Normal,Normal
+1137,Extra part,Extra part,Extra part,Extra part,Extra part,Extra part
+1145,Extra part,Extra part,Extra part,Extra part,Extra part,Extra part
+1575,Extra part,Extra part,Extra part,Extra part,Extra part,Extra part
+2160,Extra part,Extra part,Extra part,Normal,Extra part,Normal
+2218,Extra part,Extra part,Extra part,Normal,Extra part,Normal
+2224,Extra part,Extra part,Extra part,Extra part,Extra part,Extra part
+2228,Extra part,Extra part,Extra part,Extra part,Extra part,Extra part
+2270,Extra part,Normal,Extra part,Normal,Extra part,Normal
+2304,Extra part,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+2310,Extra part,Normal,Extra part,Normal,Extra part,Normal
+2322,Extra part,Extra part,Extra part,Extra part,Extra part,Extra part
+2336,Extra part,Extra part,Extra part,Normal,Extra part,Extra part
+3014,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3016,Damaged screw,Normal,Normal,Normal,Damaged screw,Normal
+3050,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3066,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3072,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3076,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3080,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3084,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3092,Damaged screw,Normal,Normal,Normal,Damaged screw,Normal
+3096,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3100,Damaged screw,Normal,Normal,Normal,Normal,Normal
+3104,Damaged screw,Normal,Normal,Normal,Damaged screw,Normal
+3108,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3112,Damaged screw,Normal,Normal,Normal,Damaged screw,Normal
+3116,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3120,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3230,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3234,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3238,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3242,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3246,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3250,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3252,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3262,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3272,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3280,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3290,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3300,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3310,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3320,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3330,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3340,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3350,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3360,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3370,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3380,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3390,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Normal
+3400,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3410,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3420,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3430,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3444,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3452,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3460,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3466,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3474,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3482,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3484,Normal,Normal,Normal,Normal,Normal,Normal
+3486,Normal,Normal,Normal,Normal,Normal,Normal
+3488,Normal,Normal,Normal,Normal,Normal,Normal
+3490,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3492,Normal,Normal,Normal,Normal,Normal,Normal
+3494,Normal,Normal,Normal,Normal,Normal,Normal
+3496,Normal,Normal,Normal,Normal,Normal,Normal
+3498,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3500,Normal,Normal,Normal,Normal,Normal,Normal
+3502,Normal,Normal,Normal,Normal,Normal,Normal
+3504,Normal,Normal,Normal,Normal,Normal,Normal
+3506,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3508,Normal,Normal,Extra part,Normal,Extra part,Normal
+3510,Normal,Normal,Normal,Normal,Normal,Normal
+3512,Normal,Normal,Normal,Normal,Normal,Normal
+3514,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3516,Normal,Normal,Normal,Normal,Normal,Normal
+3518,Normal,Normal,Normal,Normal,Normal,Normal
+3520,Normal,Normal,Normal,Normal,Normal,Normal
+3522,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3524,Normal,Normal,Normal,Normal,Normal,Normal
+3526,Normal,Normal,Normal,Normal,Normal,Normal
+3528,Normal,Normal,Normal,Normal,Normal,Normal
+3530,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3532,Normal,Normal,Normal,Normal,Normal,Normal
+3534,Normal,Normal,Normal,Normal,Normal,Normal
+3536,Normal,Normal,Normal,Normal,Normal,Normal
+3538,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3540,Normal,Normal,Normal,Normal,Normal,Normal
+3542,Normal,Normal,Normal,Normal,Normal,Normal
+3544,Normal,Normal,Normal,Normal,Normal,Normal
+3546,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3548,Normal,Normal,Normal,Normal,Normal,Normal
+3550,Normal,Normal,Normal,Normal,Normal,Normal
+3552,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3554,Damaged screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3556,Normal,Normal,Normal,Normal,Normal,Normal
+3558,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Damaged screw
+3560,Normal,Normal,Normal,Normal,Normal,Normal
+3562,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3564,Normal,Normal,Normal,Normal,Normal,Normal
+3566,Normal,Extra part,Extra part,Normal,Extra part,Normal
+3568,Normal,Normal,Normal,Normal,Normal,Normal
+3570,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3572,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3574,Normal,Normal,Normal,Normal,Normal,Normal
+3576,Normal,Normal,Normal,Normal,Normal,Normal
+3578,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3580,Normal,Normal,Normal,Normal,Normal,Normal
+3582,Normal,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3584,Normal,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3586,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3588,Normal,Normal,Normal,Normal,Normal,Normal
+3590,Damaged screw,Normal,Normal,Normal,Normal,Normal
+3592,Normal,Normal,Normal,Normal,Normal,Normal
+3594,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3596,Normal,Normal,Normal,Normal,Normal,Normal
+3598,Damaged screw,Extra part,Extra part,Normal,Extra part,Normal
+3600,Normal,Normal,Normal,Normal,Normal,Normal
+3602,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3604,Damaged screw,Normal,Extra part,Normal,Normal,Normal
+3606,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3608,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3610,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3612,Normal,Normal,Extra part,Normal,Extra part,Normal
+3614,Normal,Normal,Normal,Normal,Normal,Normal
+3616,Normal,Normal,Normal,Normal,Normal,Normal
+3618,Normal,Normal,Normal,Normal,Normal,Normal
+3620,Normal,Normal,Normal,Normal,Normal,Normal
+3622,Normal,Normal,Normal,Normal,Normal,Normal
+3624,Normal,Normal,Normal,Normal,Normal,Normal
+3626,Normal,Normal,Normal,Normal,Normal,Normal
+3628,Normal,Normal,Normal,Normal,Normal,Normal
+3630,Normal,Normal,Normal,Normal,Normal,Normal
+3632,Normal,Normal,Normal,Normal,Normal,Normal
+3634,Normal,Normal,Normal,Normal,Normal,Normal
+3636,Normal,Normal,Normal,Normal,Normal,Normal
+3638,Normal,Normal,Normal,Normal,Normal,Normal
+3640,Normal,Normal,Normal,Normal,Normal,Normal
+3642,Normal,Normal,Normal,Normal,Normal,Normal
+3644,Normal,Normal,Normal,Normal,Normal,Normal
+3646,Normal,Normal,Normal,Normal,Normal,Normal
+3648,Normal,Normal,Normal,Normal,Normal,Normal
+3650,Normal,Normal,Normal,Normal,Normal,Normal
+3652,Normal,Normal,Normal,Normal,Normal,Normal
+3654,Normal,Normal,Normal,Normal,Normal,Normal
+3656,Normal,Normal,Normal,Normal,Normal,Normal
+3658,Normal,Normal,Normal,Normal,Normal,Normal
+3660,Normal,Normal,Normal,Normal,Normal,Normal
+3662,Normal,Normal,Extra part,Normal,Extra part,Normal
+3664,Normal,Normal,Normal,Normal,Normal,Normal
+3666,Normal,Normal,Normal,Normal,Normal,Normal
+3668,Normal,Normal,Normal,Normal,Normal,Normal
+3670,Normal,Normal,Normal,Normal,Normal,Normal
+3672,Normal,Normal,Normal,Normal,Normal,Normal
+3674,Normal,Normal,Normal,Normal,Normal,Normal
+3676,Normal,Normal,Normal,Normal,Normal,Normal
+3678,Normal,Normal,Normal,Normal,Normal,Normal
+3680,Normal,Normal,Normal,Normal,Normal,Normal
+3682,Normal,Normal,Normal,Normal,Normal,Normal
+3684,Normal,Normal,Normal,Normal,Normal,Normal
+3686,Normal,Normal,Normal,Normal,Normal,Normal
+3688,Normal,Normal,Normal,Normal,Normal,Normal
+3690,Normal,Normal,Normal,Normal,Normal,Normal
+3692,Normal,Normal,Normal,Normal,Normal,Normal
+3694,Normal,Normal,Normal,Normal,Normal,Normal
+3696,Normal,Normal,Normal,Normal,Normal,Normal
+3698,Normal,Normal,Normal,Normal,Normal,Normal
+3700,Normal,Normal,Normal,Normal,Normal,Normal
+3702,Normal,Extra part,Extra part,Normal,Extra part,Normal
+3704,Normal,Normal,Normal,Normal,Normal,Normal
+3706,Normal,Normal,Normal,Normal,Normal,Normal
+3708,Normal,Normal,Normal,Normal,Normal,Normal
+3710,Normal,Normal,Normal,Normal,Normal,Normal
+3712,Normal,Normal,Normal,Normal,Normal,Normal
+3714,Normal,Normal,Normal,Normal,Normal,Normal
+3716,Normal,Normal,Normal,Normal,Normal,Normal
+3718,Normal,Normal,Normal,Normal,Normal,Normal
+3720,Normal,Normal,Normal,Normal,Normal,Normal
+3722,Normal,Normal,Normal,Normal,Normal,Normal
+3724,Normal,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3726,Normal,Normal,Normal,Normal,Normal,Normal
+3728,Normal,Normal,Normal,Normal,Normal,Normal
+3730,Normal,Normal,Normal,Normal,Normal,Normal
+3732,Normal,Normal,Normal,Normal,Normal,Normal
+3734,Normal,Normal,Normal,Normal,Normal,Normal
+3736,Normal,Normal,Normal,Normal,Normal,Normal
+3738,Normal,Extra part,Extra part,Normal,Extra part,Normal
+3740,Normal,Normal,Normal,Normal,Normal,Normal
+3742,Normal,Normal,Normal,Normal,Normal,Normal
+3744,Normal,Normal,Normal,Normal,Normal,Normal
+3746,Normal,Normal,Normal,Normal,Normal,Normal
+3748,Normal,Normal,Normal,Normal,Normal,Normal
+3750,Normal,Normal,Extra part,Normal,Extra part,Normal
+3752,Normal,Normal,Normal,Normal,Normal,Normal
+3754,Normal,Normal,Normal,Normal,Normal,Normal
+3756,Normal,Normal,Normal,Normal,Normal,Normal
+3758,Normal,Normal,Normal,Normal,Normal,Normal
+3760,Normal,Normal,Normal,Normal,Normal,Normal
+3762,Normal,Normal,Normal,Normal,Normal,Normal
+3764,Normal,Normal,Normal,Normal,Normal,Normal
+3766,Normal,Normal,Normal,Normal,Normal,Normal
+3768,Normal,Normal,Normal,Normal,Normal,Normal
+3770,Normal,Normal,Normal,Normal,Normal,Normal
+3772,Normal,Normal,Normal,Normal,Normal,Normal
+3774,Normal,Normal,Normal,Normal,Normal,Normal
+3776,Normal,Normal,Normal,Normal,Normal,Normal
+3778,Normal,Normal,Normal,Normal,Normal,Normal
+3780,Normal,Normal,Normal,Normal,Normal,Normal
+3782,Normal,Normal,Normal,Normal,Normal,Normal
+3784,Normal,Normal,Normal,Normal,Normal,Normal
+3786,Normal,Normal,Normal,Normal,Normal,Normal
+3788,Normal,Normal,Normal,Normal,Normal,Normal
+3790,Normal,Normal,Normal,Normal,Normal,Normal
+3792,Normal,Normal,Normal,Normal,Normal,Normal
+3794,Normal,Normal,Normal,Normal,Normal,Normal
+3796,Normal,Normal,Normal,Normal,Normal,Normal
+3798,Normal,Normal,Normal,Normal,Normal,Normal
+3800,Normal,Normal,Normal,Normal,Normal,Normal
+3802,Normal,Normal,Normal,Normal,Normal,Normal
+3804,Normal,Normal,Normal,Normal,Normal,Normal
+3806,Normal,Normal,Normal,Normal,Normal,Normal
+3808,Normal,Normal,Normal,Normal,Damaged screw,Normal
+3810,Normal,Normal,Normal,Normal,Normal,Normal
+3812,Normal,Normal,Normal,Normal,Normal,Normal
+3814,Normal,Normal,Normal,Normal,Normal,Normal
+3816,Normal,Normal,Normal,Normal,Normal,Normal
+3818,Normal,Normal,Normal,Normal,Normal,Normal
+3820,Normal,Normal,Normal,Normal,Normal,Normal
+3822,Normal,Normal,Normal,Normal,Normal,Normal
+3824,Normal,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+3826,Normal,Normal,Normal,Normal,Normal,Normal
+3828,Normal,Normal,Normal,Normal,Normal,Normal
+3830,Normal,Normal,Normal,Normal,Normal,Normal
+3832,Normal,Normal,Normal,Normal,Normal,Normal
+3834,Normal,Normal,Normal,Normal,Normal,Normal
+3836,Normal,Normal,Normal,Normal,Normal,Normal
+3838,Normal,Normal,Normal,Normal,Normal,Normal
+3840,Normal,Normal,Normal,Normal,Normal,Normal
+3842,Normal,Normal,Normal,Normal,Normal,Normal
+3844,Normal,Normal,Normal,Normal,Normal,Normal
+3846,Normal,Normal,Normal,Normal,Normal,Normal
+3848,Normal,Normal,Normal,Normal,Normal,Normal
+3850,Normal,Normal,Normal,Normal,Normal,Normal
+3852,Normal,Normal,Normal,Normal,Normal,Normal
+3854,Normal,Normal,Normal,Normal,Normal,Normal
+3856,Normal,Normal,Normal,Normal,Normal,Normal
+3858,Normal,Normal,Normal,Normal,Normal,Normal
+3860,Normal,Normal,Normal,Normal,Normal,Normal
+3862,Normal,Normal,Normal,Normal,Normal,Normal
+3864,Normal,Normal,Normal,Normal,Normal,Normal
+3866,Normal,Normal,Normal,Normal,Normal,Normal
+3868,Normal,Normal,Normal,Normal,Normal,Normal
+3870,Normal,Normal,Normal,Normal,Normal,Normal
+3872,Normal,Normal,Normal,Normal,Normal,Normal
+3874,Normal,Normal,Normal,Normal,Normal,Normal
+3876,Normal,Normal,Normal,Normal,Normal,Normal
+3878,Normal,Normal,Normal,Normal,Normal,Normal
+3880,Normal,Normal,Normal,Normal,Normal,Normal
+3882,Normal,Normal,Normal,Normal,Normal,Normal
+3884,Normal,Normal,Normal,Normal,Normal,Normal
+3886,Normal,Normal,Normal,Normal,Normal,Normal
+3888,Normal,Normal,Normal,Normal,Normal,Normal
+3890,Normal,Normal,Normal,Normal,Normal,Normal
+3892,Normal,Normal,Normal,Normal,Normal,Normal
+3894,Normal,Normal,Normal,Normal,Normal,Normal
+3896,Normal,Normal,Normal,Normal,Normal,Normal
+3898,Normal,Normal,Normal,Normal,Normal,Normal
+3900,Normal,Normal,Normal,Normal,Extra part,Normal
+3902,Normal,Normal,Normal,Normal,Normal,Normal
+3904,Normal,Normal,Normal,Normal,Normal,Normal
+3906,Normal,Normal,Normal,Normal,Normal,Normal
+3908,Normal,Normal,Normal,Normal,Normal,Normal
+3910,Normal,Normal,Normal,Normal,Normal,Normal
+3912,Normal,Normal,Normal,Normal,Normal,Normal
+3914,Normal,Normal,Normal,Normal,Normal,Normal
+3916,Normal,Normal,Normal,Normal,Normal,Normal
+3918,Normal,Normal,Normal,Normal,Normal,Normal
+3920,Normal,Normal,Normal,Normal,Normal,Normal
+3922,Normal,Normal,Normal,Normal,Normal,Normal
+3924,Normal,Normal,Normal,Normal,Normal,Normal
+3926,Normal,Normal,Normal,Normal,Normal,Normal
+3928,Normal,Normal,Normal,Normal,Normal,Normal
+3930,Normal,Normal,Normal,Normal,Normal,Normal
+3932,Normal,Normal,Normal,Normal,Normal,Normal
+3934,Normal,Normal,Normal,Normal,Normal,Normal
+3936,Normal,Normal,Normal,Normal,Normal,Normal
+3938,Normal,Normal,Normal,Normal,Normal,Normal
+3940,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3942,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3944,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3946,Damaged screw,Normal,Normal,Normal,Normal,Normal
+3948,Damaged screw,Normal,Normal,Normal,Normal,Normal
+3950,Normal,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3952,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3954,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3956,Normal,Normal,Normal,Normal,Normal,Normal
+3958,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3960,Damaged screw,Normal,Normal,Normal,Normal,Normal
+3962,Damaged screw,Damaged screw,Damaged screw,Normal,Damaged screw,Normal
+3964,Normal,Normal,Normal,Normal,Normal,Normal
+3966,Normal,Normal,Normal,Normal,Normal,Normal
+3968,Normal,Normal,Normal,Normal,Normal,Normal
+3970,Normal,Normal,Normal,Normal,Normal,Normal
+3972,Normal,Normal,Normal,Normal,Normal,Normal
+3974,Normal,Normal,Normal,Normal,Normal,Normal
+3976,Normal,Normal,Normal,Normal,Normal,Normal
+3978,Normal,Normal,Normal,Normal,Normal,Normal
+3980,Normal,Normal,Normal,Normal,Normal,Normal
+3982,Normal,Normal,Normal,Normal,Normal,Normal
+3984,Normal,Normal,Normal,Normal,Normal,Normal
+3986,Normal,Extra part,Extra part,Normal,Extra part,Normal
+3988,Normal,Normal,Normal,Normal,Normal,Normal
+3990,Normal,Normal,Normal,Normal,Normal,Normal
+3992,Normal,Normal,Normal,Normal,Normal,Normal
+3994,Normal,Normal,Normal,Normal,Normal,Normal
+3996,Normal,Normal,Normal,Normal,Normal,Normal
+3998,Normal,Normal,Normal,Normal,Normal,Normal
+4000,Normal,Normal,Normal,Normal,Normal,Normal
+4002,Normal,Normal,Normal,Normal,Normal,Normal
+4004,Normal,Normal,Normal,Normal,Normal,Normal
+4006,Normal,Normal,Normal,Normal,Normal,Normal
+4008,Normal,Normal,Normal,Normal,Normal,Normal
+4010,Normal,Normal,Normal,Normal,Normal,Normal
+4012,Normal,Normal,Normal,Normal,Normal,Normal
+4014,Normal,Normal,Normal,Normal,Normal,Normal
+4016,Normal,Normal,Normal,Normal,Normal,Normal
+4018,Normal,Normal,Normal,Normal,Normal,Normal
+4020,Normal,Normal,Normal,Normal,Normal,Normal
+4022,Normal,Normal,Normal,Normal,Normal,Normal
+4024,Normal,Damaged screw,Extra part,Normal,Extra part,Normal
+4026,Normal,Normal,Normal,Normal,Normal,Normal
+4028,Normal,Normal,Normal,Normal,Normal,Normal
+4030,Normal,Normal,Normal,Normal,Normal,Normal
+4032,Normal,Normal,Extra part,Normal,Normal,Normal
+4034,Normal,Normal,Normal,Normal,Normal,Normal
+4036,Normal,Normal,Normal,Normal,Normal,Normal
+4038,Normal,Normal,Normal,Normal,Normal,Normal
+4040,Normal,Normal,Normal,Normal,Normal,Normal
+4042,Normal,Normal,Normal,Normal,Normal,Normal
+4044,Normal,Normal,Normal,Normal,Normal,Normal
+4046,Normal,Normal,Normal,Normal,Normal,Normal
+4048,Normal,Normal,Normal,Normal,Normal,Normal
+4050,Normal,Normal,Normal,Normal,Normal,Normal
+4052,Normal,Normal,Normal,Normal,Normal,Normal
+4054,Normal,Normal,Normal,Normal,Normal,Normal
+4056,Normal,Normal,Normal,Normal,Normal,Normal
+4058,Normal,Normal,Normal,Normal,Normal,Normal
+4060,Normal,Normal,Normal,Normal,Normal,Normal
+4062,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+4064,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw,Missing screw
+4066,Normal,Normal,Extra part,Normal,Normal,Normal
+4068,Normal,Normal,Normal,Normal,Normal,Normal
+4070,Normal,Normal,Normal,Normal,Normal,Normal
+4072,Normal,Normal,Normal,Normal,Normal,Normal
+4074,Normal,Normal,Normal,Normal,Normal,Normal
+4076,Normal,Normal,Normal,Normal,Normal,Normal
+4078,Normal,Normal,Normal,Normal,Normal,Normal
+4080,Normal,Normal,Normal,Normal,Normal,Normal
+4082,Normal,Extra part,Extra part,Normal,Extra part,Normal
+4084,Normal,Normal,Normal,Normal,Normal,Normal
+4086,Normal,Normal,Normal,Normal,Normal,Normal
+4088,Normal,Normal,Normal,Normal,Normal,Normal
+4090,Normal,Normal,Normal,Normal,Normal,Normal
+4092,Normal,Normal,Normal,Normal,Normal,Normal
+4094,Normal,Normal,Normal,Normal,Normal,Normal

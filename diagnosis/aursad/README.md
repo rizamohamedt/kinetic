@@ -1,5 +1,29 @@
 # Physical fault diagnosis on a UR3e
 
+The two-model blend correctly named **90 of 106 faults**, four more than Contact alone. It raised **17 false alarms on 270 normal cycles**, down from 19. The strict settings cut that to two, but each named just 57 faults. No single setting improved on 86 and kept false alarms at three or fewer.
+
+| Setting | Damaged /34 | Extra /23 | Missing /49 | Named /106 | False alarms /270 | Correct /376 |
+|---|---:|---:|---:|---:|---:|---:|
+| Blend | 26 | 15 | 49 | 90 | 17 | 343 |
+| Extra-part priority | 22 | 16 | 49 | 87 | 17 | 340 |
+| Balanced | 22 | 12 | 49 | 83 | 11 | 342 |
+| Strict | 0 | 8 | 49 | 57 | 2 | 325 |
+| Strict blend | 1 | 8 | 48 | 57 | 2 | 325 |
+| Previous Contact | 26 | 12 | 48 | 86 | 19 | 337 |
+| Alibi aligned adapter | 14 | 4 | 47 | 65 | 91 | 244 |
+
+[Five predictions per episode](seating.csv) · [Thresholds, validation and test matrices](seating.json) · [Run the comparison](seating.py)
+
+## Measuring contact duration
+
+A second random forest uses 55 measurements of torque and axial load, including the time from the first load threshold crossing to peak torque. We smooth axial load over seven samples and use the first and last points above 12 as the contact boundaries. Both forests use the same torque-aligned windows. The blend averages their class probabilities before weighting the votes.
+
+Weights in damaged, extra, missing and normal order were (0.9, 1, 1.5, 1) for balanced, (0.9, 1.6, 1.5, 1) for extra-part priority and (1.25, 1.5, 1.5, 1) for the blend. Strict modes use unweighted scores. A fault must rank first and clear its class cutoff or the prediction becomes normal. We selected cutoffs to maximize exact fault diagnoses with at most six false alarms across 803 normal training cycles using five-fold out-of-fold predictions. Those validation scores informed selection.
+
+We reused the published test split. After evaluating the single forest, we also tested the blend. Training, vote choices and threshold fitting used only the 1,103 training cycles. The table reports all five settings on the same holdout. A separate robot or collection would be needed for independent confirmation. Masking all nontraining labels reproduced every prediction.
+
+## Previous Contact benchmark
+
 Kinetic Contact correctly named **86 of 106 faults** on the same 376 held-out cycles, up from 49. It made 19 false alarms on 270 normal cycles, up from 3. With the same alignment, the Alibi template adapter named 65 faults and made 91 false alarms.
 
 | Outcome | Kinetic Contact | Alibi adapter, aligned | Previous Kinetic | Previous adapter |
@@ -65,6 +89,7 @@ python3.12 -m venv /tmp/kinetic-aur
 /tmp/kinetic-aur/bin/python -m pip install -r requirements.txt
 /tmp/kinetic-aur/bin/python benchmark.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python contact.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python seating.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python verify.py
 /tmp/kinetic-aur/bin/python check_blind.py /tmp/aur-data
 ```
