@@ -1,0 +1,48 @@
+"""Check published assignments, predictions and metrics without the raw logs."""
+
+import csv
+import json
+from collections import Counter
+
+import numpy as np
+
+from benchmark import COUNTS, LABELS, ROOT, score, split, unique_roles
+
+
+def read(name):
+    with (ROOT / name).open() as f:
+        return list(csv.DictReader(f))
+
+
+def main():
+    rows = read("split.csv")
+    assert Counter(r["label"] for r in rows) == COUNTS
+    assert len({r["episode"] for r in rows}) == len(rows)
+    kept = [r for r in rows if r["role"] in ("train", "gap", "test")]
+    assert np.array_equal(
+        split(np.array([r["label"] for r in kept])), [r["role"] for r in kept]
+    )
+    predictions = read("predictions.csv")
+    assert [(r["episode"], r["truth"]) for r in predictions] == [
+        (r["episode"], r["label"]) for r in kept if r["role"] == "test"
+    ]
+    metrics = json.loads((ROOT / "results.json").read_text())
+    truth = np.array([r["truth"] for r in predictions])
+    for key in ["kinetic", "alibi_rank", "nearest"]:
+        assert score(truth, np.array([r[key] for r in predictions])) == metrics[key]
+    for label in LABELS:
+        assert (
+            sum(int(r["alibi_alert"]) for r in predictions if r["truth"] == label)
+            == metrics["alibi_onset"][label]
+        )
+    assert list(
+        unique_roles(
+            np.array([[1], [1], [2], [2], [3]]),
+            np.array([LABELS[0]] * 3 + [LABELS[1], "Damaged thread"]),
+        )
+    ) == ["keep", "duplicate", "conflict", "conflict", "singleton"]
+    print("Verified", len(predictions), "held-out predictions")
+
+
+if __name__ == "__main__":
+    main()

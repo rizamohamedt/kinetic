@@ -1,0 +1,110 @@
+{
+  "kinetic": {
+    "correct": 316,
+    "macro_f1": 0.502500212921798,
+    "matrix": [
+      [
+        267,
+        1,
+        0,
+        2
+      ],
+      [
+        33,
+        0,
+        0,
+        1
+      ],
+      [
+        21,
+        0,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        47
+      ]
+    ],
+    "faults_detected": 50,
+    "false_alarms": 3
+  },
+  "alibi_rank": {
+    "correct": 164,
+    "macro_f1": 0.34047861439601573,
+    "matrix": [
+      [
+        115,
+        35,
+        83,
+        37
+      ],
+      [
+        7,
+        6,
+        17,
+        4
+      ],
+      [
+        10,
+        7,
+        3,
+        3
+      ],
+      [
+        1,
+        1,
+        7,
+        40
+      ]
+    ],
+    "faults_detected": 88,
+    "false_alarms": 155
+  },
+  "nearest": {
+    "correct": 162,
+    "macro_f1": 0.3315137374314777,
+    "matrix": [
+      [
+        126,
+        54,
+        83,
+        7
+      ],
+      [
+        10,
+        0,
+        16,
+        8
+      ],
+      [
+        9,
+        8,
+        5,
+        1
+      ],
+      [
+        0,
+        8,
+        10,
+        31
+      ]
+    ],
+    "faults_detected": 87,
+    "false_alarms": 144
+  },
+  "alibi_onset": {
+    "Normal": 242,
+    "Damaged screw": 30,
+    "Extra part": 18,
+    "Missing screw": 49
+  },
+  "labels": [
+    "Normal",
+    "Damaged screw",
+    "Extra part",
+    "Missing screw"
+  ]
+}

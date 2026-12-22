@@ -4,6 +4,8 @@
 
 A Panda misses a pickup. Joint 2 first deviates at 150 ms. Only a 600 ms command delay matches both windows. Kinetic advances those commands and repeats the placement with the same delay still active. The corrected plan passes on the original layout and on a second layout.
 
+[Physical fault benchmark on 376 held-out UR3e screwdriving cycles](aursad/README.md)
+
 ## Run the demo
 
 From the repository root, use Python 3.12 in a clean environment. No GPU, hardware connection or external service is required.

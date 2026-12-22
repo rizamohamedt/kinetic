@@ -1,0 +1,2046 @@
+episode,label,role
+2,Normal,train
+4,Normal,train
+6,Normal,train
+8,Normal,train
+10,Normal,train
+12,Normal,train
+14,Normal,train
+16,Normal,train
+18,Normal,train
+20,Normal,train
+22,Normal,train
+24,Normal,train
+26,Normal,train
+28,Normal,train
+30,Normal,train
+32,Normal,train
+34,Normal,train
+36,Normal,train
+38,Normal,train
+40,Normal,train
+42,Normal,train
+44,Normal,train
+46,Normal,train
+48,Normal,train
+50,Normal,train
+52,Normal,train
+54,Normal,train
+56,Normal,train
+58,Normal,train
+60,Normal,train
+62,Normal,train
+64,Normal,train
+66,Normal,train
+68,Normal,train
+70,Normal,train
+72,Normal,train
+74,Normal,train
+76,Normal,train
+78,Normal,train
+80,Normal,train
+82,Normal,train
+84,Normal,train
+86,Normal,train
+88,Normal,train
+90,Normal,train
+92,Normal,train
+94,Normal,train
+96,Normal,train
+98,Normal,train
+100,Normal,train
+102,Normal,train
+104,Normal,train
+106,Normal,train
+108,Normal,train
+110,Normal,train
+112,Normal,train
+114,Normal,train
+116,Normal,train
+118,Normal,train
+120,Normal,train
+122,Normal,train
+124,Normal,train
+126,Normal,train
+128,Normal,train
+130,Normal,train
+133,Damaged screw,train
+135,Extra part,train
+137,Damaged screw,train
+139,Damaged screw,train
+141,Damaged screw,train
+143,Damaged screw,train
+145,Damaged screw,train
+147,Damaged screw,train
+149,Damaged screw,train
+151,Damaged screw,train
+153,Normal,train
+155,Extra part,train
+157,Normal,train
+159,Normal,train
+161,Normal,train
+163,Normal,train
+165,Normal,train
+167,Normal,train
+169,Normal,train
+171,Normal,train
+173,Extra part,train
+175,Normal,train
+177,Normal,train
+179,Normal,train
+181,Normal,train
+183,Normal,train
+185,Normal,train
+187,Normal,train
+189,Normal,train
+191,Extra part,train
+193,Normal,train
+195,Normal,train
+197,Normal,train
+199,Normal,train
+201,Normal,train
+203,Normal,train
+205,Extra part,train
+207,Normal,train
+209,Normal,train
+211,Normal,train
+213,Normal,train
+215,Missing screw,conflict
+217,Normal,train
+219,Normal,train
+221,Normal,train
+223,Extra part,train
+225,Normal,train
+227,Normal,train
+229,Normal,train
+231,Normal,train
+233,Normal,train
+235,Normal,train
+237,Normal,conflict
+239,Normal,conflict
+241,Extra part,train
+243,Normal,conflict
+245,Normal,conflict
+247,Normal,conflict
+249,Missing screw,train
+251,Normal,conflict
+253,Normal,conflict
+255,Normal,conflict
+257,Normal,conflict
+259,Missing screw,train
+261,Normal,conflict
+263,Normal,conflict
+265,Normal,conflict
+267,Normal,conflict
+269,Normal,conflict
+271,Normal,conflict
+273,Normal,conflict
+275,Normal,conflict
+277,Missing screw,train
+279,Normal,conflict
+281,Extra part,train
+283,Normal,train
+285,Normal,train
+287,Normal,train
+289,Normal,train
+291,Normal,train
+293,Normal,train
+295,Normal,train
+297,Normal,train
+299,Normal,train
+301,Normal,train
+303,Normal,train
+305,Normal,train
+307,Normal,conflict
+309,Normal,train
+311,Extra part,train
+313,Normal,train
+315,Normal,train
+317,Normal,train
+319,Normal,train
+321,Normal,train
+323,Normal,train
+325,Normal,train
+327,Extra part,train
+329,Extra part,train
+331,Normal,train
+333,Normal,train
+335,Normal,train
+337,Normal,train
+339,Normal,train
+341,Extra part,train
+343,Normal,train
+345,Normal,train
+347,Normal,train
+349,Normal,train
+351,Normal,train
+353,Normal,train
+355,Normal,train
+357,Extra part,train
+359,Normal,train
+361,Normal,train
+363,Normal,conflict
+365,Normal,train
+367,Normal,train
+369,Extra part,train
+371,Extra part,train
+373,Normal,train
+375,Normal,train
+377,Extra part,train
+379,Normal,train
+381,Extra part,train
+383,Normal,train
+385,Extra part,train
+387,Normal,train
+389,Extra part,train
+391,Normal,train
+393,Normal,train
+395,Normal,train
+397,Normal,train
+399,Extra part,train
+401,Extra part,train
+403,Normal,train
+405,Normal,train
+407,Normal,train
+409,Normal,train
+411,Normal,train
+413,Extra part,train
+415,Normal,train
+417,Normal,train
+419,Normal,train
+421,Normal,train
+423,Normal,train
+425,Normal,train
+427,Extra part,train
+429,Extra part,train
+431,Normal,train
+433,Normal,train
+435,Normal,train
+437,Normal,train
+439,Normal,train
+441,Normal,train
+443,Extra part,train
+445,Normal,train
+447,Normal,train
+449,Normal,train
+451,Normal,train
+453,Normal,train
+455,Normal,train
+457,Extra part,train
+459,Damaged screw,train
+461,Damaged screw,train
+463,Damaged screw,train
+465,Damaged screw,train
+467,Damaged screw,train
+469,Damaged screw,train
+471,Damaged screw,train
+473,Damaged screw,train
+475,Extra part,train
+477,Damaged screw,train
+479,Damaged screw,train
+481,Damaged screw,train
+483,Damaged screw,train
+485,Damaged screw,train
+487,Damaged screw,train
+489,Damaged screw,train
+491,Damaged screw,train
+493,Extra part,train
+495,Damaged screw,train
+497,Damaged screw,train
+499,Damaged screw,train
+501,Damaged screw,train
+503,Damaged screw,train
+505,Damaged screw,train
+507,Missing screw,train
+509,Damaged screw,train
+511,Extra part,train
+513,Normal,train
+515,Normal,train
+517,Normal,train
+519,Normal,train
+521,Normal,train
+523,Normal,train
+525,Normal,train
+527,Normal,train
+529,Extra part,train
+531,Normal,train
+533,Normal,train
+535,Normal,train
+537,Normal,train
+539,Normal,train
+541,Normal,train
+543,Normal,train
+545,Normal,train
+547,Extra part,train
+549,Normal,train
+551,Normal,train
+553,Normal,train
+555,Normal,train
+557,Normal,train
+559,Normal,train
+561,Normal,train
+563,Normal,train
+565,Extra part,train
+567,Normal,train
+569,Normal,train
+571,Normal,train
+573,Normal,train
+575,Normal,train
+577,Normal,train
+579,Normal,train
+581,Normal,train
+583,Extra part,train
+585,Normal,train
+587,Missing screw,train
+589,Normal,train
+591,Normal,train
+593,Normal,train
+595,Normal,train
+597,Missing screw,train
+599,Missing screw,train
+601,Extra part,train
+603,Normal,train
+605,Normal,train
+607,Normal,train
+609,Normal,train
+611,Normal,train
+613,Normal,train
+615,Normal,train
+617,Normal,train
+619,Extra part,train
+621,Normal,train
+623,Missing screw,train
+625,Missing screw,train
+627,Normal,train
+629,Normal,train
+631,Normal,train
+633,Normal,train
+635,Normal,train
+637,Extra part,train
+639,Damaged thread,singleton
+641,Normal,train
+643,Normal,train
+645,Normal,train
+647,Extra part,train
+649,Normal,train
+651,Normal,train
+653,Extra part,train
+655,Normal,train
+657,Normal,train
+659,Normal,train
+661,Normal,train
+663,Extra part,train
+665,Extra part,train
+667,Normal,train
+669,Normal,train
+671,Normal,train
+673,Normal,train
+675,Normal,train
+677,Normal,train
+679,Extra part,train
+681,Normal,train
+683,Extra part,train
+685,Normal,train
+687,Normal,train
+689,Normal,train
+691,Normal,train
+693,Extra part,train
+695,Normal,train
+697,Normal,train
+699,Normal,train
+701,Normal,train
+703,Normal,train
+705,Extra part,train
+707,Extra part,train
+709,Normal,train
+711,Normal,train
+713,Normal,train
+715,Normal,train
+717,Normal,train
+719,Normal,train
+721,Damaged screw,train
+723,Normal,train
+725,Extra part,train
+727,Normal,train
+729,Extra part,train
+731,Normal,train
+733,Normal,train
+735,Normal,train
+737,Extra part,train
+739,Normal,train
+741,Normal,train
+743,Extra part,train
+745,Normal,train
+747,Extra part,train
+749,Normal,train
+751,Normal,train
+753,Normal,train
+755,Extra part,train
+757,Extra part,train
+759,Normal,train
+761,Normal,train
+763,Normal,train
+765,Normal,train
+767,Normal,train
+769,Normal,train
+771,Damaged screw,train
+773,Normal,train
+775,Normal,train
+777,Normal,train
+779,Extra part,train
+781,Normal,train
+783,Normal,train
+785,Normal,train
+787,Normal,train
+789,Normal,train
+791,Normal,train
+793,Normal,train
+795,Normal,train
+797,Extra part,train
+799,Normal,train
+801,Normal,train
+803,Normal,train
+805,Normal,train
+807,Damaged screw,train
+809,Normal,train
+811,Normal,train
+813,Extra part,train
+815,Normal,train
+817,Normal,train
+819,Normal,train
+821,Damaged thread,conflict
+823,Extra part,duplicate
+825,Normal,duplicate
+827,Normal,duplicate
+829,Normal,duplicate
+831,Normal,duplicate
+833,Normal,duplicate
+835,Normal,duplicate
+837,Normal,duplicate
+839,Normal,duplicate
+841,Normal,duplicate
+843,Normal,duplicate
+845,Normal,duplicate
+847,Normal,duplicate
+849,Damaged screw,conflict
+851,Normal,duplicate
+853,Extra part,duplicate
+855,Normal,duplicate
+857,Normal,duplicate
+859,Normal,duplicate
+861,Normal,duplicate
+863,Normal,duplicate
+865,Normal,duplicate
+867,Normal,duplicate
+869,Extra part,duplicate
+871,Extra part,duplicate
+873,Normal,duplicate
+875,Normal,duplicate
+877,Normal,duplicate
+879,Normal,duplicate
+881,Normal,duplicate
+883,Extra part,duplicate
+885,Normal,duplicate
+887,Normal,duplicate
+889,Normal,duplicate
+891,Normal,duplicate
+893,Normal,duplicate
+895,Normal,duplicate
+897,Normal,duplicate
+899,Extra part,duplicate
+901,Normal,duplicate
+903,Normal,duplicate
+905,Damaged screw,conflict
+907,Normal,duplicate
+909,Normal,duplicate
+911,Extra part,duplicate
+913,Extra part,duplicate
+915,Normal,duplicate
+917,Normal,duplicate
+919,Extra part,duplicate
+921,Normal,duplicate
+923,Extra part,duplicate
+925,Normal,duplicate
+927,Extra part,duplicate
+929,Normal,duplicate
+931,Normal,train
+933,Extra part,train
+935,Damaged screw,train
+937,Damaged screw,train
+939,Damaged screw,train
+941,Extra part,train
+943,Damaged screw,train
+945,Damaged screw,train
+947,Normal,train
+949,Extra part,train
+951,Normal,train
+953,Damaged screw,train
+955,Damaged screw,train
+957,Extra part,train
+959,Damaged screw,train
+961,Damaged screw,train
+963,Damaged screw,train
+965,Extra part,train
+967,Damaged screw,train
+969,Normal,train
+971,Damaged screw,train
+973,Extra part,train
+975,Damaged screw,train
+977,Damaged screw,train
+979,Damaged screw,train
+981,Extra part,train
+983,Missing screw,train
+985,Normal,train
+987,Normal,train
+989,Extra part,gap
+991,Normal,train
+993,Normal,train
+995,Normal,train
+997,Extra part,gap
+999,Normal,train
+1001,Normal,train
+1003,Normal,train
+1005,Extra part,gap
+1007,Normal,train
+1009,Normal,train
+1011,Normal,train
+1013,Extra part,gap
+1015,Normal,train
+1017,Normal,train
+1019,Missing screw,train
+1021,Extra part,gap
+1023,Normal,train
+1025,Normal,train
+1027,Normal,train
+1029,Extra part,test
+1031,Normal,train
+1033,Normal,train
+1035,Normal,train
+1037,Normal,train
+1039,Normal,train
+1041,Normal,train
+1043,Extra part,test
+1045,Normal,train
+1047,Normal,train
+1049,Normal,train
+1051,Extra part,test
+1053,Normal,train
+1055,Normal,train
+1057,Normal,train
+1059,Extra part,test
+1061,Normal,train
+1063,Normal,train
+1065,Normal,train
+1067,Extra part,test
+1069,Missing screw,train
+1071,Missing screw,train
+1073,Missing screw,train
+1075,Extra part,test
+1077,Extra part,test
+1079,Normal,train
+1081,Normal,train
+1083,Normal,train
+1085,Extra part,test
+1087,Normal,train
+1089,Normal,train
+1091,Normal,train
+1093,Extra part,test
+1095,Normal,train
+1097,Normal,train
+1099,Missing screw,train
+1101,Extra part,test
+1103,Normal,train
+1105,Normal,train
+1107,Normal,train
+1109,Extra part,test
+1111,Normal,train
+1113,Normal,train
+1115,Normal,train
+1117,Normal,conflict
+1119,Extra part,conflict
+1121,Normal,conflict
+1123,Normal,train
+1125,Normal,conflict
+1127,Normal,conflict
+1129,Normal,train
+1131,Normal,train
+1133,Normal,train
+1135,Normal,conflict
+1137,Extra part,test
+1139,Extra part,conflict
+1141,Normal,train
+1143,Normal,conflict
+1145,Extra part,test
+1147,Normal,conflict
+1149,Normal,train
+1151,Normal,conflict
+1153,Normal,train
+1155,Normal,conflict
+1157,Extra part,conflict
+1159,Normal,conflict
+1161,Normal,conflict
+1163,Normal,conflict
+1165,Normal,train
+1167,Normal,train
+1169,Normal,train
+1171,Normal,train
+1173,Normal,train
+1175,Normal,train
+1177,Normal,train
+1179,Normal,train
+1181,Normal,train
+1183,Normal,train
+1185,Normal,train
+1187,Normal,train
+1189,Normal,train
+1191,Normal,train
+1193,Normal,train
+1195,Damaged screw,conflict
+1197,Damaged screw,conflict
+1199,Damaged screw,conflict
+1201,Normal,train
+1203,Normal,train
+1205,Normal,train
+1207,Normal,train
+1209,Damaged screw,conflict
+1211,Damaged screw,conflict
+1213,Damaged screw,conflict
+1215,Normal,conflict
+1217,Normal,train
+1219,Normal,train
+1221,Normal,train
+1223,Normal,train
+1225,Normal,train
+1227,Damaged screw,conflict
+1229,Damaged screw,conflict
+1231,Damaged screw,conflict
+1233,Normal,train
+1235,Damaged screw,conflict
+1237,Normal,train
+1239,Normal,train
+1241,Normal,train
+1243,Normal,train
+1245,Damaged screw,conflict
+1247,Normal,conflict
+1249,Damaged screw,conflict
+1251,Normal,conflict
+1253,Normal,train
+1255,Damaged screw,conflict
+1257,Damaged screw,conflict
+1259,Damaged screw,conflict
+1261,Normal,train
+1263,Damaged screw,conflict
+1265,Normal,train
+1267,Normal,train
+1269,Damaged screw,conflict
+1271,Normal,train
+1273,Normal,train
+1275,Missing screw,conflict
+1277,Damaged screw,conflict
+1279,Damaged screw,conflict
+1281,Normal,train
+1283,Normal,train
+1285,Missing screw,conflict
+1287,Normal,train
+1289,Damaged screw,conflict
+1292,Normal,duplicate
+1294,Damaged screw,conflict
+1296,Damaged screw,conflict
+1298,Damaged screw,conflict
+1300,Normal,duplicate
+1302,Damaged screw,conflict
+1304,Damaged screw,conflict
+1306,Normal,duplicate
+1308,Normal,duplicate
+1310,Normal,duplicate
+1312,Damaged screw,train
+1314,Damaged screw,conflict
+1316,Extra part,duplicate
+1318,Damaged screw,conflict
+1320,Normal,duplicate
+1322,Damaged screw,conflict
+1324,Extra part,duplicate
+1326,Damaged screw,conflict
+1328,Normal,duplicate
+1330,Damaged screw,conflict
+1332,Normal,duplicate
+1334,Damaged screw,conflict
+1336,Damaged screw,conflict
+1338,Damaged screw,conflict
+1340,Missing screw,conflict
+1342,Missing screw,conflict
+1344,Normal,duplicate
+1346,Normal,duplicate
+1348,Normal,duplicate
+1350,Normal,duplicate
+1352,Normal,duplicate
+1354,Normal,duplicate
+1356,Normal,duplicate
+1358,Normal,duplicate
+1360,Normal,duplicate
+1362,Normal,duplicate
+1364,Normal,duplicate
+1366,Normal,duplicate
+1368,Normal,duplicate
+1370,Normal,duplicate
+1372,Normal,duplicate
+1374,Normal,conflict
+1376,Normal,conflict
+1378,Extra part,conflict
+1380,Normal,duplicate
+1382,Normal,duplicate
+1384,Normal,duplicate
+1386,Normal,duplicate
+1388,Normal,conflict
+1390,Normal,conflict
+1392,Normal,conflict
+1394,Damaged screw,conflict
+1396,Normal,duplicate
+1398,Normal,duplicate
+1400,Normal,duplicate
+1402,Normal,duplicate
+1404,Normal,duplicate
+1406,Normal,conflict
+1408,Normal,conflict
+1410,Normal,conflict
+1412,Normal,duplicate
+1414,Normal,conflict
+1416,Normal,duplicate
+1418,Normal,duplicate
+1420,Normal,duplicate
+1422,Normal,duplicate
+1424,Normal,conflict
+1426,Missing screw,conflict
+1428,Missing screw,conflict
+1430,Missing screw,conflict
+1432,Normal,duplicate
+1434,Normal,conflict
+1436,Normal,conflict
+1438,Normal,conflict
+1440,Normal,duplicate
+1442,Normal,conflict
+1444,Normal,duplicate
+1446,Normal,duplicate
+1448,Normal,conflict
+1450,Normal,duplicate
+1452,Normal,duplicate
+1454,Normal,conflict
+1456,Missing screw,conflict
+1458,Normal,conflict
+1460,Normal,duplicate
+1462,Normal,duplicate
+1464,Normal,conflict
+1466,Normal,duplicate
+1468,Normal,conflict
+1471,Extra part,duplicate
+1473,Damaged screw,duplicate
+1475,Damaged screw,duplicate
+1477,Damaged screw,duplicate
+1479,Extra part,duplicate
+1481,Damaged screw,duplicate
+1483,Damaged screw,duplicate
+1485,Normal,duplicate
+1487,Extra part,duplicate
+1489,Normal,duplicate
+1491,Damaged screw,duplicate
+1493,Damaged screw,duplicate
+1495,Extra part,duplicate
+1497,Damaged screw,duplicate
+1499,Damaged screw,duplicate
+1501,Damaged screw,duplicate
+1503,Extra part,duplicate
+1505,Damaged screw,duplicate
+1507,Normal,duplicate
+1509,Damaged screw,duplicate
+1511,Extra part,duplicate
+1513,Damaged screw,duplicate
+1515,Damaged screw,duplicate
+1517,Damaged screw,duplicate
+1519,Extra part,duplicate
+1521,Missing screw,duplicate
+1523,Normal,duplicate
+1525,Normal,duplicate
+1527,Extra part,duplicate
+1529,Normal,duplicate
+1531,Normal,duplicate
+1533,Normal,duplicate
+1535,Extra part,duplicate
+1537,Normal,duplicate
+1539,Normal,duplicate
+1541,Normal,duplicate
+1543,Extra part,duplicate
+1545,Normal,duplicate
+1547,Normal,duplicate
+1549,Normal,duplicate
+1551,Extra part,duplicate
+1553,Normal,duplicate
+1555,Normal,duplicate
+1557,Missing screw,duplicate
+1559,Extra part,duplicate
+1561,Normal,duplicate
+1563,Normal,duplicate
+1565,Normal,duplicate
+1567,Extra part,duplicate
+1569,Normal,duplicate
+1571,Normal,duplicate
+1573,Normal,duplicate
+1575,Extra part,test
+1577,Normal,duplicate
+1579,Normal,duplicate
+1581,Extra part,duplicate
+1583,Normal,duplicate
+1585,Normal,duplicate
+1587,Normal,duplicate
+1589,Extra part,duplicate
+1591,Normal,duplicate
+1593,Normal,duplicate
+1595,Normal,duplicate
+1597,Extra part,duplicate
+1599,Normal,duplicate
+1601,Normal,duplicate
+1603,Normal,duplicate
+1605,Extra part,duplicate
+1607,Missing screw,duplicate
+1609,Missing screw,duplicate
+1611,Missing screw,duplicate
+1613,Extra part,duplicate
+1615,Normal,duplicate
+1617,Normal,duplicate
+1619,Normal,duplicate
+1621,Extra part,duplicate
+1623,Normal,duplicate
+1625,Normal,duplicate
+1627,Normal,duplicate
+1629,Extra part,duplicate
+1631,Normal,duplicate
+1633,Normal,duplicate
+1635,Missing screw,duplicate
+1637,Extra part,duplicate
+1639,Normal,duplicate
+1641,Normal,duplicate
+1643,Normal,duplicate
+1645,Extra part,duplicate
+1647,Normal,duplicate
+1649,Normal,duplicate
+1651,Damaged thread,duplicate
+1653,Normal,duplicate
+1655,Normal,duplicate
+1657,Normal,duplicate
+1659,Extra part,duplicate
+1661,Normal,duplicate
+1663,Normal,duplicate
+1665,Extra part,duplicate
+1667,Normal,duplicate
+1669,Normal,duplicate
+1671,Normal,duplicate
+1673,Normal,duplicate
+1675,Extra part,duplicate
+1677,Extra part,duplicate
+1679,Normal,duplicate
+1681,Normal,duplicate
+1683,Normal,duplicate
+1685,Normal,duplicate
+1687,Normal,duplicate
+1689,Normal,duplicate
+1691,Extra part,duplicate
+1693,Normal,duplicate
+1695,Extra part,duplicate
+1697,Normal,duplicate
+1699,Normal,duplicate
+1701,Normal,duplicate
+1703,Normal,duplicate
+1705,Extra part,duplicate
+1707,Normal,duplicate
+1709,Normal,duplicate
+1711,Normal,duplicate
+1713,Normal,duplicate
+1715,Normal,duplicate
+1717,Extra part,duplicate
+1719,Extra part,duplicate
+1721,Normal,duplicate
+1723,Normal,duplicate
+1725,Normal,duplicate
+1727,Normal,duplicate
+1729,Normal,duplicate
+1731,Normal,duplicate
+1733,Damaged screw,duplicate
+1735,Normal,duplicate
+1737,Extra part,duplicate
+1739,Normal,duplicate
+1741,Extra part,duplicate
+1743,Normal,duplicate
+1745,Normal,duplicate
+1747,Normal,duplicate
+1749,Extra part,duplicate
+1751,Normal,duplicate
+1753,Normal,duplicate
+1755,Extra part,duplicate
+1757,Normal,duplicate
+1759,Extra part,duplicate
+1761,Normal,duplicate
+1763,Normal,duplicate
+1765,Normal,duplicate
+1767,Extra part,duplicate
+1769,Extra part,duplicate
+1771,Normal,duplicate
+1773,Normal,duplicate
+1775,Normal,duplicate
+1777,Normal,duplicate
+1779,Normal,duplicate
+1781,Normal,duplicate
+1783,Damaged screw,duplicate
+1785,Normal,duplicate
+1787,Normal,duplicate
+1789,Normal,duplicate
+1791,Extra part,duplicate
+1793,Normal,duplicate
+1795,Normal,duplicate
+1797,Normal,duplicate
+1799,Normal,duplicate
+1801,Normal,duplicate
+1803,Normal,duplicate
+1805,Normal,duplicate
+1807,Normal,duplicate
+1809,Extra part,duplicate
+1811,Normal,duplicate
+1813,Normal,duplicate
+1815,Normal,duplicate
+1817,Normal,duplicate
+1819,Damaged screw,duplicate
+1821,Normal,duplicate
+1823,Normal,duplicate
+1825,Extra part,duplicate
+1827,Normal,duplicate
+1829,Normal,duplicate
+1831,Extra part,duplicate
+1833,Damaged screw,duplicate
+1835,Damaged screw,duplicate
+1837,Damaged screw,duplicate
+1839,Damaged screw,duplicate
+1841,Damaged screw,duplicate
+1843,Damaged screw,duplicate
+1845,Damaged screw,duplicate
+1847,Damaged screw,duplicate
+1849,Extra part,duplicate
+1851,Damaged screw,duplicate
+1853,Damaged screw,duplicate
+1855,Damaged screw,duplicate
+1857,Damaged screw,duplicate
+1859,Damaged screw,duplicate
+1861,Damaged screw,duplicate
+1863,Damaged screw,duplicate
+1865,Damaged screw,duplicate
+1867,Extra part,duplicate
+1869,Damaged screw,duplicate
+1871,Damaged screw,duplicate
+1873,Damaged screw,duplicate
+1875,Damaged screw,duplicate
+1877,Damaged screw,duplicate
+1879,Damaged screw,duplicate
+1881,Missing screw,duplicate
+1883,Damaged screw,duplicate
+1885,Extra part,duplicate
+1887,Normal,duplicate
+1889,Normal,duplicate
+1891,Normal,duplicate
+1893,Normal,duplicate
+1895,Normal,duplicate
+1897,Normal,duplicate
+1899,Normal,duplicate
+1901,Normal,duplicate
+1903,Extra part,duplicate
+1905,Normal,duplicate
+1907,Normal,duplicate
+1909,Normal,duplicate
+1911,Normal,duplicate
+1913,Normal,duplicate
+1915,Normal,duplicate
+1917,Normal,duplicate
+1919,Normal,duplicate
+1921,Extra part,duplicate
+1923,Normal,duplicate
+1925,Normal,duplicate
+1927,Normal,duplicate
+1929,Normal,duplicate
+1931,Normal,duplicate
+1933,Normal,duplicate
+1935,Normal,duplicate
+1937,Normal,duplicate
+1939,Extra part,duplicate
+1941,Normal,duplicate
+1943,Normal,duplicate
+1945,Normal,duplicate
+1947,Normal,duplicate
+1949,Normal,duplicate
+1951,Normal,duplicate
+1953,Normal,duplicate
+1955,Normal,duplicate
+1957,Extra part,duplicate
+1959,Normal,duplicate
+1961,Missing screw,duplicate
+1963,Normal,duplicate
+1965,Normal,duplicate
+1967,Normal,duplicate
+1969,Normal,duplicate
+1971,Missing screw,duplicate
+1973,Missing screw,duplicate
+1975,Extra part,duplicate
+1977,Normal,duplicate
+1979,Normal,duplicate
+1981,Normal,duplicate
+1983,Normal,duplicate
+1985,Normal,duplicate
+1987,Normal,duplicate
+1989,Normal,duplicate
+1991,Normal,duplicate
+1993,Extra part,duplicate
+1995,Normal,duplicate
+1997,Missing screw,duplicate
+1999,Missing screw,duplicate
+2001,Normal,duplicate
+2003,Normal,duplicate
+2005,Normal,duplicate
+2007,Normal,duplicate
+2009,Normal,duplicate
+2011,Extra part,duplicate
+2013,Damaged screw,duplicate
+2015,Extra part,duplicate
+2017,Damaged screw,duplicate
+2019,Damaged screw,duplicate
+2021,Damaged screw,duplicate
+2023,Damaged screw,duplicate
+2025,Damaged screw,duplicate
+2027,Damaged screw,duplicate
+2029,Damaged screw,duplicate
+2031,Normal,duplicate
+2033,Extra part,duplicate
+2035,Normal,duplicate
+2037,Normal,duplicate
+2039,Normal,duplicate
+2041,Normal,duplicate
+2043,Normal,duplicate
+2045,Normal,duplicate
+2047,Normal,duplicate
+2049,Normal,duplicate
+2051,Extra part,duplicate
+2053,Normal,duplicate
+2055,Normal,duplicate
+2057,Normal,duplicate
+2059,Normal,duplicate
+2061,Normal,duplicate
+2063,Normal,duplicate
+2065,Normal,duplicate
+2067,Normal,duplicate
+2069,Extra part,duplicate
+2071,Normal,duplicate
+2073,Normal,duplicate
+2075,Normal,duplicate
+2077,Normal,duplicate
+2079,Normal,duplicate
+2081,Normal,duplicate
+2083,Extra part,duplicate
+2085,Normal,duplicate
+2087,Normal,duplicate
+2089,Normal,duplicate
+2091,Normal,duplicate
+2093,Normal,conflict
+2095,Normal,duplicate
+2097,Normal,duplicate
+2099,Normal,duplicate
+2101,Extra part,duplicate
+2103,Normal,duplicate
+2105,Normal,duplicate
+2107,Normal,duplicate
+2109,Normal,duplicate
+2111,Normal,duplicate
+2113,Normal,duplicate
+2115,Extra part,conflict
+2117,Extra part,conflict
+2119,Extra part,duplicate
+2121,Extra part,conflict
+2123,Extra part,conflict
+2125,Extra part,conflict
+2127,Missing screw,duplicate
+2129,Extra part,conflict
+2131,Extra part,conflict
+2133,Extra part,conflict
+2135,Extra part,conflict
+2137,Missing screw,duplicate
+2139,Extra part,conflict
+2141,Extra part,conflict
+2143,Extra part,conflict
+2145,Extra part,conflict
+2147,Extra part,conflict
+2149,Extra part,conflict
+2151,Extra part,conflict
+2153,Extra part,conflict
+2156,Normal,train
+2158,Normal,train
+2160,Extra part,test
+2162,Normal,train
+2164,Normal,train
+2166,Normal,train
+2168,Normal,train
+2170,Normal,train
+2172,Normal,train
+2174,Normal,train
+2176,Normal,train
+2178,Normal,train
+2180,Normal,train
+2182,Normal,train
+2184,Normal,train
+2186,Normal,train
+2188,Normal,train
+2190,Normal,train
+2192,Normal,train
+2194,Normal,train
+2196,Normal,train
+2198,Normal,train
+2200,Normal,train
+2202,Normal,train
+2204,Normal,train
+2206,Normal,train
+2208,Normal,train
+2210,Normal,train
+2212,Normal,train
+2214,Normal,train
+2216,Normal,train
+2218,Extra part,test
+2220,Normal,train
+2222,Normal,train
+2224,Extra part,test
+2226,Normal,train
+2228,Extra part,test
+2230,Normal,train
+2232,Normal,train
+2234,Normal,train
+2236,Normal,train
+2238,Normal,train
+2240,Normal,train
+2242,Normal,train
+2244,Normal,train
+2246,Normal,train
+2248,Normal,train
+2250,Normal,train
+2252,Normal,train
+2254,Normal,train
+2256,Normal,train
+2258,Normal,train
+2260,Normal,train
+2262,Normal,train
+2264,Normal,train
+2266,Normal,train
+2268,Normal,train
+2270,Extra part,test
+2272,Normal,train
+2274,Normal,train
+2276,Normal,train
+2278,Normal,train
+2280,Normal,train
+2282,Normal,train
+2284,Normal,train
+2286,Normal,train
+2288,Normal,train
+2290,Normal,train
+2292,Normal,train
+2294,Normal,train
+2296,Normal,train
+2298,Normal,train
+2300,Normal,train
+2302,Normal,train
+2304,Extra part,test
+2306,Normal,train
+2308,Normal,train
+2310,Extra part,test
+2312,Normal,train
+2314,Normal,train
+2316,Normal,train
+2318,Normal,train
+2320,Normal,train
+2322,Extra part,test
+2324,Normal,train
+2326,Normal,train
+2328,Normal,train
+2330,Normal,train
+2332,Normal,train
+2334,Normal,train
+2336,Extra part,test
+2338,Damaged screw,train
+2340,Normal,train
+2342,Normal,train
+2344,Normal,train
+2346,Damaged screw,train
+2348,Normal,train
+2350,Normal,train
+2352,Normal,train
+2354,Damaged screw,train
+2356,Normal,train
+2358,Normal,train
+2360,Normal,train
+2362,Damaged screw,train
+2364,Normal,train
+2366,Normal,train
+2368,Normal,train
+2370,Damaged screw,train
+2372,Normal,train
+2374,Normal,train
+2376,Normal,train
+2378,Damaged screw,train
+2380,Normal,train
+2382,Normal,train
+2384,Normal,train
+2386,Damaged screw,train
+2388,Normal,train
+2390,Normal,train
+2392,Normal,train
+2394,Damaged screw,train
+2396,Normal,train
+2398,Normal,train
+2400,Normal,train
+2402,Damaged screw,train
+2404,Normal,train
+2406,Normal,train
+2408,Normal,train
+2410,Damaged screw,train
+2412,Normal,train
+2414,Normal,train
+2416,Normal,train
+2418,Normal,train
+2420,Normal,train
+2422,Normal,train
+2424,Damaged screw,train
+2426,Normal,train
+2428,Normal,train
+2430,Normal,train
+2432,Damaged screw,train
+2434,Normal,train
+2436,Normal,train
+2438,Normal,train
+2440,Damaged screw,train
+2442,Normal,train
+2444,Normal,train
+2446,Normal,train
+2448,Damaged screw,train
+2450,Normal,train
+2452,Normal,train
+2454,Normal,train
+2456,Damaged screw,train
+2458,Normal,train
+2460,Normal,train
+2462,Normal,train
+2464,Damaged screw,train
+2466,Normal,train
+2468,Normal,train
+2470,Normal,train
+2472,Damaged screw,train
+2474,Normal,train
+2476,Normal,train
+2478,Normal,train
+2480,Damaged screw,train
+2482,Normal,train
+2484,Normal,train
+2486,Normal,train
+2488,Damaged screw,train
+2490,Normal,train
+2492,Normal,train
+2494,Normal,train
+2496,Damaged screw,train
+2498,Normal,train
+2500,Normal,train
+2502,Normal,train
+2504,Damaged screw,train
+2506,Normal,train
+2508,Normal,train
+2510,Normal,train
+2512,Damaged screw,train
+2514,Normal,train
+2516,Normal,train
+2518,Normal,train
+2520,Damaged screw,train
+2522,Normal,train
+2524,Normal,train
+2526,Damaged screw,train
+2528,Normal,train
+2530,Normal,train
+2532,Normal,train
+2534,Damaged screw,train
+2536,Normal,train
+2538,Normal,train
+2540,Normal,train
+2542,Damaged screw,train
+2544,Normal,train
+2546,Normal,train
+2548,Normal,train
+2550,Damaged screw,train
+2552,Normal,train
+2554,Normal,train
+2556,Normal,train
+2558,Damaged screw,train
+2560,Normal,train
+2562,Normal,train
+2564,Normal,train
+2566,Damaged screw,train
+2568,Normal,train
+2570,Normal,train
+2572,Normal,train
+2574,Damaged screw,train
+2576,Normal,train
+2578,Normal,train
+2580,Normal,train
+2582,Damaged screw,train
+2584,Normal,train
+2586,Normal,train
+2588,Normal,train
+2590,Damaged screw,train
+2592,Normal,train
+2594,Normal,train
+2596,Normal,train
+2598,Damaged screw,train
+2600,Normal,train
+2602,Normal,train
+2604,Normal,train
+2606,Damaged screw,train
+2608,Normal,train
+2610,Normal,train
+2612,Normal,train
+2614,Damaged screw,train
+2616,Normal,train
+2618,Normal,train
+2620,Normal,train
+2622,Damaged screw,train
+2624,Normal,train
+2626,Normal,train
+2628,Normal,train
+2630,Damaged screw,train
+2632,Normal,train
+2634,Normal,train
+2636,Normal,train
+2638,Damaged screw,train
+2640,Normal,train
+2642,Normal,train
+2644,Normal,train
+2646,Damaged screw,train
+2648,Normal,train
+2650,Normal,train
+2652,Normal,train
+2654,Damaged screw,train
+2656,Normal,train
+2658,Normal,train
+2660,Normal,train
+2662,Damaged screw,train
+2664,Normal,train
+2666,Normal,train
+2668,Normal,train
+2670,Damaged screw,train
+2672,Normal,train
+2674,Normal,train
+2676,Normal,train
+2678,Damaged screw,train
+2680,Normal,train
+2682,Normal,train
+2684,Normal,train
+2686,Damaged screw,train
+2688,Normal,train
+2690,Normal,train
+2692,Normal,train
+2694,Damaged screw,train
+2696,Normal,train
+2698,Normal,train
+2700,Normal,train
+2702,Damaged screw,train
+2704,Normal,train
+2706,Missing screw,train
+2708,Normal,train
+2710,Missing screw,train
+2712,Normal,train
+2714,Missing screw,train
+2716,Normal,train
+2718,Missing screw,train
+2720,Normal,train
+2722,Missing screw,train
+2724,Normal,train
+2726,Missing screw,train
+2728,Normal,train
+2730,Missing screw,train
+2732,Normal,train
+2734,Missing screw,train
+2736,Normal,train
+2738,Missing screw,train
+2740,Normal,train
+2742,Missing screw,train
+2744,Normal,train
+2746,Missing screw,train
+2748,Normal,train
+2750,Missing screw,train
+2752,Normal,train
+2754,Missing screw,train
+2756,Normal,train
+2758,Missing screw,train
+2760,Normal,train
+2762,Missing screw,train
+2764,Normal,train
+2766,Missing screw,train
+2768,Normal,train
+2770,Missing screw,train
+2772,Normal,train
+2774,Missing screw,train
+2776,Normal,train
+2778,Missing screw,train
+2780,Normal,train
+2782,Missing screw,train
+2784,Normal,train
+2786,Missing screw,train
+2788,Normal,train
+2790,Missing screw,train
+2792,Normal,train
+2794,Missing screw,train
+2796,Normal,train
+2798,Missing screw,train
+2800,Normal,train
+2802,Missing screw,train
+2804,Normal,train
+2806,Missing screw,train
+2808,Normal,train
+2810,Missing screw,train
+2812,Normal,train
+2814,Missing screw,train
+2816,Normal,train
+2818,Missing screw,train
+2820,Normal,train
+2822,Missing screw,train
+2824,Normal,train
+2826,Missing screw,train
+2828,Normal,train
+2830,Missing screw,train
+2832,Normal,train
+2834,Missing screw,train
+2836,Normal,train
+2838,Missing screw,train
+2840,Normal,train
+2842,Missing screw,train
+2844,Normal,train
+2846,Missing screw,train
+2848,Normal,train
+2850,Missing screw,train
+2852,Normal,train
+2854,Missing screw,train
+2856,Normal,train
+2858,Missing screw,train
+2860,Normal,train
+2862,Missing screw,train
+2864,Normal,train
+2866,Missing screw,train
+2868,Normal,train
+2870,Missing screw,train
+2872,Normal,train
+2874,Missing screw,train
+2876,Normal,train
+2878,Missing screw,train
+2880,Normal,train
+2882,Missing screw,train
+2884,Normal,train
+2886,Missing screw,train
+2888,Normal,train
+2890,Missing screw,train
+2892,Missing screw,train
+2894,Missing screw,train
+2896,Normal,train
+2898,Missing screw,train
+2900,Missing screw,train
+2902,Normal,train
+2904,Normal,train
+2906,Missing screw,train
+2908,Missing screw,train
+2910,Missing screw,train
+2912,Missing screw,train
+2914,Damaged screw,gap
+2916,Normal,train
+2918,Missing screw,train
+2920,Normal,train
+2922,Missing screw,train
+2924,Missing screw,train
+2926,Damaged screw,gap
+2928,Normal,train
+2930,Missing screw,train
+2932,Missing screw,train
+2934,Normal,train
+2936,Normal,train
+2938,Missing screw,train
+2940,Normal,train
+2942,Missing screw,train
+2944,Normal,train
+2946,Normal,train
+2948,Normal,train
+2950,Normal,train
+2952,Missing screw,train
+2954,Missing screw,train
+2956,Damaged screw,gap
+2958,Normal,train
+2960,Normal,train
+2962,Missing screw,train
+2964,Missing screw,train
+2966,Missing screw,train
+2968,Missing screw,train
+2970,Damaged screw,gap
+2972,Normal,train
+2974,Normal,train
+2976,Normal,train
+2978,Missing screw,train
+2980,Normal,train
+2982,Normal,train
+2984,Missing screw,train
+2986,Missing screw,train
+2988,Normal,train
+2990,Missing screw,train
+2992,Missing screw,train
+2994,Normal,train
+2996,Missing screw,train
+2998,Normal,train
+3000,Missing screw,train
+3002,Missing screw,train
+3004,Damaged screw,gap
+3006,Normal,train
+3008,Missing screw,train
+3010,Normal,train
+3012,Normal,train
+3014,Damaged screw,test
+3016,Damaged screw,test
+3018,Normal,train
+3020,Missing screw,train
+3022,Missing screw,train
+3024,Missing screw,train
+3026,Missing screw,train
+3028,Normal,train
+3030,Normal,train
+3032,Missing screw,train
+3034,Normal,train
+3036,Missing screw,train
+3038,Normal,train
+3040,Normal,train
+3042,Normal,train
+3044,Missing screw,train
+3046,Normal,train
+3048,Missing screw,train
+3050,Damaged screw,test
+3052,Normal,train
+3054,Missing screw,train
+3056,Missing screw,train
+3058,Missing screw,train
+3060,Missing screw,train
+3062,Normal,train
+3064,Missing screw,train
+3066,Damaged screw,test
+3068,Missing screw,train
+3070,Missing screw,train
+3072,Damaged screw,test
+3074,Missing screw,train
+3076,Damaged screw,test
+3078,Missing screw,train
+3080,Damaged screw,test
+3082,Missing screw,train
+3084,Damaged screw,test
+3086,Missing screw,train
+3088,Normal,train
+3090,Missing screw,train
+3092,Damaged screw,test
+3094,Missing screw,train
+3096,Damaged screw,test
+3098,Missing screw,train
+3100,Damaged screw,test
+3102,Missing screw,train
+3104,Damaged screw,test
+3106,Missing screw,train
+3108,Damaged screw,test
+3110,Missing screw,train
+3112,Damaged screw,test
+3114,Missing screw,train
+3116,Damaged screw,test
+3118,Missing screw,train
+3120,Damaged screw,test
+3122,Missing screw,train
+3124,Normal,train
+3126,Missing screw,train
+3128,Normal,train
+3130,Missing screw,train
+3132,Normal,train
+3134,Missing screw,train
+3136,Normal,train
+3138,Missing screw,train
+3140,Normal,train
+3142,Missing screw,train
+3144,Normal,train
+3146,Missing screw,train
+3148,Normal,train
+3150,Missing screw,train
+3152,Normal,train
+3154,Missing screw,train
+3156,Normal,train
+3158,Missing screw,train
+3160,Normal,train
+3162,Missing screw,train
+3164,Normal,train
+3166,Missing screw,train
+3168,Normal,train
+3170,Missing screw,train
+3172,Normal,train
+3174,Missing screw,train
+3176,Normal,train
+3178,Missing screw,train
+3180,Normal,train
+3182,Missing screw,train
+3184,Normal,train
+3186,Missing screw,train
+3188,Normal,train
+3190,Missing screw,train
+3192,Normal,train
+3194,Missing screw,train
+3196,Normal,train
+3198,Missing screw,train
+3200,Normal,train
+3202,Missing screw,train
+3204,Normal,train
+3206,Missing screw,train
+3208,Normal,train
+3210,Missing screw,gap
+3212,Normal,train
+3214,Missing screw,gap
+3216,Normal,train
+3218,Missing screw,gap
+3220,Normal,train
+3222,Missing screw,gap
+3224,Normal,train
+3226,Missing screw,gap
+3228,Normal,train
+3230,Missing screw,test
+3232,Normal,train
+3234,Missing screw,test
+3236,Normal,train
+3238,Missing screw,test
+3240,Normal,train
+3242,Missing screw,test
+3244,Normal,train
+3246,Missing screw,test
+3248,Normal,train
+3250,Missing screw,test
+3252,Missing screw,test
+3254,Normal,train
+3256,Normal,train
+3258,Normal,train
+3260,Normal,train
+3262,Missing screw,test
+3264,Normal,train
+3266,Normal,train
+3268,Normal,train
+3270,Normal,train
+3272,Missing screw,test
+3274,Normal,train
+3276,Normal,train
+3278,Normal,train
+3280,Missing screw,test
+3282,Normal,train
+3284,Normal,train
+3286,Normal,train
+3288,Normal,train
+3290,Missing screw,test
+3292,Normal,train
+3294,Normal,train
+3296,Normal,train
+3298,Normal,train
+3300,Missing screw,test
+3302,Normal,train
+3304,Normal,train
+3306,Normal,train
+3308,Normal,train
+3310,Missing screw,test
+3312,Normal,train
+3314,Normal,train
+3316,Normal,train
+3318,Normal,train
+3320,Missing screw,test
+3322,Normal,train
+3324,Normal,train
+3326,Normal,train
+3328,Normal,train
+3330,Missing screw,test
+3332,Normal,train
+3334,Normal,train
+3336,Normal,train
+3338,Normal,train
+3340,Missing screw,test
+3342,Normal,train
+3344,Normal,train
+3346,Normal,train
+3348,Normal,train
+3350,Missing screw,test
+3352,Normal,train
+3354,Normal,train
+3356,Normal,train
+3358,Normal,train
+3360,Missing screw,test
+3362,Normal,train
+3364,Normal,train
+3366,Normal,train
+3368,Normal,train
+3370,Missing screw,test
+3372,Normal,train
+3374,Normal,train
+3376,Normal,train
+3378,Normal,train
+3380,Missing screw,test
+3382,Normal,train
+3384,Normal,train
+3386,Normal,train
+3388,Normal,train
+3390,Missing screw,test
+3392,Normal,train
+3394,Normal,train
+3396,Normal,train
+3398,Normal,train
+3400,Missing screw,test
+3402,Normal,train
+3404,Normal,train
+3406,Normal,train
+3408,Normal,train
+3410,Missing screw,test
+3412,Normal,train
+3414,Normal,train
+3416,Normal,train
+3418,Normal,train
+3420,Missing screw,test
+3422,Normal,train
+3424,Normal,train
+3426,Normal,train
+3428,Normal,train
+3430,Missing screw,test
+3432,Normal,train
+3434,Normal,train
+3436,Normal,train
+3438,Normal,train
+3440,Normal,train
+3442,Normal,train
+3444,Missing screw,test
+3446,Normal,train
+3448,Normal,train
+3450,Normal,train
+3452,Missing screw,test
+3454,Normal,train
+3456,Normal,train
+3458,Normal,train
+3460,Missing screw,test
+3462,Normal,train
+3464,Normal,train
+3466,Missing screw,test
+3468,Normal,train
+3470,Normal,gap
+3472,Normal,gap
+3474,Missing screw,test
+3476,Normal,gap
+3478,Normal,gap
+3480,Normal,gap
+3482,Missing screw,test
+3484,Normal,test
+3486,Normal,test
+3488,Normal,test
+3490,Missing screw,test
+3492,Normal,test
+3494,Normal,test
+3496,Normal,test
+3498,Missing screw,test
+3500,Normal,test
+3502,Normal,test
+3504,Normal,test
+3506,Missing screw,test
+3508,Normal,test
+3510,Normal,test
+3512,Normal,test
+3514,Missing screw,test
+3516,Normal,test
+3518,Normal,test
+3520,Normal,test
+3522,Missing screw,test
+3524,Normal,test
+3526,Normal,test
+3528,Normal,test
+3530,Missing screw,test
+3532,Normal,test
+3534,Normal,test
+3536,Normal,test
+3538,Missing screw,test
+3540,Normal,test
+3542,Normal,test
+3544,Normal,test
+3546,Missing screw,test
+3548,Normal,test
+3550,Normal,test
+3552,Damaged screw,test
+3554,Damaged screw,test
+3556,Normal,test
+3558,Damaged screw,test
+3560,Normal,test
+3562,Missing screw,test
+3564,Normal,test
+3566,Normal,test
+3568,Normal,test
+3570,Missing screw,test
+3572,Missing screw,test
+3574,Normal,test
+3576,Normal,test
+3578,Missing screw,test
+3580,Normal,test
+3582,Normal,test
+3584,Normal,test
+3586,Missing screw,test
+3588,Normal,test
+3590,Damaged screw,test
+3592,Normal,test
+3594,Missing screw,test
+3596,Normal,test
+3598,Damaged screw,test
+3600,Normal,test
+3602,Missing screw,test
+3604,Damaged screw,test
+3606,Damaged screw,test
+3608,Damaged screw,test
+3610,Missing screw,test
+3612,Normal,test
+3614,Normal,test
+3616,Normal,test
+3618,Normal,test
+3620,Normal,test
+3622,Normal,test
+3624,Normal,test
+3626,Normal,test
+3628,Normal,test
+3630,Normal,test
+3632,Normal,test
+3634,Normal,test
+3636,Normal,test
+3638,Normal,test
+3640,Normal,test
+3642,Normal,test
+3644,Normal,test
+3646,Normal,test
+3648,Normal,test
+3650,Normal,test
+3652,Normal,test
+3654,Normal,test
+3656,Normal,test
+3658,Normal,test
+3660,Normal,test
+3662,Normal,test
+3664,Normal,test
+3666,Normal,test
+3668,Normal,test
+3670,Normal,test
+3672,Normal,test
+3674,Normal,test
+3676,Normal,test
+3678,Normal,test
+3680,Normal,test
+3682,Normal,test
+3684,Normal,test
+3686,Normal,test
+3688,Normal,test
+3690,Normal,test
+3692,Normal,test
+3694,Normal,test
+3696,Normal,test
+3698,Normal,test
+3700,Normal,test
+3702,Normal,test
+3704,Normal,test
+3706,Normal,test
+3708,Normal,test
+3710,Normal,test
+3712,Normal,test
+3714,Normal,test
+3716,Normal,test
+3718,Normal,test
+3720,Normal,test
+3722,Normal,test
+3724,Normal,test
+3726,Normal,test
+3728,Normal,test
+3730,Normal,test
+3732,Normal,test
+3734,Normal,test
+3736,Normal,test
+3738,Normal,test
+3740,Normal,test
+3742,Normal,test
+3744,Normal,test
+3746,Normal,test
+3748,Normal,test
+3750,Normal,test
+3752,Normal,test
+3754,Normal,test
+3756,Normal,test
+3758,Normal,test
+3760,Normal,test
+3762,Normal,test
+3764,Normal,test
+3766,Normal,test
+3768,Normal,test
+3770,Normal,test
+3772,Normal,test
+3774,Normal,test
+3776,Normal,test
+3778,Normal,test
+3780,Normal,test
+3782,Normal,test
+3784,Normal,test
+3786,Normal,test
+3788,Normal,test
+3790,Normal,test
+3792,Normal,test
+3794,Normal,test
+3796,Normal,test
+3798,Normal,test
+3800,Normal,test
+3802,Normal,test
+3804,Normal,test
+3806,Normal,test
+3808,Normal,test
+3810,Normal,test
+3812,Normal,test
+3814,Normal,test
+3816,Normal,test
+3818,Normal,test
+3820,Normal,test
+3822,Normal,test
+3824,Normal,test
+3826,Normal,test
+3828,Normal,test
+3830,Normal,test
+3832,Normal,test
+3834,Normal,test
+3836,Normal,test
+3838,Normal,test
+3840,Normal,test
+3842,Normal,test
+3844,Normal,test
+3846,Normal,test
+3848,Normal,test
+3850,Normal,test
+3852,Normal,test
+3854,Normal,test
+3856,Normal,test
+3858,Normal,test
+3860,Normal,test
+3862,Normal,test
+3864,Normal,test
+3866,Normal,test
+3868,Normal,test
+3870,Normal,test
+3872,Normal,test
+3874,Normal,test
+3876,Normal,test
+3878,Normal,test
+3880,Normal,test
+3882,Normal,test
+3884,Normal,test
+3886,Normal,test
+3888,Normal,test
+3890,Normal,test
+3892,Normal,test
+3894,Normal,test
+3896,Normal,test
+3898,Normal,test
+3900,Normal,test
+3902,Normal,test
+3904,Normal,test
+3906,Normal,test
+3908,Normal,test
+3910,Normal,test
+3912,Normal,test
+3914,Normal,test
+3916,Normal,test
+3918,Normal,test
+3920,Normal,test
+3922,Normal,test
+3924,Normal,test
+3926,Normal,test
+3928,Normal,test
+3930,Normal,test
+3932,Normal,test
+3934,Normal,test
+3936,Normal,test
+3938,Normal,test
+3940,Damaged screw,test
+3942,Damaged screw,test
+3944,Damaged screw,test
+3946,Damaged screw,test
+3948,Damaged screw,test
+3950,Normal,test
+3952,Damaged screw,test
+3954,Damaged screw,test
+3956,Normal,test
+3958,Damaged screw,test
+3960,Damaged screw,test
+3962,Damaged screw,test
+3964,Normal,test
+3966,Normal,test
+3968,Normal,test
+3970,Normal,test
+3972,Normal,test
+3974,Normal,test
+3976,Normal,test
+3978,Normal,test
+3980,Normal,test
+3982,Normal,test
+3984,Normal,test
+3986,Normal,test
+3988,Normal,test
+3990,Normal,test
+3992,Normal,test
+3994,Normal,test
+3996,Normal,test
+3998,Normal,test
+4000,Normal,test
+4002,Normal,test
+4004,Normal,test
+4006,Normal,test
+4008,Normal,test
+4010,Normal,test
+4012,Normal,test
+4014,Normal,test
+4016,Normal,test
+4018,Normal,test
+4020,Normal,test
+4022,Normal,test
+4024,Normal,test
+4026,Normal,test
+4028,Normal,test
+4030,Normal,test
+4032,Normal,test
+4034,Normal,test
+4036,Normal,test
+4038,Normal,test
+4040,Normal,test
+4042,Normal,test
+4044,Normal,test
+4046,Normal,test
+4048,Normal,test
+4050,Normal,test
+4052,Normal,test
+4054,Normal,test
+4056,Normal,test
+4058,Normal,test
+4060,Normal,test
+4062,Missing screw,test
+4064,Missing screw,test
+4066,Normal,test
+4068,Normal,test
+4070,Normal,test
+4072,Normal,test
+4074,Normal,test
+4076,Normal,test
+4078,Normal,test
+4080,Normal,test
+4082,Normal,test
+4084,Normal,test
+4086,Normal,test
+4088,Normal,test
+4090,Normal,test
+4092,Normal,test
+4094,Normal,test

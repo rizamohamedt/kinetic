@@ -1,0 +1,45 @@
+# Physical fault diagnosis on a UR3e
+
+Kinetic got **316 of 376** held-out screwdriving cycles right (84.0%). An Alibi 0.3.1 template adapter got **164** (43.6%). The difference came entirely from recognizing normal cycles. **Both named 49 of 106 faults correctly.** The adapter flagged more faults, including some it misclassified.
+
+| Outcome | Kinetic | Alibi adapter | Nearest template |
+|---|---:|---:|---:|
+| Correct overall | 316/376 | 164/376 | 162/376 |
+| Macro F1 | 0.503 | 0.340 | 0.332 |
+| False alarms on normal cycles | 3/270 | 155/270 | 144/270 |
+| Any fault flagged on faulty cycles | 50/106 | 88/106 | 87/106 |
+| Damaged screw correctly named | 0/34 | 6/34 | 0/34 |
+| Extra part correctly named | 2/23 | 3/23 | 5/23 |
+| Missing screw correctly named | 47/49 | 40/49 | 31/49 |
+
+Always guessing normal scores 270/376. Kinetic missed every damaged screw as a specific diagnosis. These are complete cycles on one setup with known fault types. The test does not establish online detection, transfer to a new robot or diagnosis of internal robot failures.
+
+[Every prediction](predictions.csv) · [All 2,045 source assignments](split.csv) · [Confusion matrices](results.json) (truth in rows, predictions in columns)
+
+## What the two methods see
+
+Both use the same labeled training cycles and 14 sensor channels. We interpolate each cycle to 256 positions in sample order using two tool channels, six wrench components and six currents. No process flags, commands, IDs, explicit duration or timestamps enter either predictor. Timing can still affect signal shape.
+
+* Kinetic fits 300 balanced Extra Trees on the mean, spread, extremes and mean absolute change in 1, 4 and 16 windows across each cycle.
+* We supply [Alibi](https://github.com/isabella-sciences/alibi) with a median normal trace and one median trace per fault, all from training. Each channel uses the normal training RMS deviation from its template. The action placeholder is unused. Alibi’s engine.compare uses its default onset and acceptance settings. Our adapter chooses the branch with the lowest fit error over the first 60% after onset if it beats normal, otherwise it returns normal. This forces one label even for ambiguous or unresolved rankings. It gives a task-specific comparison with a supervised classifier. Alibi does not ship this AURSAD classifier.
+* Alibi’s own onset detector triggered on **97/106 faults and 242/270 normal cycles**. An onset is a deviation, not a diagnosis. The CSV preserves the original status and alert separately.
+* The nearest-template control uses the same scaled templates over the full cycle without an onset gate.
+
+## Leakage checks
+
+The first split failed the duplicate check before training. We joined shard fragments by episode and grouped identical 256 × 14 inputs by SHA-256 before splitting. Among 2,045 labeled cycles we removed 423 redundant copies and both members of 61 pairs with conflicting labels. Only one unambiguous damaged-thread trace remained, too few to train and test separately. We also excluded 2,049 unlabeled supplementary cycles.
+
+Within each remaining class we sort by numeric episode ID, retain the earliest copy of each trace and reserve the last quarter rounded up. Five preceding cycles per class form a gap. This leaves 1,103 training, 20 gap and 376 test cycles. This split controls exact duplicates. It cannot rule out shared parts, sessions or related traces. Episode order within a class does not establish a global chronological split.
+
+## Reproduce
+
+From this directory with Python 3.12, allow about 3 GB for the input cache. The script verifies the [shard checksums](sha256.txt), fits on training data and regenerates the CSV and JSON files.
+
+```sh
+python3.12 -m venv /tmp/kinetic-aur
+/tmp/kinetic-aur/bin/python -m pip install -r requirements.txt
+/tmp/kinetic-aur/bin/python benchmark.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python verify.py
+```
+
+Błażej Leporowski, Daniella Tola, Casper Hansen and Alexandros Iosifidis recorded [AURSAD](https://doi.org/10.5281/zenodo.4559556) at 100 Hz with a UR3e and OnRobot screwdriver. We used the [FactoryNet conversion](https://huggingface.co/datasets/Forgis/FactoryNet/tree/3bea3cfc10545d898604f93170108576fd46d518/data). The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) source labels appear here with split assignments and derived predictions.

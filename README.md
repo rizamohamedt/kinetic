@@ -24,6 +24,10 @@ A 600 ms delay in joint 2 makes the Panda miss its pickup. Compare 16 explanatio
 
 Kinetic Servo predicted joint positions with lower error than Alibi 0.3.1 on **70/70 real robot recordings**. It did so using just the fit window of each episode and again with prior calibration. Both modes were tested on the same two datasets as the previous release. [Compare every episode](diagnosis/servo.csv).
 
+[Physical assembly faults](diagnosis/aursad/README.md) · [All 376 predictions](diagnosis/aursad/predictions.csv)
+
+On held-out UR3e screwdriving cycles, Kinetic classified **316/376** correctly versus **164/376** for our Alibi template adapter. Both named **49/106** faults correctly. Kinetic made fewer false alarms (3 vs 155) but missed all 34 damaged screws as a specific diagnosis.
+
 ## First run
 
 Already have [uv](https://docs.astral.sh/uv/) and a checkout? Run the example from the repository root with one command.
