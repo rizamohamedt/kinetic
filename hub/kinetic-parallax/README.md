@@ -22,6 +22,14 @@ The wide demo uses a synthetic calibration chart. Watch the small lettering soft
 
 [Inspect the 164 clips](https://rizamohamed.com/kinetic/#comparison) · [Source and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_v2) · [Kinetic collection](https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6)
 
+## Parallax Detail at 640 × 360
+
+[Download Parallax Detail](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-detail.zip?download=true) · [Scores and reproduction](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/detail)
+
+On all 164 real MemoBench clips, Detail reached **0.73532 SSIM** and **19.693 dB** at native 640 × 360. At the same size, v2 scored 0.73432 and repeating the input scored 0.58637. Detail scored 0.73201 excluding the input frame. We selected settings on 12 clips. On the other 152, SSIM rose from 0.72973 to 0.73069. Compare scores at the same resolution.
+
+Extract the Detail archive, install NumPy and OpenCV, then run `python demo.py` to generate a camera sweep. The v2 command below still runs the original model.
+
 ## Optional detail model for 128 × 128
 
 [Download the CPU model and scores](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-adaptive.zip?download=true) · [Training and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/adaptive)

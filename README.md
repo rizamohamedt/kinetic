@@ -76,6 +76,12 @@ The rover follows supplied waypoints. The gripper adjusts the jaws while a scrip
 
 Run `make check-policies` with uv and Make to rerun the policy, contact and risk tests. These are CPU simulations. [See which features run in the browser, on desktop and on recorded data.](docs/studio-and-data.md#product-coverage)
 
+## Real video and simulation
+
+[Parallax Detail](benchmark/detail/README.md) scored **0.73532 SSIM** at 640 × 360 across all 164 real MemoBench clips, up from 0.73432 at the same size. Excluding the supplied frame gives 0.73201. [Download the CPU renderer](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-detail.zip?download=true).
+
+[Run the G1 standing test](robots_lab/g1/README.md) or [export articulated furniture](studio_engine/catalogue/README.md). The furniture generator makes 2,880 sizes across four designs.
+
 ## Cloth and real recordings
 
 [Rotate the sheet and switch paths](https://rizamohamed.com/kinetic/#cloth) to see where the near edge lands. With the rear corners fixed and both front corners already held, the longer path passed [50 of 50 simulated settings](cloth_lab/README.md). The shorter path passed five.
