@@ -15,6 +15,7 @@ import phase
 import seating
 import temporal
 import transfer
+import trio
 
 
 def outputs(path):
@@ -66,6 +67,7 @@ def check(folder):
             ]
 
     for model, name in [
+        (trio, "trio.csv"),
         (knot, "knot.csv"),
         (temporal, "temporal.csv"),
         (fusion, "fusion.csv"),

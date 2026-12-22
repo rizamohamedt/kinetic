@@ -86,6 +86,7 @@ def main():
         ("kernel", "cutoffs", decide),
         ("envelope", "cutoffs", envelope.decide),
         ("transfer", "cutoffs", transfer.decide),
+        ("trio", "cutoffs", transfer.decide),
         ("knot", "cutoffs", transfer.decide),
         ("temporal", "cutoffs", transfer.decide),
         ("fusion", "cutoffs", transfer.decide),
@@ -100,7 +101,7 @@ def main():
             [[float(row[k]) for k in [*FAULTS, LABELS[0]]] for row in votes]
         )
         assert np.allclose(inputs.sum(1), 1) and (inputs >= 0).all()
-        if stem in ("envelope", "transfer", "fusion", "temporal", "knot"):
+        if stem in ("envelope", "transfer", "fusion", "temporal", "knot", "trio"):
             checks = np.array(
                 [[float(row["check_" + k]) for k in FAULTS] for row in votes]
             )
@@ -113,6 +114,30 @@ def main():
                 assert np.array_equal(inputs[:, :3], checks)
             decisions = classifier(inputs, checks, margins)
             caps, bound = alarm_bound(truth, inputs, checks)
+            if stem == "trio":
+                assert bound == 76
+
+                # Independently replay the ensemble from published component scores.
+                def columns(name, keys):
+                    return np.array(
+                        [[float(row[k]) for k in keys] for row in read(name + ".csv")]
+                    )
+
+                keys = [*FAULTS, LABELS[0]]
+                n, k, p = [columns(name, keys) for name in ("knot", "kernel", "phase")]
+                m = columns("knot", ["check_" + name for name in FAULTS])
+                sv = 4 * k - 3 * p
+                expected = np.column_stack(
+                    (
+                        m[:, 0] + 0.25 * (k[:, 0] + p[:, 0] - k[:, 3] - p[:, 3]),
+                        0.8 / (1 + np.exp(-m[:, 1])) + 0.2 * (sv[:, 1] - sv[:, 3]),
+                        0.8 * n[:, 2] + 0.2 * (p[:, 2] - p[:, 3]),
+                    )
+                )
+                np.testing.assert_allclose(
+                    inputs, 0.2 * n + 0.5 * k + 0.3 * p, rtol=0, atol=5.1e-9
+                )
+                np.testing.assert_allclose(checks, expected, rtol=0, atol=5.1e-8)
             if stem == "envelope":
                 assert caps == [[7, 9, 22, 24], [12, 12, 12, 15], [14, 37, 49, 49]]
                 assert bound == 71

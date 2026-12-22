@@ -1,5 +1,28 @@
 # Physical fault diagnosis on a UR3e
 
+## Trio · Knot, Kernel and Phase
+
+**Trio named 63 of 106 faults and raised four false alarms on 270 normal cycles.** Compared with Knot, Trio identified one more extra part and raised one fewer false alarm. Both correctly diagnosed only three damaged screws. The target of at least 92 correct diagnoses with at most three false alarms remains open.
+
+[Run four recordings in Colab](https://colab.research.google.com/github/rizamohamedt/kinetic/blob/main/diagnosis/aursad/try_trio.ipynb) · [Hugging Face](https://huggingface.co/rizamohamed/kinetic-trio) · [Download the CPU kit](https://huggingface.co/rizamohamed/kinetic-trio/resolve/main/kinetic-trio.zip?download=true) · [All predictions](trio.csv) · [Confusion matrices](trio.json)
+
+| Fault | Trio | Knot | Kernel | Phase | Trio false alarms |
+|---|---:|---:|---:|---:|---:|
+| Damaged screw | 3/34 | 3/34 | 23/34 | 26/34 | 0 |
+| Extra part | 12/23 | 11/23 | 16/23 | 16/23 | 2 |
+| Missing screw | 48/49 | 48/49 | 49/49 | 49/49 | 2 |
+| Correct diagnoses | 63/106 | 62/106 | 88/106 | 91/106 | 4 |
+
+Trio flagged 64 faulty cycles. It called one damaged screw missing and returned normal on 30 others. The [threshold audit](verify.py) finds an upper bound of 76 correct diagnoses at three alarms when the rankings and evidence scores stay fixed. This retrospective limit applies only to Trio on these cycles.
+
+### How the ensemble decides
+
+[Trio](trio.py) ranks faults with 50% Kernel, 30% Phase and 20% Knot. Kernel itself contains 75% Phase votes. The extra-part check isolates Kernel’s support vector machines by subtracting that Phase contribution. For damage, Trio adds a quarter of each of the Kernel and Phase damage-minus-normal scores to Knot’s neural margin. Missing screws use Knot’s vote and the Phase margin.
+
+We compared rules and calibrated cutoffs with five folds of the same 1,103 training cycles. Each component predicted cycles outside its own fitting fold. Under a budget of nine alarms on 803 normal training cycles, the selected rule named 21/97 damaged screws, 49/62 extra parts and 141/141 missing screws. Those 211/300 diagnoses informed model selection. The 376 evaluation cycles are the same ones used in earlier comparisons.
+
+The [NumPy exporter](export_trio.py) checks the complete ensemble against all 376 labels predicted by the training implementation and their ranking scores. The [verifier](verify.py) also reconstructs the combined scores from the published Knot, Kernel and Phase files.
+
 ## Knot · separate neural branches for damage and parts
 
 **Knot correctly diagnosed 62 of 106 faults with five false alarms on 270 normal cycles.** Temporal diagnosed one more fault and raised two more alarms. The goal of 92 diagnoses with at most three alarms remains open.
@@ -304,6 +327,9 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /tmp/kinetic-aur/bin/python dictionary.
 /tmp/kinetic-aur/bin/python export_temporal.py /tmp/aur-data /tmp/kinetic-temporal
 /tmp/kinetic-aur/bin/python /tmp/kinetic-temporal/run.py
 /tmp/kinetic-aur/bin/python knot.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python trio.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python export_trio.py /tmp/aur-data /tmp/trio-kit
+/tmp/kinetic-aur/bin/python /tmp/trio-kit/run.py
 /tmp/kinetic-aur/bin/python verify.py
 /tmp/kinetic-aur/bin/python check_blind.py /tmp/aur-data
 ```

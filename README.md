@@ -14,6 +14,12 @@
 
 **Six seconds to park.** The rover has to pass two markers, clear the column and turn back. On this route the learned policy parks in **4.10 s**. The original script runs out of time. [Switch to the tuned script](https://rizamohamed.com/kinetic/#rl) and it parks in 4.40 s.
 
+## Why did a damaged screw pass inspection?
+
+[Run Trio in Colab](https://colab.research.google.com/github/rizamohamedt/kinetic/blob/main/diagnosis/aursad/try_trio.ipynb) · [Get the model on Hugging Face](https://huggingface.co/rizamohamed/kinetic-trio) · [Download the offline kit](https://huggingface.co/rizamohamed/kinetic-trio/resolve/main/kinetic-trio.zip?download=true) · [Compare results](diagnosis/aursad/README.md)
+
+Plot torque and force on four UR3e training recordings. The first shows a damaged screw that Trio calls normal. Inspect the evidence behind that decision and compare it with the cutoff. On 376 separate evaluation cycles, Trio combined Knot, Kernel and Phase to identify **63/106 faults with four false alarms**, including only 3/34 damaged screws.
+
 ## Diagnose a screwdriving cycle on your CPU
 
 [Download Kinetic Temporal (624 KiB)](https://huggingface.co/rizamohamed/kinetic-temporal/resolve/main/kinetic-temporal.zip?download=true) · [Hugging Face model card](https://huggingface.co/rizamohamed/kinetic-temporal) · [All 376 predictions](diagnosis/aursad/temporal.csv)
