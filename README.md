@@ -3,7 +3,8 @@
 <p align="center">
   <a href="https://rizamohamed-kinetic.static.hf.space/rl/index.html"><strong>Drive the rover</strong></a> ·
   <a href="https://rizamohamed.com/kinetic/">Open the player</a> ·
-  <a href="https://colab.research.google.com/github/rizamohamedt/kinetic/blob/main/rl/try_kinetic.ipynb">Run in Colab</a> ·
+  <a href="https://colab.research.google.com/github/rizamohamedt/kinetic/blob/main/rl/try_kinetic.ipynb">Run policies in Colab</a> ·
+  <a href="https://colab.research.google.com/github/rizamohamedt/kinetic/blob/main/benchmark/parallax_v2/try_parallax.ipynb">Animate a photo</a> ·
   <a href="https://huggingface.co/rizamohamed/kinetic-rl">Hugging Face</a> ·
   <a href="https://rizamohamed.com/kinetic/docs/">Docs</a>
 </p>

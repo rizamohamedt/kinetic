@@ -14,6 +14,10 @@ tags:
 
 # Kinetic Parallax v2
 
+[**Turn a photo into a four-second camera sweep in Colab**](https://colab.research.google.com/github/rizamohamedt/kinetic/blob/main/benchmark/parallax_v2/try_parallax.ipynb)
+
+Run all cells on CPU to try the chart below, or choose **Upload** to use one of your own photos. Pick left or right, then save the 640 × 360 MP4. The notebook center-crops to 16:9. It uses a preset camera path and keeps objects still. Edges can blur where the photo has no information.
+
 Render a handheld camera move from one image and a known path. On 164 real MemoBench clips at 640 × 360, Parallax reached **0.73100 SSIM** across the 80 frames after the input. Twelve clips guided development.
 
 ![A wide calibration chart stays fixed on the left as the camera turns and returns on the right](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/demo.gif)
