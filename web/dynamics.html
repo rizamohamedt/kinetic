@@ -1,0 +1,322 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kinetic · Dynamics</title><link rel="icon" href="kinetic.png"><link rel="stylesheet" href="guide.css"><header><a href="/" class="brand"><img src="kinetic.png" alt="">kinetic</a><nav><a href="guide.html">Guide</a><a href="api.html">API</a><a href="geometry.html">Geometry</a><a aria-current="page" href="dynamics.html">Dynamics</a></nav><a class="studio" href="/">Open studio ↗</a></header><main><aside><div class="rail"><div class="cap">On this page</div><a href="#from-a-waypoint-to-a-joint-command">From a waypoint to a joint command</a><a href="#force-available-at-the-jaws">Force available at the jaws</a><a href="#integration-sensing-and-task-success">Integration, sensing and task success</a><a href="#what-a-replay-can-establish">What a replay can establish</a><a href="#reconstructing-a-view-from-memory">Reconstructing a view from memory</a><div class="cap">Resources</div><a href="results.html">Clip explorer</a><a href="openapi.json">OpenAPI schema</a><a href="https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6">Hugging Face ↗</a><a href="https://github.com/rizamohamedt/kinetic">GitHub ↗</a></div></aside><article><h1 id="dynamics-contact-and-visual-memory" tabindex="-1">Dynamics, contact and visual memory</h1>
+<p>In trial 100425, two fingers touch a 448.2 g cylinder. With the Firm controller the cylinder rises <strong>0.78 mm</strong> and slips. With Precision it rises <strong>148.64 mm</strong> and comes to rest <strong>0.76 mm</strong> from the bowl center. Both controllers use the same 22 N limit per finger. The difference comes from how much of that force the controller can sustain and how much acceleration it asks the object to follow.</p>
+<p>The same distinction matters when predicting images. A command describes where the hand should go. Contact determines whether the object goes with it. The <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/engine.py#L174-L255">Panda simulator</a> resolves those contacts. The <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/run.py#L73-L161">camera revisit experiment</a> asks what a predictor can infer when it has only earlier views of the scene.</p>
+<h2 id="from-a-waypoint-to-a-joint-command" tabindex="-1">From a waypoint to a joint command</h2>
+<p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/scene.py">scene generator</a> supplies the object geometry and initial pose, destination and camera calibration. The <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/planner.py#L48-L98">planner</a> uses that geometry directly. It approaches from above, descends, closes the jaws, lifts, transfers, lowers, releases, retreats and returns home. The target remains a free rigid body throughout the rollout.</p>
+<p>Let <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">p_h</annotation></semantics></math></span></eq> and <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">R_h</annotation></semantics></math></span></eq> be the hand position and orientation in world coordinates. The tool center lies 102.9 mm along the hand's local <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span></eq> axis. The <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/planner.py#L11-L46">inverse kinematics solver</a> aims the tool downward and uses the skew part of the orientation discrepancy as a local rotation error.</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>p</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>p</mi><mi>h</mi></msub><mo>+</mo><mn>0.1029</mn><mtext> </mtext><msub><mi>R</mi><mi>h</mi></msub><msub><mi>e</mi><mi>z</mi></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mo>⋆</mo></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">diag</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>D</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>R</mi><mo>⋆</mo></msub><msubsup><mi>R</mi><mi>h</mi><mi mathvariant="normal">⊤</mi></msubsup></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>e</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>p</mi><mo>⋆</mo></msub><mo>−</mo><mi>p</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">vee</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mo stretchy="false">(</mo><mi>D</mi><mo>−</mo><msup><mi>D</mi><mi mathvariant="normal">⊤</mi></msup><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo fence="true">)</mo></mrow></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+p &amp;= p_h + 0.1029\,R_h e_z \\
+R_\star &amp;= \operatorname{diag}(1,-1,-1) \\
+D &amp;= R_\star R_h^\top \\
+e &amp;= \begin{bmatrix}
+p_\star-p \\[2pt]
+\operatorname{vee}\!\left((D-D^\top)/2\right)
+\end{bmatrix}
+\end{aligned}
+</annotation></semantics></math></span></section><p>Here <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">vee</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">\operatorname{vee}</annotation></semantics></math></span></eq> extracts entries <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math></span></eq>, <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,3)</annotation></semantics></math></span></eq> and <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2,1)</annotation></semantics></math></span></eq> of a skew matrix. For the six-row tool Jacobian <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi></mrow><annotation encoding="application/x-tex">J</annotation></semantics></math></span></eq> restricted to the seven arm joints, the damped least-squares update is</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>q</mi><mo>=</mo><msup><mi>J</mi><mi mathvariant="normal">⊤</mi></msup><mo stretchy="false">(</mo><mi>J</mi><msup><mi>J</mi><mi mathvariant="normal">⊤</mi></msup><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><msub><mi>I</mi><mn>6</mn></msub><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>e</mi></mrow><annotation encoding="application/x-tex">\Delta q = J^\top (J J^\top + 10^{-5} I_6)^{-1} e
+</annotation></semantics></math></span></section><p>The solver rescales the update if any joint would move more than 0.18 rad in one iteration, then clips each angle 0.005 rad inside its joint limits. It accepts a maximum absolute error component below <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\times10^{-7}</annotation></semantics></math></span></eq> and raises an error after 35 unsuccessful iterations. This tolerance applies to the planning model. Servo tracking and object placement have their own errors.</p>
+<h3 id="timing-and-acceleration" tabindex="-1">Timing and acceleration</h3>
+<p>Between Cartesian waypoints, the planner advances by a fifth-degree polynomial. For a move of duration <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span></eq> and normalized time <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">s=t/T</annotation></semantics></math></span></eq>,</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>b</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>10</mn><msup><mi>s</mi><mn>3</mn></msup><mo>−</mo><mn>15</mn><msup><mi>s</mi><mn>4</mn></msup><mo>+</mo><mn>6</mn><msup><mi>s</mi><mn>5</mn></msup></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub><mo>+</mo><mi>b</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msup><mi>b</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>60</mn><mi>s</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>s</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+b(s) &amp;= 10s^3-15s^4+6s^5 \\
+p(t) &amp;= p_0 + b(s)(p_1-p_0) \\
+b&#x27;&#x27;(s) &amp;= 60s(1-s)(1-2s)
+\end{aligned}
+</annotation></semantics></math></span></section><p>Velocity and acceleration vanish at both endpoints. For a vertical lift of height <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span></eq>, the maximum positive acceleration occurs at <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><msqrt><mn>3</mn></msqrt><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">s=(3-\sqrt{3})/6</annotation></semantics></math></span></eq>.</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mfrac><mn>10</mn><msqrt><mn>3</mn></msqrt></mfrac><mfrac><mi>h</mi><msup><mi>T</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">a_{\max}=\frac{10}{\sqrt{3}}\frac{h}{T^2}
+</annotation></semantics></math></span></section><p>This is the acceleration of the continuous reference. The implementation rounds each motion and dwell to a whole number of capture intervals, solves IK at those samples, then interpolates the resulting joint targets. At 20 Hz, the Standard lift requested at 0.92 s takes 18 intervals, or 0.90 s.</p>
+<h2 id="force-available-at-the-jaws" tabindex="-1">Force available at the jaws</h2>
+<p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/world.py#L167-L228">model builder</a> starts with the <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/panda/panda.xml">Panda model</a>, enables gravity compensation on the moving robot links and replaces the coupled gripper tendon with two independent slide servos. The seven arm servos use position and velocity gains with torque limits of 87 N·m on joints 1–4 and 12 N·m on joints 5–7. The object and distractors respond to gravity and contact.</p>
+<p>For a finger slide at position <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span></eq> with target <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span></eq>, the signed servo effort in newtons is</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">clip</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><msub><mi>k</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>u</mi><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>k</mi><mi>v</mi></msub><mover accent="true"><mi>x</mi><mo>˙</mo></mover><mo separator="true">,</mo><mo>−</mo><mn>22</mn><mo separator="true">,</mo><mn>22</mn><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_{\rm motor}=\operatorname{clip}\!\left(k_p(u-x)-k_v\dot{x},-22,22\right)
+</annotation></semantics></math></span></section><p>Each target is bounded between 0 and 40 mm. The open target is 39 mm per side. For object width <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span></eq> and requested preload distance <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span></eq>, the closed target is <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>w</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\max(0,w/2-\delta)</annotation></semantics></math></span></eq>. A stationary finger stopped at the nominal surface therefore requests approximately <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>22</mn><mo separator="true">,</mo><msub><mi>k</mi><mi>p</mi></msub><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>δ</mi><mo separator="true">,</mo><mi>w</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\min(22,k_p\min(\delta,w/2))</annotation></semantics></math></span></eq> newtons. Preload describes the distance between the blocked slide and its command. It does not prescribe penetration into the object.</p>
+<table>
+<thead>
+<tr>
+<th>Setting at 20 Hz</th>
+<th style="text-align:right">Standard</th>
+<th style="text-align:right">Firm</th>
+<th style="text-align:right">Precision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position gain, N/m</td>
+<td style="text-align:right">850</td>
+<td style="text-align:right">850</td>
+<td style="text-align:right">1,000</td>
+</tr>
+<tr>
+<td>Velocity gain, N·s/m</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">25</td>
+</tr>
+<tr>
+<td>Requested preload per side</td>
+<td style="text-align:right">9 mm</td>
+<td style="text-align:right">24 mm</td>
+<td style="text-align:right">24 mm</td>
+</tr>
+<tr>
+<td>Nominal force per side after clipping</td>
+<td style="text-align:right">7.65 N</td>
+<td style="text-align:right">20.40 N</td>
+<td style="text-align:right">22.00 N</td>
+</tr>
+<tr>
+<td>Lift / transfer / lower motion, s</td>
+<td style="text-align:right">0.90 / 1.35 / 0.95</td>
+<td style="text-align:right">1.50 / 1.70 / 1.50</td>
+<td style="text-align:right">2.60 / 2.60 / 2.60</td>
+</tr>
+<tr>
+<td>Nominal release clearance</td>
+<td style="text-align:right">3.0 mm</td>
+<td style="text-align:right">0.2 mm</td>
+<td style="text-align:right">0.2 mm</td>
+</tr>
+<tr>
+<td>Episode duration / samples</td>
+<td style="text-align:right">8.4 s / 169</td>
+<td style="text-align:right">11.2 s / 225</td>
+<td style="text-align:right">14.3 s / 287</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/rizamohamedt/kinetic/blob/main/control_lab/grip.py">Firm and Precision</a> move the jaws over one second using a trapezoidal velocity profile. Each ramp occupies 20% of the interval. For travel <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span></eq>, the top speed of the command is <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>0.8</mn><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d/(0.8T)</annotation></semantics></math></span></eq>, at most 48.75 mm/s here. The <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/world.py#L211-L226">runtime gains</a> also change under Precision. A comparison with Firm combines a change in timing and a change in servo response.</p>
+<h3 id="why-the-cylinder-slipped" tabindex="-1">Why the cylinder slipped</h3>
+<p>For two opposing, equally loaded contacts with normal force <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span></eq> per side and sliding friction coefficient <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span></eq>, the ideal upward friction capacity is <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>μ</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">2\mu N</annotation></semantics></math></span></eq>. Supporting mass <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span></eq> while accelerating upward at <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span></eq> requires</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">q</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>m</mi><mo stretchy="false">(</mo><mi>g</mi><mo>+</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>μ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">N_{\rm required}=\frac{m(g+a)}{2\mu}
+</annotation></semantics></math></span></section><p>For <a href="https://github.com/rizamohamedt/kinetic/blob/main/control_lab/results/stress.csv">seed 100425</a>, <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.4482</mn></mrow><annotation encoding="application/x-tex">m=0.4482</annotation></semantics></math></span></eq> kg and <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0.1014</mn></mrow><annotation encoding="application/x-tex">\mu=0.1014</annotation></semantics></math></span></eq>. At rest the estimate is <strong>21.68 N</strong> per finger. The cylinder radius is 25 mm. Even a zero opening target at the original 850 N/m gain requests only 21.25 N at that radius. The requested lift extends from 35 mm to 184 mm above the table, so <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.149</mn></mrow><annotation encoding="application/x-tex">h=0.149</annotation></semantics></math></span></eq> m.</p>
+<table>
+<thead>
+<tr>
+<th>Controller</th>
+<th style="text-align:right">Peak reference acceleration</th>
+<th style="text-align:right">Estimated peak demand per side</th>
+<th style="text-align:right">Simulated maximum lift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td style="text-align:right">1.062 m/s²</td>
+<td style="text-align:right">24.03 N</td>
+<td style="text-align:right">0.06 mm</td>
+</tr>
+<tr>
+<td>Firm</td>
+<td style="text-align:right">0.382 m/s²</td>
+<td style="text-align:right">22.53 N</td>
+<td style="text-align:right">0.78 mm</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td style="text-align:right">0.127 m/s²</td>
+<td style="text-align:right">21.96 N</td>
+<td style="text-align:right">148.64 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Precision leaves about 0.04 N of ideal margin at peak acceleration. The estimate assumes perfectly symmetric contacts and ignores lateral loads, torque, compliance and tracking error. It explains the sensitivity of this case. It cannot certify a grasp. The <a href="https://github.com/rizamohamedt/kinetic/blob/main/control_lab/precision.py">paired trial code</a> and <a href="https://github.com/rizamohamedt/kinetic/blob/main/control_lab/results/precision/summary.json">recorded summaries</a> compare the controllers on the same configurations.</p>
+<h2 id="integration-sensing-and-task-success" tabindex="-1">Integration, sensing and task success</h2>
+<p>For a capture rate <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span></eq>, the <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/world.py#L167-L178">simulation clock</a> uses <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi mathvariant="normal">round</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>600</mn><mi mathvariant="normal">/</mi><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">n=\max(1,\operatorname{round}(600/f))</annotation></semantics></math></span></eq> physics steps per sample and <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>n</mi><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Delta t=1/(nf)</annotation></semantics></math></span></eq>. At 20 Hz each 50 ms interval contains 30 steps. For step <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span></eq> between samples <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span></eq> and <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i+1</annotation></semantics></math></span></eq>, the <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/engine.py#L174-L254">rollout</a> supplies the command</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>u</mi><mi>i</mi></msub><mo>+</mo><mfrac><mi>k</mi><mi>n</mi></mfrac><mo stretchy="false">(</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>k</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">u_{i,k}=u_i+\frac{k}{n}(u_{i+1}-u_i),\qquad k=1,\ldots,n
+</annotation></semantics></math></span></section><p>MuJoCo advances the model with the <code>implicitfast</code> integrator and an elliptic contact cone. At each capture point the engine recomputes derived quantities so positions and contact estimates share the same timestamp. The exported <code>action[i]</code> holds the next target, with the last row repeated. The full-precision <code>sim_ctrl[i]</code> holds the target at the current sample.</p>
+<h3 id="what-a-tactile-cell-measures" tabindex="-1">What a tactile cell measures</h3>
+<p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/engine.py#L76-L112">contact sensor</a> sums the nonnegative normal component of each target–finger contact wrench. It assigns contacts by finger body. A contact outside the nominal pad is clipped to the map edge. For a contact at finger-local coordinates <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x,y,z)</annotation></semantics></math></span></eq> in metres, its continuous column and row are</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>u</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">clip</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mn>16</mn><mo stretchy="false">(</mo><mi>x</mi><mi mathvariant="normal">/</mi><mn>0.017</mn><mo>+</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>−</mo><mn>0.5</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>15</mn><mo fence="true">)</mo></mrow></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi mathvariant="normal">clip</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mn>16</mn><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>0.0445</mn><mo>−</mo><mi>z</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>0.018</mn><mo>+</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>−</mo><mn>0.5</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>15</mn><mo fence="true">)</mo></mrow></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+u &amp;= \operatorname{clip}\!\left(16(x/0.017+0.5)-0.5,0,15\right) \\
+v &amp;= \operatorname{clip}\!\left(16((0.0445-z)/0.018+0.5)-0.5,0,15\right)
+\end{aligned}
+</annotation></semantics></math></span></section><p>Each normal load <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">F_c</annotation></semantics></math></span></eq> spreads over the <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mo>×</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">16\times16</annotation></semantics></math></span></eq> grid with a Gaussian kernel of width 0.95 cells. Renormalizing each kernel on the finite grid preserves total force even at an edge.</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>w</mi><mrow><mi>c</mi><mi>i</mi><mi>j</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>j</mi><mo>−</mo><msub><mi>u</mi><mi>c</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>i</mi><mo>−</mo><msub><mi>v</mi><mi>c</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>0.95</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mo fence="true">)</mo></mrow></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>T</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><munder><mo>∑</mo><mi>c</mi></munder><msub><mi>F</mi><mi>c</mi></msub><mfrac><msub><mi>w</mi><mrow><mi>c</mi><mi>i</mi><mi>j</mi></mrow></msub><mrow><munder><mo>∑</mo><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi></mrow></munder><msub><mi>w</mi><mrow><mi>c</mi><mi>a</mi><mi>b</mi></mrow></msub></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></munder><msub><mi>T</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><munder><mo>∑</mo><mi>c</mi></munder><msub><mi>F</mi><mi>c</mi></msub></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+w_{cij}&amp;=\exp\!\left(-\frac{(j-u_c)^2+(i-v_c)^2}{2(0.95)^2}\right) \\
+T_{ij}&amp;=\sum_c F_c\frac{w_{cij}}{\sum_{a,b}w_{cab}} \\
+\sum_{i,j}T_{ij}&amp;=\sum_c F_c
+\end{aligned}
+</annotation></semantics></math></span></section><p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/engine.py#L275-L309">pressure export</a> divides each cell's force by the nominal area <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mo>×</mo><mn>18</mn><mi mathvariant="normal">/</mi><mn>256</mn></mrow><annotation encoding="application/x-tex">17\times18/256</annotation></semantics></math></span></eq> mm². Numerically, <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>256000</mn><mtext> </mtext><msub><mi>T</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi mathvariant="normal">/</mi><mn>306</mn></mrow><annotation encoding="application/x-tex">P_{ij}=256000\,T_{ij}/306</annotation></semantics></math></span></eq> kPa. This is a spatial average of simulated normal force. The kernel does not model pad deformation, shear or local material stress.</p>
+<p>The motor limit bounds actuator effort. Contact impulses can produce larger normal loads. In the <a href="https://github.com/rizamohamedt/kinetic/blob/main/control_lab/results/summary.json">Firm stress audit</a>, the largest actuator effort was 21.31 N and the largest one-sided contact load was 32.29 N. Measured slide speed exceeded 50 mm/s in five trials, including a 794.6 mm/s rebound on the failed grasp. The <a href="https://github.com/rizamohamedt/kinetic/blob/main/control_lab/control_cli.py">independent replay</a> samples every physics step, so it can detect peaks missed by the 20 Hz episode summary. These rates are a limitation of the simulation for hardware use.</p>
+<h3 id="the-seven-checks" tabindex="-1">The seven checks</h3>
+<p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/engine.py#L114-L171">evaluator</a> requires every check below. At 20 Hz the sustained-grasp window is three consecutive samples and the final window contains five samples. For other capture rates the lengths are <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mi mathvariant="normal">round</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0.15</mn><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\max(2,\operatorname{round}(0.15f))</annotation></semantics></math></span></eq> and <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mi mathvariant="normal">round</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0.25</mn><mi>f</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\max(2,\operatorname{round}(0.25f))</annotation></semantics></math></span></eq>.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bilateral grasp</td>
+<td>At least once, both normal forces exceed 0.2 N.</td>
+</tr>
+<tr>
+<td>Lifted while grasped</td>
+<td>Throughout the sustained window, both forces exceed 0.2 N and the target is more than 60 mm above its initial height.</td>
+</tr>
+<tr>
+<td>Inside goal</td>
+<td>Final horizontal error is below the available radius and vertical support error is below 3 mm.</td>
+</tr>
+<tr>
+<td>Upright</td>
+<td>Final tilt is below 10°.</td>
+</tr>
+<tr>
+<td>Released</td>
+<td>During the final window both forces stay below 0.05 N. The final measured gap exceeds object width by more than 4 mm.</td>
+</tr>
+<tr>
+<td>Supported</td>
+<td>At every final-window sample, a target–goal contact has normal force above 0.0001 N.</td>
+</tr>
+<tr>
+<td>Settled</td>
+<td>Final translational speed is below 15 mm/s and every final-window position is within 2 mm of the last position.</td>
+</tr>
+</tbody>
+</table>
+<p>For a destination with horizontal dimensions <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo separator="true">,</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">W,D</annotation></semantics></math></span></eq> and wall thickness <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span></eq>, the available radius is <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>W</mi><mo separator="true">,</mo><mi>D</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mi>b</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\min(W,D)/2-b-r</annotation></semantics></math></span></eq>. The conservative footprint radius <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span></eq> is 54 mm for the mug including its handle, 25 mm for the cylinder and <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">24\sqrt2</annotation></semantics></math></span></eq> mm for the block. The desired center height is half the object height plus the support height. With the exported quaternion ordered <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo separator="true">,</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x,y,z,w)</annotation></semantics></math></span></eq>, tilt is <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>arccos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi mathvariant="normal">clip</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo separator="true">,</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\arccos(\operatorname{clip}(1-2(x^2+y^2),-1,1))</annotation></semantics></math></span></eq>.</p>
+<h3 id="paired-controller-results" tabindex="-1">Paired controller results</h3>
+<p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/trials.py">trial generator</a> varies object, goal, transfer direction, distractors, mass and fingertip friction. Standard loads span 40–140 g with friction coefficients from 0.8 to 1.8. Stress loads span 180–450 g with coefficients from 0.1 to 0.65. The controllers share the same configuration on each row. Each cell below gives successful placements out of 1,000 followed by the median horizontal error in millimetres <strong>across all attempts</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Suite and seed range</th>
+<th style="text-align:right">Standard</th>
+<th style="text-align:right">Firm</th>
+<th style="text-align:right">Precision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/rizamohamedt/kinetic/blob/main/control_lab/results/precision/standard.csv">Standard 100001–101000</a></td>
+<td style="text-align:right">1,000 / 0.733</td>
+<td style="text-align:right">1,000 / 0.510</td>
+<td style="text-align:right">1,000 / 0.290</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rizamohamedt/kinetic/blob/main/control_lab/results/precision/stress.csv">Stress 100001–101000</a></td>
+<td style="text-align:right">789 / 0.626</td>
+<td style="text-align:right">999 / 0.330</td>
+<td style="text-align:right">1,000 / 0.589</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rizamohamedt/kinetic/blob/main/control_lab/results/precision/stress2.csv">Stress 200001–201000</a></td>
+<td style="text-align:right">775 / 0.625</td>
+<td style="text-align:right">998 / 0.334</td>
+<td style="text-align:right">1,000 / 0.574</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rizamohamedt/kinetic/blob/main/control_lab/results/precision/fresh.csv">Fresh stress 300001–301000</a></td>
+<td style="text-align:right">793 / 0.625</td>
+<td style="text-align:right">998 / 0.334</td>
+<td style="text-align:right">1,000 / 0.550</td>
+</tr>
+</tbody>
+</table>
+<p>The first two stress blocks informed Precision development. On the fresh block, Precision recovered the two Firm misses at a cost of 3.1 additional seconds per episode. Firm still finished closer to the goal center at the median. A controller can make more successful placements while losing some typical positioning accuracy. These tests cover the listed simulation ranges and scripted pickup geometry.</p>
+<h2 id="what-a-replay-can-establish" tabindex="-1">What a replay can establish</h2>
+<p><a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/predict.py#L28-L93">Forward replay</a> uses the full initial generalized position and velocity, scene parameters, known dynamics and the command sequence. It does not read later observed states during prediction. Holding both jaw targets at 39 mm preserves the arm commands and gives an alternative trajectory.</p>
+<p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/studio_engine/predict.py#L95-L163">comparison</a> excludes frame zero. For <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span></eq> future frames it reports object-center RMSE in metres,</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><mi>L</mi></mfrac><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>L</mi></munderover><mi mathvariant="normal">∥</mi><msub><mover accent="true"><mi>p</mi><mo>^</mo></mover><mi>t</mi></msub><mo>−</mo><msub><mi>p</mi><mi>t</mi></msub><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">E_{\rm pose}=\sqrt{\frac{1}{L}\sum_{t=1}^{L}\|\hat p_t-p_t\|_2^2}
+</annotation></semantics></math></span></section><p>The three coordinate errors contribute to one squared distance per frame. RGB and depth errors instead average over individual scalar samples. Identical RGB is recorded as <code>rgb_exact=true</code> with a null PSNR. Exact replay checks numerical consistency under the same physics. Comparing changed commands to the factual run measures divergence. A single factual recording provides no ground truth for the alternative action.</p>
+<h2 id="reconstructing-a-view-from-memory" tabindex="-1">Reconstructing a view from memory</h2>
+<p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/apparatus.py#L13-L106">camera experiment</a> uses 24 seeded scenes and two turns per scene, 25° and 45°. Each 320 × 240 source image has calibrated RGB and optical-axis depth. The final off-axis image contains no visible target object in any of the 48 views. Three older views look toward the table from different positions. None uses the requested camera pose.</p>
+<p>For pixel <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>p</mi><mo>~</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mi mathvariant="normal">⊤</mi></msup></mrow><annotation encoding="application/x-tex">\tilde p=(u,v,1)^\top</annotation></semantics></math></span></eq> at depth <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span></eq>, let <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>R</mi><mi>s</mi></msub><mo separator="true">,</mo><msub><mi>t</mi><mi>s</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(R_s,t_s)</annotation></semantics></math></span></eq> and <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>R</mi><mi>q</mi></msub><mo separator="true">,</mo><msub><mi>t</mi><mi>q</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(R_q,t_q)</annotation></semantics></math></span></eq> map source and query coordinates into the world. The <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/reprojection.py#L28-L44">reprojection code</a> uses integer pixel centers, with camera axes pointing right, down and forward.</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>R</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mi>d</mi><msubsup><mi>K</mi><mi>s</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mover accent="true"><mi>p</mi><mo>~</mo></mover><mo stretchy="false">)</mo><mo>+</mo><msub><mi>t</mi><mi>s</mi></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msubsup><mi>R</mi><mi>q</mi><mi mathvariant="normal">⊤</mi></msubsup><mo stretchy="false">(</mo><mi>X</mi><mo>−</mo><msub><mi>t</mi><mi>q</mi></msub><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mi>p</mi><mo>^</mo></mover></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>K</mi><mi>q</mi></msub><mi>Y</mi><msub><mo stretchy="false">)</mo><mrow><mn>1</mn><mo>:</mo><mn>2</mn></mrow></msub></mrow><msub><mi>Y</mi><mi>z</mi></msub></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+X &amp;= R_s(dK_s^{-1}\tilde p)+t_s \\
+Y &amp;= R_q^\top(X-t_q) \\
+\hat p &amp;= \frac{(K_qY)_{1:2}}{Y_z}
+\end{aligned}
+</annotation></semantics></math></span></section><p>Only positive source and query depths contribute. Each projected sample votes for up to four neighboring pixels with bilinear weights above 0.02. At each destination pixel, the <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/reprojection.py#L68-L121">depth test</a> retains samples satisfying</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>≤</mo><msub><mi>z</mi><mi>min</mi><mo>⁡</mo></msub><mo>+</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0.003</mn><mo separator="true">,</mo><mn>0.008</mn><msub><mi>z</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">z \le z_{\min}+\max(0.003,0.008z_{\min})
+</annotation></semantics></math></span></section><p>The renderer averages surviving colors by weight. It fills holes with a coarse-to-fine pyramid that averages valid children and bilinearly upsamples missing values. Coverage counts pixels touched <strong>before</strong> filling. A separate <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/run.py#L26-L45">visibility test</a> backprojects query depth into the source and checks agreement within the larger of 5 mm or 1% of depth. Only scoring uses the query depth and target masks.</p>
+<h3 id="the-background-can-hide-a-wrong-object" tabindex="-1">The background can hide a wrong object</h3>
+<p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/run.py#L73-L161">paired experiment</a> renders predictions before either target. It scores the same predictions once with the original scene and once after a successful pick and place. Each column below pools 48 comparisons over the same 24 scenes.</p>
+<table>
+<thead>
+<tr>
+<th>Source views</th>
+<th style="text-align:right">Static PSNR</th>
+<th style="text-align:right">After action PSNR</th>
+<th style="text-align:right">After action object-region MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latest off-axis view</td>
+<td style="text-align:right">17.83 dB</td>
+<td style="text-align:right">17.77 dB</td>
+<td style="text-align:right">5,460</td>
+</tr>
+<tr>
+<td>Four recent off-axis views</td>
+<td style="text-align:right">17.82 dB</td>
+<td style="text-align:right">17.76 dB</td>
+<td style="text-align:right">5,429</td>
+</tr>
+<tr>
+<td>One earlier tabletop view</td>
+<td style="text-align:right">28.91 dB</td>
+<td style="text-align:right">23.92 dB</td>
+<td style="text-align:right">11,158</td>
+</tr>
+<tr>
+<td>Three earlier views plus latest</td>
+<td style="text-align:right">30.37 dB</td>
+<td style="text-align:right">24.23 dB</td>
+<td style="text-align:right">11,500</td>
+</tr>
+</tbody>
+</table>
+<p>In the <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/results/summary.json">recorded results</a>, four-view memory reduces post-action whole-image MSE by a factor of 4.43 relative to the latest view. Yet its error over the union of the old and new object silhouettes more than doubles. The stored views reconstruct the kitchen well and still place the object at its former location.</p>
+<p>For a region <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">S_j</annotation></semantics></math></span></eq> in comparison <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span></eq>, <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/run.py#L163-L200">pooled error</a> weights each eligible pixel equally. RGB values lie in the range 0–255.</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>E</mi><mi>S</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>j</mi></munder><munder><mo>∑</mo><mrow><mi>p</mi><mo>∈</mo><msub><mi>S</mi><mi>j</mi></msub></mrow></munder><mi mathvariant="normal">∥</mi><msub><mover accent="true"><mi>I</mi><mo>^</mo></mover><mi>j</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>I</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><mn>3</mn><munder><mo>∑</mo><mi>j</mi></munder><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mrow><mi mathvariant="normal">PSNR</mi><mo>⁡</mo></mrow><mi>S</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>10</mn><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>10</mn></msub><mrow><mo fence="true">(</mo><mfrac><msup><mn>255</mn><mn>2</mn></msup><msub><mi>E</mi><mi>S</mi></msub></mfrac><mo fence="true">)</mo></mrow></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}
+E_S &amp;= \frac{\sum_j\sum_{p\in S_j}\|\hat I_j(p)-I_j(p)\|_2^2}
+{3\sum_j |S_j|} \\
+\operatorname{PSNR}_S &amp;=10\log_{10}\left(\frac{255^2}{E_S}\right)
+\end{aligned}
+</annotation></semantics></math></span></section><p>The table uses full-image pooled PSNR and masked MSE. Taking a mean of per-image decibels gives a different statistic because the logarithm is nonlinear.</p>
+<h3 id="updating-the-stored-points-after-an-action" tabindex="-1">Updating the stored points after an action</h3>
+<p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/transport.py">transport rule</a> takes the first and last commanded tool positions <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>a</mi></msub><mo separator="true">,</mo><msub><mi>p</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">p_a,p_b</annotation></semantics></math></span></eq> for which both jaw targets are below 30 mm. It selects source points within 62 mm horizontally of <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">p_a</annotation></semantics></math></span></eq> and between 1.5 and 105 mm above the table. It translates them by</p>
+<section class="equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>X</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>p</mi><mrow><mi>b</mi><mo separator="true">,</mo><mi>x</mi></mrow></msub><mo>−</mo><msub><mi>p</mi><mrow><mi>a</mi><mo separator="true">,</mo><mi>x</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>p</mi><mrow><mi>b</mi><mo separator="true">,</mo><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>p</mi><mrow><mi>a</mi><mo separator="true">,</mo><mi>y</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msub><mi>p</mi><mrow><mi>b</mi><mo separator="true">,</mo><mi>z</mi></mrow></msub><mo>−</mo><msub><mi>p</mi><mrow><mi>a</mi><mo separator="true">,</mo><mi>z</mi></mrow></msub><mo>−</mo><mn>0.003</mn><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta X =
+\begin{bmatrix}
+p_{b,x}-p_{a,x} \\
+p_{b,y}-p_{a,y} \\
+\max(0,p_{b,z}-p_{a,z}-0.003)
+\end{bmatrix}
+</annotation></semantics></math></span></section><p>The 3 mm allowance matches the Standard release clearance used by this experiment. The rule assumes a single translation. It cannot describe rotation, distinguish nearby objects inside the selection cylinder or reconstruct newly exposed surfaces.</p>
+<p>The <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/action_test.py#L19-L87">feedback variant</a> receives the recorded finger loads after the action. During closed-jaw samples more than 75 mm above the initial grasp height, at least 75% must have both forces above 0.5 N. Without those samples or sufficient contact, the stored points stay in place. This is a retrospective update using additional sensor data.</p>
+<table>
+<thead>
+<tr>
+<th>Recorded condition</th>
+<th style="text-align:right">Placements</th>
+<th style="text-align:right">Memory MSE</th>
+<th style="text-align:right">Command update MSE</th>
+<th style="text-align:right">Feedback update MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td style="text-align:right">24/24</td>
+<td style="text-align:right">11,500.3</td>
+<td style="text-align:right">938.2</td>
+<td style="text-align:right">938.2</td>
+</tr>
+<tr>
+<td>Slippery, 420 g and <eq><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">\mu=0.15</annotation></semantics></math></span></eq></td>
+<td style="text-align:right">0/24</td>
+<td style="text-align:right">84.2</td>
+<td style="text-align:right">4,512.1</td>
+<td style="text-align:right">84.2</td>
+</tr>
+</tbody>
+</table>
+<p>All errors in this <a href="https://github.com/rizamohamedt/kinetic/blob/main/memory_lab/action/summary.json">action study</a> use the union of the old and new object silhouettes. Commands reduced that error by a factor of 12.26 when every transfer succeeded. When every grasp failed, blindly translating the stored object made the prediction worse. Contact history preserved the original view in those failures. The study leaves mixed outcomes, partial slips and mid-transfer drops unresolved.</p>
+</article></main><script src="guide.js"></script></html>

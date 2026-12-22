@@ -1,0 +1,7 @@
+benchmark/research/real3.py
+benchmark/fastsyn.py
+benchmark/fastsyn.cpp
+benchmark/workers.h
+benchmark/research/scores/summary.csv
+benchmark/research/scores/clips.csv
+benchmark/research/scores/outputs.csv

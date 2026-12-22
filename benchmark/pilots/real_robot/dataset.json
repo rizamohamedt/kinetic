@@ -1,0 +1,34 @@
+{
+  "id": "mohsinarf/so101_pick_blue_cube_into_tray",
+  "revision": "1ba30676bf22502233f2ab6be8a6730de8e3ae24",
+  "files": {
+    "data/chunk-000/file-000.parquet": {
+      "bytes": 15443,
+      "sha256": "b6f7311c14c2da316143373402e05eabc824ed3556f760f842bc6eba0bc8d7c9"
+    },
+    "data/chunk-000/file-001.parquet": {
+      "bytes": 81374,
+      "sha256": "bb0dedf833e204cc32bcae384fe321fc978952e4445f5da48d84884b24fa51d4"
+    },
+    "meta/episodes/chunk-000/file-000.parquet": {
+      "bytes": 53288,
+      "sha256": "d10770fb30b558678761b32a5c2287db0c28f8ecd6a84905a5a3f5b78b976889"
+    },
+    "meta/episodes/chunk-000/file-001.parquet": {
+      "bytes": 59610,
+      "sha256": "da95bf60e1af6cb58e6b50545fce41b3fd9ab320bb98910ae7aeb81c00ce0fa6"
+    },
+    "meta/info.json": {
+      "bytes": 3243,
+      "sha256": "7166a1909c4c6ee4dfbb2c761b5a16da99d73894000e69bfa4bfa9db9b17d183"
+    },
+    "videos/observation.images.fixed camera/chunk-000/file-000.mp4": {
+      "bytes": 3219249,
+      "sha256": "00adbcf537b131ecf4d716dc992f0d4a21eda0be196173760534dded31a78316"
+    },
+    "videos/observation.images.fixed camera/chunk-000/file-001.mp4": {
+      "bytes": 18411417,
+      "sha256": "e1f087668349dbd792c3b557989e885df5baf088e2d92d014419cbe27e37e556"
+    }
+  }
+}

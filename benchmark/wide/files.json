@@ -1,0 +1,1374 @@
+[
+ {
+  "path": "Synthetic/Barnyard/Barnyard_001/frames.tar",
+  "lfs": {
+   "oid": "fcb2f8d23d9ca8a3438cb48c35737316054b95e3e7551c66bf7ca06db25a878b"
+  },
+  "size": 179128320
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_002/frames.tar",
+  "lfs": {
+   "oid": "e20a09883c79913e44162b31745d9415b8ab99caccfefa6ea3a8bb777a217db1"
+  },
+  "size": 203253760
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_003/frames.tar",
+  "lfs": {
+   "oid": "7ca8e556c443fcfc346e2014d4494277de83dc92e0c2b315438e2ce6c239329f"
+  },
+  "size": 156129280
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_004/frames.tar",
+  "lfs": {
+   "oid": "1112a52fed46d0661a4b2360883a292818489f87dd2df927029b491ac88a072b"
+  },
+  "size": 132904960
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_005/frames.tar",
+  "lfs": {
+   "oid": "38b2f63bbe5b0e408eb8a3d811c60225f0249b5d3f18bfcf4ade949d69c7cc5f"
+  },
+  "size": 233656320
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_006/frames.tar",
+  "lfs": {
+   "oid": "2badf09eea3e02ba97045cc5e7081b4eaca6f318008e409f019f2e5f90c658be"
+  },
+  "size": 211271680
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_007/frames.tar",
+  "lfs": {
+   "oid": "35ff7405839bc14eda69c091d5656a61bb865619877a68488efc75dbe2dc5fa6"
+  },
+  "size": 220784640
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_008/frames.tar",
+  "lfs": {
+   "oid": "f96e872fef986dd30a1e267d622e8cfd399d034d65f6a83bbd99026e2bbe1192"
+  },
+  "size": 227799040
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_009/frames.tar",
+  "lfs": {
+   "oid": "cfa0153ca751817d8a109d349db0cd20c98e8641d0f5353f8670e892b05ccc13"
+  },
+  "size": 220078080
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_010/frames.tar",
+  "lfs": {
+   "oid": "76561975535a11b45188b14dcc4e72415ce787b348c1c5f7dc426276196e5a9b"
+  },
+  "size": 248791040
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_011/frames.tar",
+  "lfs": {
+   "oid": "097906687013bfa3e9fa22946bee5f6fd195360957c635879809d86a2a31960a"
+  },
+  "size": 191948800
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_012/frames.tar",
+  "lfs": {
+   "oid": "7b5be82e23ede4f3de6df7ebd164f3b9822d05648fb1acb8a0bb0823aabc5dc8"
+  },
+  "size": 172728320
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_013/frames.tar",
+  "lfs": {
+   "oid": "947db94d388c5998256b0555383dc28183b1e49a27de1cfab20945be234d4ded"
+  },
+  "size": 263198720
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_014/frames.tar",
+  "lfs": {
+   "oid": "93dd14de8c349fa39884283fab67ad1c4ca765c21c750d99b049354d073db83d"
+  },
+  "size": 255764480
+ },
+ {
+  "path": "Synthetic/Barnyard/Barnyard_015/frames.tar",
+  "lfs": {
+   "oid": "c35d65b4b8013594ebd8e7cf949e41510d1d3c5f18a72c580a4adc238e35d78c"
+  },
+  "size": 214487040
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_001/frames.tar",
+  "lfs": {
+   "oid": "3f8bea41841b852c6cd94afac71b3a5ffdabee7b62b1402a589e6dfa001712de"
+  },
+  "size": 330874880
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_002/frames.tar",
+  "lfs": {
+   "oid": "d16a6bddace01bcfa1c946f87bafab805312a7c04c7814151c3dde2de6e9ef84"
+  },
+  "size": 271554560
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_003/frames.tar",
+  "lfs": {
+   "oid": "6df08e7427afd82e0e137f5b8bc475ea0a288dddfbca340706148b3bd9a27ba5"
+  },
+  "size": 272363520
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_004/frames.tar",
+  "lfs": {
+   "oid": "08f3c31465e26b9bf40bdef04594474361d7e5aac1e21772822f91ec734f1ef0"
+  },
+  "size": 180797440
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_005/frames.tar",
+  "lfs": {
+   "oid": "67b61b017e4db3ad878be4ebdc287ba5158a461091fa1b35e94bed86a685d8dd"
+  },
+  "size": 289884160
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_006/frames.tar",
+  "lfs": {
+   "oid": "38de021a380186999a2faab9a84311f79b7992b9d7e2a7c80a0894d459ee2dad"
+  },
+  "size": 231229440
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_007/frames.tar",
+  "lfs": {
+   "oid": "0b3e74699e41270a2804b8d795c240346bcb3ed2325c981d4901dae34d9e4306"
+  },
+  "size": 297922560
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_008/frames.tar",
+  "lfs": {
+   "oid": "68af65be142abe890400325983694634dc86bf5a80ec73e37da7bdee81120c65"
+  },
+  "size": 187402240
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_009/frames.tar",
+  "lfs": {
+   "oid": "330b9d66638f9faa81ebf09c6f3d8bf07cd0ca74f0f099ba3e9a203af041a333"
+  },
+  "size": 280811520
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_010/frames.tar",
+  "lfs": {
+   "oid": "7c30c3eae06a82e1fb177748b559c7a8b1c98383b67c43073e79303d14530d78"
+  },
+  "size": 428574720
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_011/frames.tar",
+  "lfs": {
+   "oid": "24fe7f9aab4d3eb3a828ee913529f2ed485002c7b01926b86de43daad76ef431"
+  },
+  "size": 301465600
+ },
+ {
+  "path": "Synthetic/CityPark/CityPark_012/frames.tar",
+  "lfs": {
+   "oid": "c721adc03093cd0ea1a78528e16d45105d9b09ca3587e1c6590cc8ef4c3f916c"
+  },
+  "size": 420106240
+ },
+ {
+  "path": "Synthetic/CityStreet/CityStreet_001/frames.tar",
+  "lfs": {
+   "oid": "e60d3808ed7e9cc8fee682b62d7c1a3a98d8e33e167025c91aa1091ddd8ac518"
+  },
+  "size": 143861760
+ },
+ {
+  "path": "Synthetic/CityStreet/CityStreet_002/frames.tar",
+  "lfs": {
+   "oid": "d204bcd5ec04c04cb76278e74b2b168cb21653cdd3c82b0fef677fcab021f461"
+  },
+  "size": 174919680
+ },
+ {
+  "path": "Synthetic/CityStreet/CityStreet_003/frames.tar",
+  "lfs": {
+   "oid": "f05eabd2c70962d7de0a82bcaa742d51f134e444364eb6a2545beb60bfd41dab"
+  },
+  "size": 157122560
+ },
+ {
+  "path": "Synthetic/CityStreet/CityStreet_004/frames.tar",
+  "lfs": {
+   "oid": "cd24c5c8728e271938a11424049ad885b34a9e9f1d67ecfd6e53a0ae5f772730"
+  },
+  "size": 153702400
+ },
+ {
+  "path": "Synthetic/Havana/Havana_001/frames.tar",
+  "lfs": {
+   "oid": "871397ba4c438a730d0ff25cf4f0b42376f301ce95ba2f2d0d1a0f4ec7e92b54"
+  },
+  "size": 137533440
+ },
+ {
+  "path": "Synthetic/Havana/Havana_002/frames.tar",
+  "lfs": {
+   "oid": "acc33231b072404b169eb254e99449a108f2361c240156a976d81d3cca7f1994"
+  },
+  "size": 212285440
+ },
+ {
+  "path": "Synthetic/Havana/Havana_003/frames.tar",
+  "lfs": {
+   "oid": "9734f222a3821b93532b4749716e52470b6af6c6d262d252decc40ec5e3a58b5"
+  },
+  "size": 200734720
+ },
+ {
+  "path": "Synthetic/Havana/Havana_004/frames.tar",
+  "lfs": {
+   "oid": "2c11f3db01a26b163ba1b2d6ed24dbc90f0141f0b7d59d93f09690703bfd2a2b"
+  },
+  "size": 196792320
+ },
+ {
+  "path": "Synthetic/Havana/Havana_005/frames.tar",
+  "lfs": {
+   "oid": "df40beda202782fdd06e41e5669fef070dbce6f5df9e5b15cac80ca0dc55e110"
+  },
+  "size": 234885120
+ },
+ {
+  "path": "Synthetic/Havana/Havana_006/frames.tar",
+  "lfs": {
+   "oid": "f924004b1d9d4e71042c0ff7fc6b640a428fdf932cad383cd5ddc6806ea47d38"
+  },
+  "size": 244101120
+ },
+ {
+  "path": "Synthetic/Havana/Havana_007/frames.tar",
+  "lfs": {
+   "oid": "9bb1d4951d61914b1d8e2784c832f33b9b07c8af9a9d221d7eab033df3ab702c"
+  },
+  "size": 214947840
+ },
+ {
+  "path": "Synthetic/Havana/Havana_008/frames.tar",
+  "lfs": {
+   "oid": "8eed9cd6ec1aa48e3e342871235f6000e10071f139dbe61a9fef272ca7d84673"
+  },
+  "size": 230154240
+ },
+ {
+  "path": "Synthetic/Havana/Havana_009/frames.tar",
+  "lfs": {
+   "oid": "ae3fc584777729df71d92e19c7165dba0c2c9c9099e0c3f48130d87aafb84d85"
+  },
+  "size": 211056640
+ },
+ {
+  "path": "Synthetic/Havana/Havana_010/frames.tar",
+  "lfs": {
+   "oid": "fa6f32cf59e19e7fa934f1292548bd74eaf364a37b3775064011fc9c1d6ff61c"
+  },
+  "size": 155678720
+ },
+ {
+  "path": "Synthetic/Havana/Havana_011/frames.tar",
+  "lfs": {
+   "oid": "f8730d73c6ae7b1e0b3b26353e008bf8fa90f0d70788b8cc74d99ae1f3b34ec8"
+  },
+  "size": 230707200
+ },
+ {
+  "path": "Synthetic/Havana/Havana_012/frames.tar",
+  "lfs": {
+   "oid": "b02d7c875ad11cb2c208c90b761df589b9dfb2c494be37ca5a4c505c817d8a72"
+  },
+  "size": 264642560
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_001/frames.tar",
+  "lfs": {
+   "oid": "838e31d142023142ea53d8194907bd16826a0cc4729f6322632e752ab3da04e7"
+  },
+  "size": 196218880
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_002/frames.tar",
+  "lfs": {
+   "oid": "1945fdd63977acaf5ed682f524516f3d114b09a8c49e35f6d1ddde303244df30"
+  },
+  "size": 181268480
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_003/frames.tar",
+  "lfs": {
+   "oid": "9a19ecdef1b2d83116f23078caf4fd22df0df804e27b66bcaaaf4223cf54d971"
+  },
+  "size": 200550400
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_004/frames.tar",
+  "lfs": {
+   "oid": "1c3817d2ed24d5b29430fb9461d5960c837a6f507d745cb08e805342e9ee6b02"
+  },
+  "size": 206192640
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_005/frames.tar",
+  "lfs": {
+   "oid": "df97570ca516d9d8977b674990e74a28990f6f29f2c78a2cb1fa71ddcc3890f6"
+  },
+  "size": 222371840
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_006/frames.tar",
+  "lfs": {
+   "oid": "45724a27bca364b6c61166d73b33fc520a7afb7ae53df2b80bffb5e852d08b66"
+  },
+  "size": 215173120
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_007/frames.tar",
+  "lfs": {
+   "oid": "ef9e65020694deea00477859f9c5e06622acb41824f638b332add858636b64a0"
+  },
+  "size": 211476480
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_008/frames.tar",
+  "lfs": {
+   "oid": "1dcbb3957c18b9d51f439444e45382727964ddbe074bcca974e442f2c05739ee"
+  },
+  "size": 222361600
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_009/frames.tar",
+  "lfs": {
+   "oid": "ceead53d75400a95cba02260814e9a438f2d50d2ea94450d6fdd191d735c9cca"
+  },
+  "size": 210606080
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_010/frames.tar",
+  "lfs": {
+   "oid": "f71280643a0e7cec7305bbc817b683e9c75324437b08a834e22d8f6e53722799"
+  },
+  "size": 197898240
+ },
+ {
+  "path": "Synthetic/HongKong/HongKong_011/frames.tar",
+  "lfs": {
+   "oid": "43507ddd5033184aa19b73dbbbe142a93244b274d5e80d1a54385716faea3d04"
+  },
+  "size": 197550080
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_001/frames.tar",
+  "lfs": {
+   "oid": "19bbefb8352e36362532c87e5db0e5ee674c52cd85d25434ab0d5a7b844aba24"
+  },
+  "size": 182435840
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_002/frames.tar",
+  "lfs": {
+   "oid": "cbfd127c293364312e950501b435334d1bf7f681259ec7f67f1c3c0988276920"
+  },
+  "size": 144988160
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_003/frames.tar",
+  "lfs": {
+   "oid": "780b67d0b5742bb0ce28273e2af310ae4533d86853024613daeb59c0f61f6585"
+  },
+  "size": 173608960
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_004/frames.tar",
+  "lfs": {
+   "oid": "7fdb0193210b67c0b124808d96320d94a5be703d41452117bc2ca54f23bc31c3"
+  },
+  "size": 200335360
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_005/frames.tar",
+  "lfs": {
+   "oid": "bb2e087568c5c9a811ac092182ee9ccca0d4bed7c63a890df955ca55a5dac4d7"
+  },
+  "size": 215592960
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_006/frames.tar",
+  "lfs": {
+   "oid": "3cd7cb7e50a4b7b39d698d22e24d83f4ff8754db052be3e1990d160cc9047753"
+  },
+  "size": 225689600
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_007/frames.tar",
+  "lfs": {
+   "oid": "d4bffa666341324211e2cbc523b8ef04ceb969245e26cb90f9dd98d93c1b22ae"
+  },
+  "size": 127344640
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_008/frames.tar",
+  "lfs": {
+   "oid": "c0c6f3a30f23402c6ee65bbb6e6c5e65c5f35f5198103b1632ae1d0550abfc56"
+  },
+  "size": 136151040
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_009/frames.tar",
+  "lfs": {
+   "oid": "290d97fe0c8b4b59277f85371530110710c422a8234c3b51cecb725d7ab3ba6c"
+  },
+  "size": 190791680
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_010/frames.tar",
+  "lfs": {
+   "oid": "fe6857325be076a1e3b9ba88f80279915961a2bf7cd25d128dad335fba314b26"
+  },
+  "size": 111462400
+ },
+ {
+  "path": "Synthetic/Japanese_Street/Japanese_Street_011/frames.tar",
+  "lfs": {
+   "oid": "1561cd296b5f155500c3cf907e2bbae71beaa893d506b0fcf4f8fb1d39e0f3e2"
+  },
+  "size": 186316800
+ },
+ {
+  "path": "Synthetic/Miami/Miami_001/frames.tar",
+  "lfs": {
+   "oid": "7fb1800b7b51c7bb51dc5e4c191c51530e80cc0d9ce3adbebfc372e0db6a25ce"
+  },
+  "size": 291983360
+ },
+ {
+  "path": "Synthetic/Miami/Miami_002/frames.tar",
+  "lfs": {
+   "oid": "cb4dc61eb2f8f356367c2b3ace2cba9cfff0dec461f5037689bea60b73f643a8"
+  },
+  "size": 265656320
+ },
+ {
+  "path": "Synthetic/Miami/Miami_003/frames.tar",
+  "lfs": {
+   "oid": "06ba5b2a2b2359ec8e9786b6e73e466c901dbea6193cb6a603467829736f15cd"
+  },
+  "size": 312217600
+ },
+ {
+  "path": "Synthetic/Miami/Miami_004/frames.tar",
+  "lfs": {
+   "oid": "824b5e135469047b6c6a1a78967cf2325c53b519952733c42e271754daca7fce"
+  },
+  "size": 285747200
+ },
+ {
+  "path": "Synthetic/Miami/Miami_005/frames.tar",
+  "lfs": {
+   "oid": "836f6108737184c049625dbcb0c13c3f9f470b71f92f9491b1a4e90c16ad6a6d"
+  },
+  "size": 332390400
+ },
+ {
+  "path": "Synthetic/Miami/Miami_006/frames.tar",
+  "lfs": {
+   "oid": "f87d949c280908f0d5eb04b8f9e048f3d164af40a864110f1c0bbab032f8d62b"
+  },
+  "size": 235479040
+ },
+ {
+  "path": "Synthetic/Miami/Miami_007/frames.tar",
+  "lfs": {
+   "oid": "2317ae03ca4f619038d193ad9617f1af8abf8f037ba9708944d280d03ba7fb02"
+  },
+  "size": 351682560
+ },
+ {
+  "path": "Synthetic/Miami/Miami_008/frames.tar",
+  "lfs": {
+   "oid": "16bd7aac0a9ebb3877032733edec0d3c7fb4ef85d27417442693e8491af86069"
+  },
+  "size": 291041280
+ },
+ {
+  "path": "Synthetic/Miami/Miami_009/frames.tar",
+  "lfs": {
+   "oid": "2c8f2ceb63fcde1d133799c890ef118f66e3d5061c936c8acffba40f97cd5333"
+  },
+  "size": 327843840
+ },
+ {
+  "path": "Synthetic/Miami/Miami_010/frames.tar",
+  "lfs": {
+   "oid": "f2d89e16c6ef6d1dcb7ec90a5c979b96310d57f2431738a9cf15e9a28f87661d"
+  },
+  "size": 358871040
+ },
+ {
+  "path": "Synthetic/Miami/Miami_011/frames.tar",
+  "lfs": {
+   "oid": "5ecc28b37b745af1fa03b2f4fe32462e53b0c9513394ad2decc648f4b49424a2"
+  },
+  "size": 299079680
+ },
+ {
+  "path": "Synthetic/Miami/Miami_012/frames.tar",
+  "lfs": {
+   "oid": "8b5bc77ff30d0e69efad272b47737f9dc6b39250ccf9ec642577bc35d897a487"
+  },
+  "size": 297236480
+ },
+ {
+  "path": "Synthetic/Miami/Miami_013/frames.tar",
+  "lfs": {
+   "oid": "294bc68bdd03bb2b8127166ab23872459907612bc883461c7ef30d3379fc2919"
+  },
+  "size": 174940160
+ },
+ {
+  "path": "Synthetic/Miami/Miami_014/frames.tar",
+  "lfs": {
+   "oid": "dcc648d063df744f9f074292fa7c7993b3aa30746c7571e2ebf1887f7b0cded8"
+  },
+  "size": 348948480
+ },
+ {
+  "path": "Synthetic/Miami/Miami_015/frames.tar",
+  "lfs": {
+   "oid": "6dd1b9c0e12f1238ff3dbae23a13f659b1d3d3760480dab9e340df122ba70453"
+  },
+  "size": 293140480
+ },
+ {
+  "path": "Synthetic/Miami/Miami_016/frames.tar",
+  "lfs": {
+   "oid": "35fd141fe0e771c62799589505eb7535360f8bee81d55673c4b34e6ff25b7cfd"
+  },
+  "size": 359086080
+ },
+ {
+  "path": "Synthetic/Miami/Miami_017/frames.tar",
+  "lfs": {
+   "oid": "fefc81ea0d8e81164e51bf3660ef4e1c7bc27ff7ea9940702f82a0af4b8d614d"
+  },
+  "size": 303554560
+ },
+ {
+  "path": "Synthetic/Miami/Miami_018/frames.tar",
+  "lfs": {
+   "oid": "ea7a3f551dbeb4e2b23e8aee22e9cb934883a6cd6b32ffd3758657590aca7b12"
+  },
+  "size": 345333760
+ },
+ {
+  "path": "Synthetic/Miami/Miami_019/frames.tar",
+  "lfs": {
+   "oid": "9e7e5c23a7971c5ed081a1bc17bf961bd76d90619fbdbd6eb56f042364110b10"
+  },
+  "size": 379791360
+ },
+ {
+  "path": "Synthetic/Miami/Miami_020/frames.tar",
+  "lfs": {
+   "oid": "49ceb5c9782b51d98dedfc9042d1d05ea52af8d84f7dd786516232242e505840"
+  },
+  "size": 228689920
+ },
+ {
+  "path": "Synthetic/Miami/Miami_021/frames.tar",
+  "lfs": {
+   "oid": "5d562d2676b4bb97a2e7b1d2561ae0d75c4093a07e0fc7cf6a5fa61f29e67f32"
+  },
+  "size": 235837440
+ },
+ {
+  "path": "Synthetic/Miami/Miami_022/frames.tar",
+  "lfs": {
+   "oid": "c5a14a95c315c99fd50455dd8d9a8fe289953782ec3847564bd48068a3f3798d"
+  },
+  "size": 168427520
+ },
+ {
+  "path": "Synthetic/Middle_Age/Middle_Age_001/frames.tar",
+  "lfs": {
+   "oid": "03a141657632a0f469ec9e0b986de22135d61e5600fd9b29aebf5fe8cbabafa5"
+  },
+  "size": 228884480
+ },
+ {
+  "path": "Synthetic/Middle_Age/Middle_Age_002/frames.tar",
+  "lfs": {
+   "oid": "7d8df0f615d645a993b9b51e135afc09d82e5b0f4e5f3ecb30b029ad6c5b181c"
+  },
+  "size": 212817920
+ },
+ {
+  "path": "Synthetic/Middle_Age/Middle_Age_004/frames.tar",
+  "lfs": {
+   "oid": "31a0bfc99e1f00d759a807d339dad836f161646d71f731a0ee6bcab2e1dab785"
+  },
+  "size": 299468800
+ },
+ {
+  "path": "Synthetic/Middle_Age/Middle_Age_005/frames.tar",
+  "lfs": {
+   "oid": "8ff964a77d6ce579d26332a4135faece9183013d1a0e61de7390a65e8045ef2a"
+  },
+  "size": 272660480
+ },
+ {
+  "path": "Synthetic/Middle_Age/Middle_Age_007/frames.tar",
+  "lfs": {
+   "oid": "759c7807408875fa5e962b55450c76b72310239e96e9d1fcd4230c5c6a43d335"
+  },
+  "size": 225474560
+ },
+ {
+  "path": "Synthetic/Middle_Age/Middle_Age_008/frames.tar",
+  "lfs": {
+   "oid": "45b3a601f203b9fc8105548ea593931bb89c7a1022b520ca267df6f48b8f52a0"
+  },
+  "size": 232683520
+ },
+ {
+  "path": "Synthetic/Middle_Age/Middle_Age_009/frames.tar",
+  "lfs": {
+   "oid": "c6cef46a0ddf2b7198b88967dd7ac36a473009da0097af70349fe2a1622723f5"
+  },
+  "size": 229693440
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_001/frames.tar",
+  "lfs": {
+   "oid": "45e2eb1b158ed919ca038e550f7349721643a74dea6c88ecdae5ce9d2a8fc8a4"
+  },
+  "size": 181565440
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_002/frames.tar",
+  "lfs": {
+   "oid": "77edceb95bfee279dc4aac775716ca9cf64e35217c005004aab8e6870abfd0a1"
+  },
+  "size": 177530880
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_003/frames.tar",
+  "lfs": {
+   "oid": "ac6526876237fdd66568b4a09de629e4fc5e2ea90ca76c72c2f1ca852748ffb3"
+  },
+  "size": 192440320
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_004/frames.tar",
+  "lfs": {
+   "oid": "fb212e18d413f0734b64abd511a71f360695fc3b1e6d8c3a1962db182bf453b3"
+  },
+  "size": 241715200
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_005/frames.tar",
+  "lfs": {
+   "oid": "69d282303be937143a4e6538bd91d6a45aa4a39e5fbd2d95773916732a868ce2"
+  },
+  "size": 286259200
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_006/frames.tar",
+  "lfs": {
+   "oid": "7db26894c8a5660bff3f09c2f5a0fc805f5292bf2f86c27b8d707cb39211f737"
+  },
+  "size": 313825280
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_007/frames.tar",
+  "lfs": {
+   "oid": "7492c656bb282c9fde60296ac1bcf5dd9f885da7111847f93671522f7156efa3"
+  },
+  "size": 273356800
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_008/frames.tar",
+  "lfs": {
+   "oid": "ced852dd3a6cd64eeeb220e9ee04211ae4876a44ad4176070d699e93a593b92a"
+  },
+  "size": 243957760
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_009/frames.tar",
+  "lfs": {
+   "oid": "314bdd67e1ca918801383dc73276f01a3a0ef27f868fe0205681fca6fef732d0"
+  },
+  "size": 239441920
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_010/frames.tar",
+  "lfs": {
+   "oid": "66389e3bdb2fbe234f2a4547bc8c686f0f16c0ae599a4bd093f9ed8d9fa0e977"
+  },
+  "size": 202434560
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_011/frames.tar",
+  "lfs": {
+   "oid": "45b7436f6b388312f4d4719395a8856ec374a9b4c948077fe839f2d3f25513f5"
+  },
+  "size": 237967360
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_012/frames.tar",
+  "lfs": {
+   "oid": "2fd7834fd8b9fefa20a31a0b77f4253e301ff69b8d4206ec0c204a299f776660"
+  },
+  "size": 287375360
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_013/frames.tar",
+  "lfs": {
+   "oid": "48af4f2e7ee00498586e6516c30c80e2ceb66758ea5e6f7ed0083564786210ed"
+  },
+  "size": 219443200
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_014/frames.tar",
+  "lfs": {
+   "oid": "c0f933d9a578c4cfcbec070b1b8a747a5f97b0a6e47442d1b7462fa7da81b632"
+  },
+  "size": 243558400
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_015/frames.tar",
+  "lfs": {
+   "oid": "f41ab35143f19d4fd805a1225afa38b95403ae368e865ed9bad2f3df3270d7eb"
+  },
+  "size": 254033920
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_016/frames.tar",
+  "lfs": {
+   "oid": "27a43b3c9a65f5a40679d7aaf1948eff9e3b2c7e8dff0ab5ea5bc2b3e25fbe23"
+  },
+  "size": 278333440
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_017/frames.tar",
+  "lfs": {
+   "oid": "ef4e06fbeabdccbd017cefdf75910c1adc8c1bf8b15bcb9e12fbb2e47d4f18fe"
+  },
+  "size": 240056320
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_018/frames.tar",
+  "lfs": {
+   "oid": "a8ed11b94906c75c04ea1a73ee7b3fcf48827e1a2e5db345efa92a60b7580e80"
+  },
+  "size": 186480640
+ },
+ {
+  "path": "Synthetic/NYC_East/NYC_East_019/frames.tar",
+  "lfs": {
+   "oid": "18e97cd9cc52abcec43edb6554f11fe763ebaba3cfe4906ad1594d7d45e45133"
+  },
+  "size": 220067840
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_001/frames.tar",
+  "lfs": {
+   "oid": "42c963b330e4ae43200a2c535017154aef438fe859a59034d5ec3b710a622cff"
+  },
+  "size": 215429120
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_002/frames.tar",
+  "lfs": {
+   "oid": "e40631ffc8c41ef9fd88346a63b9bcc7625f64a79802a0644b0d968274793354"
+  },
+  "size": 188446720
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_003/frames.tar",
+  "lfs": {
+   "oid": "411611e2a84eba5658296d261516a54d0a37b5c3ef93e5de58aacc74adc2eabd"
+  },
+  "size": 193126400
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_004/frames.tar",
+  "lfs": {
+   "oid": "2eb2c571dc5c749117267e8d9d5fe3777c88a4a559726beabcc2b7e6ab874779"
+  },
+  "size": 190412800
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_005/frames.tar",
+  "lfs": {
+   "oid": "26388d3314bc45d31cb08328f7eb359331cd2aae8750f585a41f52c1b4ce00bb"
+  },
+  "size": 199884800
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_006/frames.tar",
+  "lfs": {
+   "oid": "e78ded4b95547bfc01a38d6e0946c36e8daedc7810c08fa14ae6a4ce71e75188"
+  },
+  "size": 139827200
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_007/frames.tar",
+  "lfs": {
+   "oid": "aeb8003286ada0ba13311b484362adbd0c57340add23bfeefb6d56ea97bf8e22"
+  },
+  "size": 234178560
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_008/frames.tar",
+  "lfs": {
+   "oid": "4c6ecf43366357ee775cec4462f97970b8793af6d488b04b145cf010e8e213d3"
+  },
+  "size": 195532800
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_009/frames.tar",
+  "lfs": {
+   "oid": "701ab00571406eac3d1e847a755f8e549162e0fb0aeb720866f26d14167efd17"
+  },
+  "size": 233390080
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_010/frames.tar",
+  "lfs": {
+   "oid": "72ed33339281027b5f9bf2c1536541c8a56208f5373ce532749322b1f0abcd92"
+  },
+  "size": 239380480
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_011/frames.tar",
+  "lfs": {
+   "oid": "e67512b14d54ec9f2c41f81821ff574701247d0770db5e3211750e34094bc41a"
+  },
+  "size": 262625280
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_012/frames.tar",
+  "lfs": {
+   "oid": "60d10e2de242ffe84d89fd3b484a49b0b0d6c74422843311feff5dc2814160eb"
+  },
+  "size": 198952960
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_013/frames.tar",
+  "lfs": {
+   "oid": "567d26de11e4c8e024f23f5bd576939a76928c01d2355c56eecef6264e225daf"
+  },
+  "size": 235612160
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_014/frames.tar",
+  "lfs": {
+   "oid": "c7bd17c8f665422a635534b132c007144a302f8b795151172ce6ce2cbbead47c"
+  },
+  "size": 148070400
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_015/frames.tar",
+  "lfs": {
+   "oid": "aa7de69f5b33068bc7b3bd84cf068f82b77fbd31fef94b35de82d82c11bce435"
+  },
+  "size": 223713280
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_016/frames.tar",
+  "lfs": {
+   "oid": "46f1e0a2aeabebf8fe80fa2a1b51ba3453c6a364912ffd56917a447a8c5f2f92"
+  },
+  "size": 200570880
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_017/frames.tar",
+  "lfs": {
+   "oid": "3711ca368244d7b0a431bab740be2dcf634b3e75399a6f411920ba880ca55444"
+  },
+  "size": 182773760
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_018/frames.tar",
+  "lfs": {
+   "oid": "9d5fc62bea98f04bb715ae56f4f5a664dd063be0f3ffe3640e862e7ac69715ae"
+  },
+  "size": 197191680
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_019/frames.tar",
+  "lfs": {
+   "oid": "74ef9516d1d833b6c5c4de9a351a37839692de1be5ac1f29883f3b08dc7eec7d"
+  },
+  "size": 191918080
+ },
+ {
+  "path": "Synthetic/NYstreet/NYstreet_020/frames.tar",
+  "lfs": {
+   "oid": "b25fde23e4bae0612b72501ea49fe77baf603978327a05e5410e9ccef1a285f2"
+  },
+  "size": 210483200
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_001/frames.tar",
+  "lfs": {
+   "oid": "2d7a6a8d15e9c6c26f5cf82317fe778103b08d0fd5b78134b594ab9ee2e8aa92"
+  },
+  "size": 269373440
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_002/frames.tar",
+  "lfs": {
+   "oid": "422a9f31adc51a19e0571ae9a699eb0fcce9e180181c8fddc1c8e458fc0c695e"
+  },
+  "size": 217518080
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_003/frames.tar",
+  "lfs": {
+   "oid": "734797290a59941f0a1ed8f2d6a2ae7e16d603e9a737d7838eb41ce5c10d30f0"
+  },
+  "size": 210268160
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_004/frames.tar",
+  "lfs": {
+   "oid": "95a6d4a1e88b5ce700baac47c401cc66bbe93f2fd5ad9f62f258e3132e2c36c1"
+  },
+  "size": 298536960
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_005/frames.tar",
+  "lfs": {
+   "oid": "c85dd11dd8cd0d6933a119def9343f283da5636eb0c9e67264113eb7b3e990a4"
+  },
+  "size": 378388480
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_006/frames.tar",
+  "lfs": {
+   "oid": "5262fa8ead07752cf796082d1121eea7d6ec9821661d9500c1cbfefae0d7240b"
+  },
+  "size": 258170880
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_007/frames.tar",
+  "lfs": {
+   "oid": "c2cdbcacc45d040c3e59ec22328eb01f5cde863d3f642f8f5291d818edf7b95f"
+  },
+  "size": 297994240
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_008/frames.tar",
+  "lfs": {
+   "oid": "9fdcb63e5e999a9e0a661393d573eff82b68ce83521f36fc7cb530b79340fab7"
+  },
+  "size": 237475840
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_009/frames.tar",
+  "lfs": {
+   "oid": "fc034f1158521cc1ad3829d808712a57f28d3d8ac0daa493f8eeb4ba05ed7557"
+  },
+  "size": 310896640
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_010/frames.tar",
+  "lfs": {
+   "oid": "822dd8677310dd91b01c63d9814f32399cff56685ad77f9de5e121827964012e"
+  },
+  "size": 297994240
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_011/frames.tar",
+  "lfs": {
+   "oid": "e556bdb2a7e4b393c24a65164649ccc0e2680c3cee540314bb92bb74c7bd8fb4"
+  },
+  "size": 268288000
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_012/frames.tar",
+  "lfs": {
+   "oid": "63a37690e03b716f32ead4afbd5e824bfd8d4c5194cea59ee5c7bf8932454f8c"
+  },
+  "size": 235837440
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_013/frames.tar",
+  "lfs": {
+   "oid": "61c715a263646a7e2a01c61b63a11fa35e2a173784917f5958cd9f0f0baedd8b"
+  },
+  "size": 231014400
+ },
+ {
+  "path": "Synthetic/Nordic/Nordic_014/frames.tar",
+  "lfs": {
+   "oid": "79a9514c8c71d3bcc7c0f39fd071772cba84159fcd1af539466c6fb001f87fc6"
+  },
+  "size": 316293120
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_001/frames.tar",
+  "lfs": {
+   "oid": "bde22051d325ad6132a18ffaebff0eb2f2ed04873267bfd713ba2ecb5040748e"
+  },
+  "size": 175278080
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_002/frames.tar",
+  "lfs": {
+   "oid": "a27f85941dddadd773d1c347ea269de734d9991b3b27c2530e275daf8a075b56"
+  },
+  "size": 155709440
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_003/frames.tar",
+  "lfs": {
+   "oid": "f951735019e52bae38c6e8e170c9196a292995483e21c0f85670a88bc7b2cfb5"
+  },
+  "size": 181032960
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_004/frames.tar",
+  "lfs": {
+   "oid": "1604187e42f8a7733650f1c2d097b50cc56dc8e27dcb5b5dc4e7e6764ae2ab8a"
+  },
+  "size": 196669440
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_005/frames.tar",
+  "lfs": {
+   "oid": "971c7188cc7c872da68c99571333fa1eeff86a0841155369c7391e12af86bb67"
+  },
+  "size": 207851520
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_006/frames.tar",
+  "lfs": {
+   "oid": "22efccb9e2a879335f8d358bf41b8c7400d9cef435059c224dd4228b81255730"
+  },
+  "size": 226242560
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_007/frames.tar",
+  "lfs": {
+   "oid": "8464cef58404c433093aa6d1e41b2a5f591b6cdaf8a3b8fb93d0e0c1384dcf6e"
+  },
+  "size": 247808000
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_008/frames.tar",
+  "lfs": {
+   "oid": "cf3646897cbf0296f21cc896c43b0d8ec9e0dd2321a278233509b528467a3e45"
+  },
+  "size": 160645120
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_009/frames.tar",
+  "lfs": {
+   "oid": "3cc22edd3b9eebb8800b2e2ab8d8b5ef2242815577ea45c53dba06083d0e24d4"
+  },
+  "size": 187873280
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_010/frames.tar",
+  "lfs": {
+   "oid": "cabf83396960ad748edab27e6d5b68835830c0138f39bded0117fcbd2cfe4d10"
+  },
+  "size": 147630080
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_011/frames.tar",
+  "lfs": {
+   "oid": "3b0d98875cc4f5569329eaa7390da782b9f7c4aeded833f9ab521715c93159d4"
+  },
+  "size": 203960320
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_012/frames.tar",
+  "lfs": {
+   "oid": "d0c46b17fc54fc20fdc91eb2a1327518bb65eac003d68cff0b983bc80f14280b"
+  },
+  "size": 235018240
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_013/frames.tar",
+  "lfs": {
+   "oid": "67984e2491271d1867588d0f42d3c5727be6e5ea5d257938d308e19907847c1d"
+  },
+  "size": 119521280
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_014/frames.tar",
+  "lfs": {
+   "oid": "1dae4fd512f97cb189eea3f0b39759541e9f16adba2f2d2fe729f137ba3746c6"
+  },
+  "size": 229969920
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_015/frames.tar",
+  "lfs": {
+   "oid": "4b11ef4c700838fb814afc8a02362b8ce5d02f41ac9cb249df0fa2fe9e22df88"
+  },
+  "size": 212623360
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_016/frames.tar",
+  "lfs": {
+   "oid": "473f3865fd7c00550fb831e50478ce425bc2e9c47da232247d91bcfa6430343f"
+  },
+  "size": 222617600
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_017/frames.tar",
+  "lfs": {
+   "oid": "1d23e2f89104e2551852018fef3eab78b6ee8dec01404b0bd66693b06614de82"
+  },
+  "size": 229365760
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_018/frames.tar",
+  "lfs": {
+   "oid": "14b8297050d3d19090b1ea95f37a6d0b12a1c0e7bcac4ab2715933dbcbaddc49"
+  },
+  "size": 239042560
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_019/frames.tar",
+  "lfs": {
+   "oid": "8d11e32e0cf67d000378858cefbffdc6b971080458db231fc250f444b14dae06"
+  },
+  "size": 129495040
+ },
+ {
+  "path": "Synthetic/OldFactory/OldFactory_020/frames.tar",
+  "lfs": {
+   "oid": "a373ee8a590e297f3fc93c6714a2cd3fe3ed8257f1316aff69d3e714d6beaf15"
+  },
+  "size": 221665280
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_001/frames.tar",
+  "lfs": {
+   "oid": "728f72ea27e2d43a6d8db960f91181556d8c506f6b13120dae1abd947ae00cf6"
+  },
+  "size": 155709440
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_002/frames.tar",
+  "lfs": {
+   "oid": "e12a1b5d51e747943379703ee1212b7e1885fde767e692f0e0353f74a054febd"
+  },
+  "size": 160030720
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_003/frames.tar",
+  "lfs": {
+   "oid": "15ba3800f3ce2b354882868cd0bc71db49411fc6cf0f804285641874437ba0f2"
+  },
+  "size": 328888320
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_004/frames.tar",
+  "lfs": {
+   "oid": "2f7399551bfdb1f0920cd34d9762c74d8325255dc4dc01132090a73950e20791"
+  },
+  "size": 171141120
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_005/frames.tar",
+  "lfs": {
+   "oid": "3afb05fe5779ad12f2e6faa39b2111a5af6474baa22ed207f38e5dcef64936e7"
+  },
+  "size": 234639360
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_006/frames.tar",
+  "lfs": {
+   "oid": "706516b84bc9f1da7eb9d89b831cfd27b62b995ccf08cd41e2da6dc38850afc8"
+  },
+  "size": 125020160
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_007/frames.tar",
+  "lfs": {
+   "oid": "e89cd531a1a201cfa882cf159989029b1bcf64a29e53b1beeb6054bda080a647"
+  },
+  "size": 117534720
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_008/frames.tar",
+  "lfs": {
+   "oid": "b4b8935701a69a079833ab6fa51f3ed9ada3abca84d56b65dfabf502a8a8868a"
+  },
+  "size": 463165440
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_009/frames.tar",
+  "lfs": {
+   "oid": "79e2e4f514741ba7c61ad0819efec7b11865fdc6e8ad471008de782766335c64"
+  },
+  "size": 292945920
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_010/frames.tar",
+  "lfs": {
+   "oid": "7a0fc57f9d41f9ba283e6a7de3aabb229f8c5d051d286f68c9fd4006f1c97ec8"
+  },
+  "size": 233287680
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_011/frames.tar",
+  "lfs": {
+   "oid": "1881d1d8866d9115a3253f2c047abb589e4a521ad7833f961abfbdb0cff4e19b"
+  },
+  "size": 177080320
+ },
+ {
+  "path": "Synthetic/WinterTown/WinterTown_012/frames.tar",
+  "lfs": {
+   "oid": "d1b1752a47cd67d5c08a9bb3286f94c3e1da5fb7417df8894daacbd9069d07d6"
+  },
+  "size": 234465280
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_001/frames.tar",
+  "lfs": {
+   "oid": "bfd809297c9b534dc3fe79ebe9b854844d17d1e78d9b2dae535713d4aad2ef1d"
+  },
+  "size": 294686720
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_002/frames.tar",
+  "lfs": {
+   "oid": "84121ee31546b89fb85d896ddb535a05cb74983ce02a7567cac6ab932aae099d"
+  },
+  "size": 308480000
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_003/frames.tar",
+  "lfs": {
+   "oid": "a0e651efecad52df22116d0d44d8ce602f76d0e5ad9e4ec7846d3276ba7910fb"
+  },
+  "size": 346224640
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_004/frames.tar",
+  "lfs": {
+   "oid": "01536eb6951dd7494e93214706ca2541d679b9a646bb12853af426003c541cac"
+  },
+  "size": 377251840
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_005/frames.tar",
+  "lfs": {
+   "oid": "d398c5445488aef6e283ce448bc8dfa08992e69b6844cedd82600ad73b8bb535"
+  },
+  "size": 331356160
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_006/frames.tar",
+  "lfs": {
+   "oid": "db5b42614699ae43098ef42f9f7dc8c83bea11c22e948c9b25c8c28ccaf8aa28"
+  },
+  "size": 376043520
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_007/frames.tar",
+  "lfs": {
+   "oid": "cc562ad6e033071de00ef92cf581cd09fcc67a9acdd35081a561393d887b78eb"
+  },
+  "size": 427407360
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_008/frames.tar",
+  "lfs": {
+   "oid": "f223683463cc137fd70373ff83312aa9848a7f3dd87e34de6141a791861a8e4d"
+  },
+  "size": 289259520
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_009/frames.tar",
+  "lfs": {
+   "oid": "05ea63ac7b92aa5088ac5ed1499379e9e0fc1d7f5a8f9c39755178d25e2c0f58"
+  },
+  "size": 451082240
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_010/frames.tar",
+  "lfs": {
+   "oid": "e8afef09717d78f80b5e4647cdef39cc71355c9ffd8e0a9e403c32b2116705f7"
+  },
+  "size": 460482560
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_011/frames.tar",
+  "lfs": {
+   "oid": "98235f7615c74e160b2f85820c0527ae671dd8ab90f391eed009315812722351"
+  },
+  "size": 436183040
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_012/frames.tar",
+  "lfs": {
+   "oid": "5c154517b2b2fc2382e5606226fb906df7e6607a772359cb3c99e8af123913df"
+  },
+  "size": 496424960
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_013/frames.tar",
+  "lfs": {
+   "oid": "2ac0ef0193c858fa7db8568746b5228f363762ca67be650dfddb0ed04fe46482"
+  },
+  "size": 418150400
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_014/frames.tar",
+  "lfs": {
+   "oid": "f41a985c0d8d9aad4e996f4c41d08d474df742b986e1c09023042814f09e7068"
+  },
+  "size": 468111360
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_015/frames.tar",
+  "lfs": {
+   "oid": "ed7ee1de79690c15b914314bbaf78284a917accdd5c8968a053b333ec5591785"
+  },
+  "size": 396472320
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_016/frames.tar",
+  "lfs": {
+   "oid": "ebbe87560f528cd66aa1e27945e8050e1bf570d7df345268f4c37b9e69a32a68"
+  },
+  "size": 456171520
+ },
+ {
+  "path": "Synthetic/ZenGarden/ZenGarden_017/frames.tar",
+  "lfs": {
+   "oid": "eff5a2ff68d6caf40fca1a993f9217f7449be961b7f07f8c11a650a9585dd9d6"
+  },
+  "size": 474613760
+ }
+]

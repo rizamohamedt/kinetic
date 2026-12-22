@@ -1,0 +1,1908 @@
+{
+  "source": "https://huggingface.co/datasets/mohsinarf/so101_pick_blue_cube_into_tray/tree/1ba30676bf22502233f2ab6be8a6730de8e3ae24",
+  "protocol": "SO-101 fixed camera, 128x128 RGB, every frame after t=0",
+  "episodes": [
+    {
+      "episode": 0,
+      "scored": 311,
+      "first_native_rgb_sha256": "8d4b4165ae70af1717892aa4b57d326c6eb73138cca8bf6d33dfa72bb5600b66",
+      "commands_float32_le_sha256": "454bea379b59fe072d25ca3fd6ea54fbaa9bdef30e78ca90a6fa09945bdb6420",
+      "targets_128_rgb_sha256": "c4a08dfc1bbb574bd529317767516b5d8b0909d91e7a88aece472bd8d7a44410",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 70,
+          "release_frame": 173
+        },
+        "revised": {
+          "attach_frame": 74,
+          "release_frame": 177
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.030671891805403237,
+          "psnr_db": 15.132594364299933,
+          "edge_f1": 0.6679677294987763,
+          "prediction_128_rgb_sha256": "efd42f7be8a6fcf67b6ea69e1e1093616ff48442c56f62b2739551e303638cc1"
+        },
+        "arm": {
+          "mse": 0.012716509257974727,
+          "psnr_db": 18.95632088220329,
+          "edge_f1": 0.7177917147021473,
+          "prediction_128_rgb_sha256": "d76ecac8f6dd83e5eb171ac0c54bf6f364a9d77b21c403f5cba4c4b5cddb1227"
+        },
+        "arm_cube": {
+          "mse": 0.012087769031603843,
+          "psnr_db": 19.17653846920046,
+          "edge_f1": 0.7188390611807047,
+          "prediction_128_rgb_sha256": "c3a0eed6ef42132b0ad9f51e3ac43785261af0d3c7e00a71e133d6ad37295d05"
+        },
+        "revised": {
+          "mse": 0.006839717164399886,
+          "psnr_db": 21.649618568296045,
+          "edge_f1": 0.7543366746160332,
+          "prediction_128_rgb_sha256": "6067fae5d22dbd4f384a712c56b7a6b9527c6f572a1cadcc7498ad6fd8c9ab45"
+        }
+      }
+    },
+    {
+      "episode": 1,
+      "scored": 386,
+      "first_native_rgb_sha256": "9b0a4716ec09f1addce81245d80295a2dcac83617222da8d22c6f6553f7993f4",
+      "commands_float32_le_sha256": "da442f19762333f5065366c86974f07a0257d87730daaa868435fae2535aafcc",
+      "targets_128_rgb_sha256": "105979c4d3e3187e97dc943bde52b62d236784087a914d9be64f9baf6b3b3b80",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 111,
+          "release_frame": 229
+        },
+        "revised": {
+          "attach_frame": 115,
+          "release_frame": 233
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.031240680868389322,
+          "psnr_db": 15.052795095526726,
+          "edge_f1": 0.6299570014969685,
+          "prediction_128_rgb_sha256": "82c281ea3a791227cb3d584b6e446ec1be6f21b5093e6b0c290d890b18324d5b"
+        },
+        "arm": {
+          "mse": 0.01424286095104082,
+          "psnr_db": 18.464027655831373,
+          "edge_f1": 0.6969968162711111,
+          "prediction_128_rgb_sha256": "f37aa8995c3ef3fc5c6327f08a4c50862156133b7682b957e28caebb4ea329a4"
+        },
+        "arm_cube": {
+          "mse": 0.013568741266031033,
+          "psnr_db": 18.67460438749418,
+          "edge_f1": 0.7074869007903308,
+          "prediction_128_rgb_sha256": "d5d2a419b4b25746af845209cec9c0e74d7dced7fc2e9644e6fe0291bb16be85"
+        },
+        "revised": {
+          "mse": 0.009154740988714546,
+          "psnr_db": 20.383539385019116,
+          "edge_f1": 0.6989206253671809,
+          "prediction_128_rgb_sha256": "4e708ab9801ea3f08269683adb4cd120769ad0e64f5b77f17f61adb106617c48"
+        }
+      }
+    },
+    {
+      "episode": 2,
+      "scored": 353,
+      "first_native_rgb_sha256": "e21f94566f5e0c7759790cd71e4ff55ba6e9fda3bc52c1a4e509913a035b6cc9",
+      "commands_float32_le_sha256": "a28d6db8ecb8028e18d46afa3e2d9d1952a3d89860a4f25a1ca1ffe045b2f697",
+      "targets_128_rgb_sha256": "7fa3149487f72ef18186b2f168a5a362415bcd82c29f530cd2343d2031209f22",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 107,
+          "release_frame": 220
+        },
+        "revised": {
+          "attach_frame": 111,
+          "release_frame": 224
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03313359684806611,
+          "psnr_db": 14.797314163221705,
+          "edge_f1": 0.6487466179768308,
+          "prediction_128_rgb_sha256": "992b714f95d29693e5c271c38358f6e4858b265231b8412a37f7079354473759"
+        },
+        "arm": {
+          "mse": 0.01405771597795498,
+          "psnr_db": 18.52085235414966,
+          "edge_f1": 0.7204433493958888,
+          "prediction_128_rgb_sha256": "ed4aaf5435a69d96fbb13c264814137be143d6ea49abedafcf4b403a0b436fe2"
+        },
+        "arm_cube": {
+          "mse": 0.013690856046604234,
+          "psnr_db": 18.635693959351684,
+          "edge_f1": 0.725545820975579,
+          "prediction_128_rgb_sha256": "db684ea1f3a2237cdcf91a1adf7d378d8a13faca6f8e50f1150a57996dae5544"
+        },
+        "revised": {
+          "mse": 0.008121460190988838,
+          "psnr_db": 20.903658801335695,
+          "edge_f1": 0.7103029921221435,
+          "prediction_128_rgb_sha256": "c229a30f0de59a874ef294c96178a62808bc2300313f0c662d2b3855e526b491"
+        }
+      }
+    },
+    {
+      "episode": 3,
+      "scored": 385,
+      "first_native_rgb_sha256": "cfdfeefc4e15512956e931aee9f33f5d42c3a8745cb44b0adea24ce3c509fb0e",
+      "commands_float32_le_sha256": "aa1f7355bb505fcc7f8dba3b5b2962691a51e3bfc06c40ce289607202b164657",
+      "targets_128_rgb_sha256": "c88218dbe5d8a554632dce1155d986f8380acaf2a2d6cc1a77e5a56d4a80fe23",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 132,
+          "release_frame": 264
+        },
+        "revised": {
+          "attach_frame": 136,
+          "release_frame": 268
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03316931073006202,
+          "psnr_db": 14.792635531787644,
+          "edge_f1": 0.6568153351881806,
+          "prediction_128_rgb_sha256": "e5db25ca631c0e8bece5802a34cbd62c1958a552a6b60131f9ae371f2569392f"
+        },
+        "arm": {
+          "mse": 0.01336760774559656,
+          "psnr_db": 18.739463067129815,
+          "edge_f1": 0.6936409817854527,
+          "prediction_128_rgb_sha256": "18f30be62ead38925eec0adf8fa8e2be83e653b4b4385710e8b51f45b26bbf29"
+        },
+        "arm_cube": {
+          "mse": 0.013127741978726647,
+          "psnr_db": 18.818099677804085,
+          "edge_f1": 0.7008360543309935,
+          "prediction_128_rgb_sha256": "e1842427e6947a737998b50992e080ff2d6474d70bf6eee103f3c65e3b737d6d"
+        },
+        "revised": {
+          "mse": 0.008769632892265821,
+          "psnr_db": 20.57018586360322,
+          "edge_f1": 0.7070904710090453,
+          "prediction_128_rgb_sha256": "dd7da287af109d1e0aa6821ff92d559a6aa69453df93ab2bff09d91399c347f9"
+        }
+      }
+    },
+    {
+      "episode": 4,
+      "scored": 322,
+      "first_native_rgb_sha256": "604d552e1382121c19191a8cc9d559ea7e52bd55e332bf6617c81acbf904e6db",
+      "commands_float32_le_sha256": "388381f2d29f603067276c713870280958c8ffcd3eca305d28f07db667610fb0",
+      "targets_128_rgb_sha256": "0f17b760b53598560022fc325e7c01a5e3e30acdafac14c139d0ee212631f098",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 87,
+          "release_frame": 208
+        },
+        "revised": {
+          "attach_frame": 91,
+          "release_frame": 212
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.029236671659780205,
+          "psnr_db": 15.340720695413273,
+          "edge_f1": 0.6856620711824091,
+          "prediction_128_rgb_sha256": "320c8f1fc27dc1cbc84c218362327ff4646e3e8033408fa969b132c842a9a99c"
+        },
+        "arm": {
+          "mse": 0.01316297909795579,
+          "psnr_db": 18.806458083373705,
+          "edge_f1": 0.7273288982462001,
+          "prediction_128_rgb_sha256": "98fe26ea5e6dcdcc5bf125705d4e4d8c47d2b19d23dd00645b1209c4e62e3eef"
+        },
+        "arm_cube": {
+          "mse": 0.012473831688650168,
+          "psnr_db": 19.040001202483012,
+          "edge_f1": 0.7338512221511257,
+          "prediction_128_rgb_sha256": "3805d5065c8bcecdc90edcee4017a674979b67cac79bb1641904f2572ece3ad7"
+        },
+        "revised": {
+          "mse": 0.00778207210876811,
+          "psnr_db": 21.089047493360546,
+          "edge_f1": 0.7338926235664529,
+          "prediction_128_rgb_sha256": "44ed306566d6551c96aef0f5acd2aa1a914aa68446a024394edff091fc91d228"
+        }
+      }
+    },
+    {
+      "episode": 5,
+      "scored": 289,
+      "first_native_rgb_sha256": "afbcf426cd8d30d53a300966962ce992c894379bc432724b28a82f49dee65e2f",
+      "commands_float32_le_sha256": "1cf15be6e584f05e41ae3ea6b9baa2140ee04a6ad2552e94f780a1cbf579e356",
+      "targets_128_rgb_sha256": "a4494672c8fbaf1bb79c10cb84fa6f8b4c2554e0dfc88e0a9595a9f4f91fce5f",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 88,
+          "release_frame": 202
+        },
+        "revised": {
+          "attach_frame": 92,
+          "release_frame": 206
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03146064943907779,
+          "psnr_db": 15.022323165221199,
+          "edge_f1": 0.6861516566773039,
+          "prediction_128_rgb_sha256": "3176f9b299cb0b7196bdf4ed234a2637643cc3eb088689582cc235d4dc37f20a"
+        },
+        "arm": {
+          "mse": 0.013693986203832862,
+          "psnr_db": 18.63470114003553,
+          "edge_f1": 0.7180753982496191,
+          "prediction_128_rgb_sha256": "98a5888531b83e573cea8830dfb105faa38542c58e1b57275b47b499ba086588"
+        },
+        "arm_cube": {
+          "mse": 0.01321569942003629,
+          "psnr_db": 18.789098475739436,
+          "edge_f1": 0.7179611768258368,
+          "prediction_128_rgb_sha256": "0ca3f1ec9edc2640f7f2a4d4229fd4fcb2b427661dc7af310420f1307745af70"
+        },
+        "revised": {
+          "mse": 0.008393885285224823,
+          "psnr_db": 20.760369703561565,
+          "edge_f1": 0.7151066243585154,
+          "prediction_128_rgb_sha256": "c88036558a93fce5addc3229eef1a316fdb4437f8b2bbd9274603884721635f9"
+        }
+      }
+    },
+    {
+      "episode": 6,
+      "scored": 303,
+      "first_native_rgb_sha256": "af264b11557ac8c6194a2aad1eda50e90ed48c28cab556d4669b180b630c09b1",
+      "commands_float32_le_sha256": "cd5bdba852b90e4b078366a755882d967aa87e12e58dcabae34a0275193c9e4e",
+      "targets_128_rgb_sha256": "3c56635b9118ba493504b1cbb3c303687d6ca906792d3ec7f8b30e4b09f16634",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 90,
+          "release_frame": 188
+        },
+        "revised": {
+          "attach_frame": 94,
+          "release_frame": 192
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.028745852945011162,
+          "psnr_db": 15.414248004702246,
+          "edge_f1": 0.6874860889782909,
+          "prediction_128_rgb_sha256": "1cb3fd00730ee6530f1007b9dfeef09a9fcc133ec5efe943bff666a2cb37c227"
+        },
+        "arm": {
+          "mse": 0.01247249384418119,
+          "psnr_db": 19.040467017354473,
+          "edge_f1": 0.7448097983302377,
+          "prediction_128_rgb_sha256": "eff8dee30942cf2fff4199d1957d9bf216d433bde4c8d7516af47c092e466545"
+        },
+        "arm_cube": {
+          "mse": 0.012161446229093112,
+          "psnr_db": 19.150147760528156,
+          "edge_f1": 0.7525553506770832,
+          "prediction_128_rgb_sha256": "13dcc1955590b3380d6d0587be8fc15feaa1b6cd93e4f0f321e2641f08bf834e"
+        },
+        "revised": {
+          "mse": 0.0076931234819246465,
+          "psnr_db": 21.1389729666818,
+          "edge_f1": 0.748145604195722,
+          "prediction_128_rgb_sha256": "f3b50ae22bfff774292a6a916e0db37826de4aec944ce3d53fe97cbe71af10f3"
+        }
+      }
+    },
+    {
+      "episode": 7,
+      "scored": 359,
+      "first_native_rgb_sha256": "4f1dfe726850c16c05f65b8b4fb76e0e2c1d98f5ecf17719efaa98f0664b099a",
+      "commands_float32_le_sha256": "db3d69e4054d30ea44c41a416f5dd498d7386547c35dcab914b0f78accb976dd",
+      "targets_128_rgb_sha256": "bcb74821f0cd1b9ef9eb930c646e3858537e63eabe89cab47985de3be70a9a4d",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 121,
+          "release_frame": 262
+        },
+        "revised": {
+          "attach_frame": 125,
+          "release_frame": 266
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.033736393041333794,
+          "psnr_db": 14.719013522739585,
+          "edge_f1": 0.658501715976775,
+          "prediction_128_rgb_sha256": "02c7f4030a3eb3b0fd5faa6255be85224e33609d885f0ad4398c465d03fa2305"
+        },
+        "arm": {
+          "mse": 0.01303141079772363,
+          "psnr_db": 18.85008564448635,
+          "edge_f1": 0.7206735838667818,
+          "prediction_128_rgb_sha256": "e138c4f319b8dea15961b3368c0daa4e2ffbb4ecb073b525a70870f3f9d370f5"
+        },
+        "arm_cube": {
+          "mse": 0.012467049461218646,
+          "psnr_db": 19.042363175184317,
+          "edge_f1": 0.7257107389640797,
+          "prediction_128_rgb_sha256": "8b3feada3d42afad60594aafd9aa5fd0860d35f654e04d438b44723dec914970"
+        },
+        "revised": {
+          "mse": 0.007796671593535178,
+          "psnr_db": 21.08090758471288,
+          "edge_f1": 0.7220628958435441,
+          "prediction_128_rgb_sha256": "2f6a28039a7334e12cf3e7ec12bea7a2e6a1391ab5a419d9a00d57d195bc958d"
+        }
+      }
+    },
+    {
+      "episode": 8,
+      "scored": 346,
+      "first_native_rgb_sha256": "c989945dbe77a573ccd3e185293e64636b711c375437499b2a7c2435ace3361f",
+      "commands_float32_le_sha256": "f760c4d29e1bd5eeda8e6ee437e68cb72dd5dc6bc4eafce7412b4e6c411472d9",
+      "targets_128_rgb_sha256": "122ff33b2f464aef5d10e1d3417b5ba0ef8e7da7886ce9bdc6754ad4c9d18017",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 89,
+          "release_frame": 224
+        },
+        "revised": {
+          "attach_frame": 93,
+          "release_frame": 228
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.02750059569546396,
+          "psnr_db": 15.606578987351584,
+          "edge_f1": 0.6517824566006938,
+          "prediction_128_rgb_sha256": "46eebeff26ac8f0bb1207723d4db74cbc5a83cfaf5d49c51007654f906de6e78"
+        },
+        "arm": {
+          "mse": 0.011853977043563285,
+          "psnr_db": 19.261359181517875,
+          "edge_f1": 0.7066365347682959,
+          "prediction_128_rgb_sha256": "c93a28cc50d14b340a50771080be126c00f59a6dbdb5ba8102d81af60080dc15"
+        },
+        "arm_cube": {
+          "mse": 0.011608873769477676,
+          "psnr_db": 19.352099111336155,
+          "edge_f1": 0.7095240525898254,
+          "prediction_128_rgb_sha256": "43552a1979030981ca56fd39e593467e415c67218fd84f2c0c92d480daafb09a"
+        },
+        "revised": {
+          "mse": 0.008475108384432746,
+          "psnr_db": 20.718547390882925,
+          "edge_f1": 0.6798189083878734,
+          "prediction_128_rgb_sha256": "ee8a776fc96708922f96db9ec9c5ce5c26f70f965edb71e86ec73da434d1d270"
+        }
+      }
+    },
+    {
+      "episode": 9,
+      "scored": 392,
+      "first_native_rgb_sha256": "d685116f2980b695af063af1c8a139e17d5ae9c1c708645d98cc8d5369c01fee",
+      "commands_float32_le_sha256": "8d1e1dc30871e2d68884f8c512f30b8438af66c5a19dd9966eef62a26c7cd365",
+      "targets_128_rgb_sha256": "cc2f064237abe2a2044346501d9667f49839f31ddb365c224f5c173f4922a827",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 100,
+          "release_frame": 250
+        },
+        "revised": {
+          "attach_frame": 104,
+          "release_frame": 254
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.02925805293905759,
+          "psnr_db": 15.337545786194216,
+          "edge_f1": 0.6724054126134982,
+          "prediction_128_rgb_sha256": "1ce16251667ceb185e92646ed445a316fbb8c3afc37f596cfd6b7cd7aab0ebb8"
+        },
+        "arm": {
+          "mse": 0.011893699471657039,
+          "psnr_db": 19.246830393906293,
+          "edge_f1": 0.7386206450639266,
+          "prediction_128_rgb_sha256": "6fb058ba6c2498039bf3730e8d2fd03afe967607d6174244d17e33195f92a0f2"
+        },
+        "arm_cube": {
+          "mse": 0.011722164450920025,
+          "psnr_db": 19.30992190169369,
+          "edge_f1": 0.7428911809329303,
+          "prediction_128_rgb_sha256": "97689e13f71c1860ec655184e2754041d6fadf705bdaf88faf36b68c07291f36"
+        },
+        "revised": {
+          "mse": 0.007601317644219652,
+          "psnr_db": 21.191111187701143,
+          "edge_f1": 0.7320629613451105,
+          "prediction_128_rgb_sha256": "c0f0cc7d160f3a248588f1cd639492994cba1274d4806161913fd4de2d448d9e"
+        }
+      }
+    },
+    {
+      "episode": 10,
+      "scored": 258,
+      "first_native_rgb_sha256": "999f76beb1517a9c2bb31a541b4732905725d91253b2adb767f6e11c02d2c07d",
+      "commands_float32_le_sha256": "e9c1b2fbed84d543871032af2a6cf026ac2ede7800bcd7022907a4762377b719",
+      "targets_128_rgb_sha256": "2117414961a825e81260479489c99a8cbe38db1bc1e578a84fd8fc4407d17049",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 59,
+          "release_frame": 172
+        },
+        "revised": {
+          "attach_frame": 63,
+          "release_frame": 176
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03575504484358988,
+          "psnr_db": 14.46662672935336,
+          "edge_f1": 0.6222799984982436,
+          "prediction_128_rgb_sha256": "b554bd114338f8bc61a8e550154eaf4c2c7fef8c01935cba3369af4545c1400a"
+        },
+        "arm": {
+          "mse": 0.015409333835214934,
+          "psnr_db": 18.122161359696893,
+          "edge_f1": 0.674466594606593,
+          "prediction_128_rgb_sha256": "4c87f1a7db61bda7bdb23a5d1d09a38d1246dc5ed716742e86fb61d38718e23a"
+        },
+        "arm_cube": {
+          "mse": 0.014489033837142087,
+          "psnr_db": 18.389605733409326,
+          "edge_f1": 0.6877885683846785,
+          "prediction_128_rgb_sha256": "920e0fc9bd437f22bd4835310b485a1745804e259e906056746630e9d0270dae"
+        },
+        "revised": {
+          "mse": 0.008249117708868485,
+          "psnr_db": 20.83592499287708,
+          "edge_f1": 0.7073451627360601,
+          "prediction_128_rgb_sha256": "0723a26aeb635e163dc2706fd598debfd8410d0159821ac913355be8efbc76c7"
+        }
+      }
+    },
+    {
+      "episode": 11,
+      "scored": 337,
+      "first_native_rgb_sha256": "004c8b2926f243bd087f7e0516d37f4946cec8c7b40ab91579dfa90b03fee453",
+      "commands_float32_le_sha256": "8b9a9b945b677c4c9c6a74b7bab81c1a701d147f74675b5967730644afdee548",
+      "targets_128_rgb_sha256": "d44103e83465e8321a911bb369a43bf65ea2e6a6625e6e0bdf7946d95a6a8e50",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 134,
+          "release_frame": 256
+        },
+        "revised": {
+          "attach_frame": 138,
+          "release_frame": 260
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03434294032552487,
+          "psnr_db": 14.641625247696247,
+          "edge_f1": 0.6493236714231805,
+          "prediction_128_rgb_sha256": "a8fe909ecf45d5f4ff6ca780cfae6e44f48b67759ef19231ef721f892b7bcfea"
+        },
+        "arm": {
+          "mse": 0.014346358094291318,
+          "psnr_db": 18.43258333096721,
+          "edge_f1": 0.7177674736302665,
+          "prediction_128_rgb_sha256": "80f0f492aea24647e167b9a5d278de5989b7e40adb1f21f85b5a2df256f940cc"
+        },
+        "arm_cube": {
+          "mse": 0.013931482196631515,
+          "psnr_db": 18.560026757099777,
+          "edge_f1": 0.7215745326621197,
+          "prediction_128_rgb_sha256": "b489ba626df46733995735298efb82ea9479e37196f273dbb82a18d2dd6303df"
+        },
+        "revised": {
+          "mse": 0.009368993664396794,
+          "psnr_db": 20.283070547333967,
+          "edge_f1": 0.7110259968585936,
+          "prediction_128_rgb_sha256": "c2d436f1691a91aa2160835fb5dce6ed2cfde42933ae0021e0e819ea798d178f"
+        }
+      }
+    },
+    {
+      "episode": 12,
+      "scored": 365,
+      "first_native_rgb_sha256": "f5702ddbddbbe4ba019bdcf03b386aedde5f752d6c222edd492b6e46be4d32f0",
+      "commands_float32_le_sha256": "85efd2c94f91eaf2df7678a6546e4065ac270bde31e1321744c6ca81014a3f38",
+      "targets_128_rgb_sha256": "e391a8e680738cc5679cc31968c60fc787fcb426afe9cf8094a35519503e49e6",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 146,
+          "release_frame": 261
+        },
+        "revised": {
+          "attach_frame": 150,
+          "release_frame": 266
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.028609292383270913,
+          "psnr_db": 15.434928838179893,
+          "edge_f1": 0.674504703366004,
+          "prediction_128_rgb_sha256": "d29ec53302762e36ef5a209398891ed0a719604ffecde70f82cfbf9674d18955"
+        },
+        "arm": {
+          "mse": 0.012156401331279104,
+          "psnr_db": 19.15194970562908,
+          "edge_f1": 0.7323623000435565,
+          "prediction_128_rgb_sha256": "18e55ed78dbe41fbfcf68ccaed5dc4090e996366ef150a20edbfcd281fceb93d"
+        },
+        "arm_cube": {
+          "mse": 0.011923746293472311,
+          "psnr_db": 19.235872732060958,
+          "edge_f1": 0.7332237823918083,
+          "prediction_128_rgb_sha256": "cb5be2ff205c6b5db0fe44069888de39740251f1463bd52315ed99a7dbb06752"
+        },
+        "revised": {
+          "mse": 0.007626928932053972,
+          "psnr_db": 21.17650300361069,
+          "edge_f1": 0.7294556798272769,
+          "prediction_128_rgb_sha256": "e4fd3a9e847347d9ea091fd0cbeb5a5e91ff944bfe0dd2f67a854294a5be9e66"
+        }
+      }
+    },
+    {
+      "episode": 13,
+      "scored": 425,
+      "first_native_rgb_sha256": "92a9c14134b30e03c3da0fc800d5541f676d9eff215e0f011a02f051667da133",
+      "commands_float32_le_sha256": "5ce99d37f68e14a80377748c9c4352e249583271eb338774385e539981e8753a",
+      "targets_128_rgb_sha256": "b2b2dab00a7c48905063a1114de4004f2f2d5ed39af904fde868b40c493377e4",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 59,
+          "release_frame": 94
+        },
+        "revised": {
+          "attach_frame": 62,
+          "release_frame": 98
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.02956541994035333,
+          "psnr_db": 15.292159480031827,
+          "edge_f1": 0.6771332841162415,
+          "prediction_128_rgb_sha256": "7a3ed9308bec32d53ef058548491a8a68da072c2c8157448be305a3635c10628"
+        },
+        "arm": {
+          "mse": 0.01561772896503913,
+          "psnr_db": 18.063821183242087,
+          "edge_f1": 0.681700569376641,
+          "prediction_128_rgb_sha256": "800865dc4017b21781ba5f61ed6ab1096718d9bb7abf822e6958f84df8013287"
+        },
+        "arm_cube": {
+          "mse": 0.015954125318593287,
+          "psnr_db": 17.971270009171203,
+          "edge_f1": 0.672371968934156,
+          "prediction_128_rgb_sha256": "c9d3f254c78a36d03d0d1ff36bd4fe0627314ee6266fe47a31294415d234455b"
+        },
+        "revised": {
+          "mse": 0.009588981042859886,
+          "psnr_db": 20.182275399591212,
+          "edge_f1": 0.6818202142915147,
+          "prediction_128_rgb_sha256": "8e29daa1fb12407fe060c3fff1b6b0cd11fda33b096dc4f5146a5c3bd5e91393"
+        }
+      }
+    },
+    {
+      "episode": 14,
+      "scored": 367,
+      "first_native_rgb_sha256": "e5cc5aca937424431232e6d8e0f6f81ea5965adee00d388174b49e8620b63cd2",
+      "commands_float32_le_sha256": "60448c70a7369f287cf576cbde4eaabe64aeb48beb946bb233ec8da3eed10c11",
+      "targets_128_rgb_sha256": "cb5149e3a4c53e0c1a667915994413826bb09d0076b6eb5f916a71aa08754aae",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 139,
+          "release_frame": 285
+        },
+        "revised": {
+          "attach_frame": 143,
+          "release_frame": 289
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.04227059736792529,
+          "psnr_db": 13.739616146796054,
+          "edge_f1": 0.6448672260513632,
+          "prediction_128_rgb_sha256": "e7509afa62432155439bbbb6b880e59177a78283c7a417c96dca4e688ea25959"
+        },
+        "arm": {
+          "mse": 0.01766455665402481,
+          "psnr_db": 17.52897258038182,
+          "edge_f1": 0.6772159555724949,
+          "prediction_128_rgb_sha256": "4cb6ca12e01371d5fa1407c4c8215709c122efd6f0e2c74de047ab62e747df83"
+        },
+        "arm_cube": {
+          "mse": 0.017420403897447197,
+          "psnr_db": 17.589417799598664,
+          "edge_f1": 0.6800651421215029,
+          "prediction_128_rgb_sha256": "753a711acf615f1f31fc389f86f6d39ac0ad729f99042125866ec103bcade3b7"
+        },
+        "revised": {
+          "mse": 0.012993432843015601,
+          "psnr_db": 18.8627609389852,
+          "edge_f1": 0.6188270121205802,
+          "prediction_128_rgb_sha256": "d3fb6aa359e71e1499f05141be196a6da0c3e9e6a4fcf6bf5671fc2d893daa00"
+        }
+      }
+    },
+    {
+      "episode": 15,
+      "scored": 378,
+      "first_native_rgb_sha256": "24d91c86f1af796fc1ae6aa0261f8881d9dd9eaa0a8e849470ab8f57664cc0ae",
+      "commands_float32_le_sha256": "0811e2bbc80fd2b446f8af8f1baa219ed9737171903c487feddf86d7d97baf95",
+      "targets_128_rgb_sha256": "1b49d38721df5de33d568bd9a46f490fb933c9df23205029804416579a7dd2db",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 119,
+          "release_frame": 262
+        },
+        "revised": {
+          "attach_frame": 123,
+          "release_frame": 266
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.030528847042123608,
+          "psnr_db": 15.152895970344096,
+          "edge_f1": 0.6495090043358709,
+          "prediction_128_rgb_sha256": "458f4445d122f055e02ae4966277e7b807b69b68440e06d3ea7d3c430b2f5a7d"
+        },
+        "arm": {
+          "mse": 0.023175170289479432,
+          "psnr_db": 16.34977066007218,
+          "edge_f1": 0.6582325267889204,
+          "prediction_128_rgb_sha256": "416f3fedf6a75ac02dc48909bf1438ee3dd28a93acb01fea796e7fde5ed08965"
+        },
+        "arm_cube": {
+          "mse": 0.02301336711651687,
+          "psnr_db": 16.380198344760338,
+          "edge_f1": 0.6588525336902198,
+          "prediction_128_rgb_sha256": "1442f960262b866bba77fd3eec6dd3dc242dd3b7b6d4ddb6241a3ad544c64b54"
+        },
+        "revised": {
+          "mse": 0.017075543642815688,
+          "psnr_db": 17.676254605707925,
+          "edge_f1": 0.6582356242407088,
+          "prediction_128_rgb_sha256": "f56e25c244c897f29ff7e0cbd0052ad963180bd5d21810de85f2191a54cf7b29"
+        }
+      }
+    },
+    {
+      "episode": 16,
+      "scored": 360,
+      "first_native_rgb_sha256": "d6867b446cb4a5769700bae8a47bb2dbd337a088f45d22e77cc9cc07fc5bcfce",
+      "commands_float32_le_sha256": "69bf80b3e10fdc120ae1271943ea83c05916df6bf63921af7022cab5f330255c",
+      "targets_128_rgb_sha256": "78b6a8a8572a3bf511ec0dafbf08b472c21fad5222ad1213fb8646e1ee954158",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 103,
+          "release_frame": 230
+        },
+        "revised": {
+          "attach_frame": 107,
+          "release_frame": 234
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.030483184340352333,
+          "psnr_db": 15.159396676077503,
+          "edge_f1": 0.6494622425890894,
+          "prediction_128_rgb_sha256": "ca04f530cef79b7ee97b03485c58c8bd0afc43978fc33fbe9cafd62af7a8ed3f"
+        },
+        "arm": {
+          "mse": 0.018035551134693677,
+          "psnr_db": 17.438705818679868,
+          "edge_f1": 0.6817378082673733,
+          "prediction_128_rgb_sha256": "628e6a1dd1290feb4a389160be39a10e24c5a2a6312a129898dde5b66e67539c"
+        },
+        "arm_cube": {
+          "mse": 0.017370769748375144,
+          "psnr_db": 17.60180936298737,
+          "edge_f1": 0.6887910406988276,
+          "prediction_128_rgb_sha256": "b58c08e3688e4a4729fdff309bbf9b900f89945bda73bd5ff086cba04bbe3ce9"
+        },
+        "revised": {
+          "mse": 0.01024560535489627,
+          "psnr_db": 19.894623764990783,
+          "edge_f1": 0.6946861451139267,
+          "prediction_128_rgb_sha256": "0e090132993f0597e998dad954ece675a0152e3e612c7ab63ba2bd3d41371ffe"
+        }
+      }
+    },
+    {
+      "episode": 17,
+      "scored": 324,
+      "first_native_rgb_sha256": "d774b17ed7ab246697f2a390f1fceba2fdaff0e88ea2f1770b9f916b25d1f8bd",
+      "commands_float32_le_sha256": "f080f0c4b8d8a544cd3f0530e7c7e43b09eccb44e83ee99c5bcb1e4e3b846a6c",
+      "targets_128_rgb_sha256": "43e67a066ab059dc2f6ccd94d5d64d6e814e13bf0f8e5581e86ff0fdd436da2d",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 106,
+          "release_frame": 223
+        },
+        "revised": {
+          "attach_frame": 110,
+          "release_frame": 227
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03294878131414284,
+          "psnr_db": 14.821606441452648,
+          "edge_f1": 0.6608877031222418,
+          "prediction_128_rgb_sha256": "3dca0367dc8aefb8c99e40efbef40cb9286bffd99ab0bc5f096f223aa0a02795"
+        },
+        "arm": {
+          "mse": 0.013711932377788366,
+          "psnr_db": 18.629013371963865,
+          "edge_f1": 0.7209021042091064,
+          "prediction_128_rgb_sha256": "60874f552b1e5bfa9464609348cd3a94dfddcd56806f23df67c5519d6e2a0573"
+        },
+        "arm_cube": {
+          "mse": 0.013521270562921182,
+          "psnr_db": 18.689824968160437,
+          "edge_f1": 0.7211742355679962,
+          "prediction_128_rgb_sha256": "9b6ecf198af9ba39c60b2b2a46249fc66842d50279f4558c17b2b2378f7b5e90"
+        },
+        "revised": {
+          "mse": 0.007547898878717066,
+          "psnr_db": 21.22173926831081,
+          "edge_f1": 0.7291940655744303,
+          "prediction_128_rgb_sha256": "d4dc234172003036dec99ec5c30a7a09fe3aea28dd04fdd3f2221d1c2198fe0d"
+        }
+      }
+    },
+    {
+      "episode": 18,
+      "scored": 355,
+      "first_native_rgb_sha256": "7739566764184d76d2611890caf448ad5cb708fbd0036fd910282e34fb6496ea",
+      "commands_float32_le_sha256": "ea69dc55fc2e30cea0700d2ed14355849260eb3e553cc539fcb10618146fa15b",
+      "targets_128_rgb_sha256": "0e7b83d80f42707686e3201f3195d6ea3e557176812e009bd90dee32df571323",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 124,
+          "release_frame": 249
+        },
+        "revised": {
+          "attach_frame": 127,
+          "release_frame": 253
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03427278527291298,
+          "psnr_db": 14.650505999908084,
+          "edge_f1": 0.6307725257369818,
+          "prediction_128_rgb_sha256": "7078ecceec1e9a8f19b32a64833cff33090bb92e2269e2be3bf5552db33385ae"
+        },
+        "arm": {
+          "mse": 0.0200874674537336,
+          "psnr_db": 16.97074813883875,
+          "edge_f1": 0.6340416043871545,
+          "prediction_128_rgb_sha256": "4a01b992f5b89940ac40d17f8fffbbadbedd8c1a2d6e9e434e17e2def8d714e6"
+        },
+        "arm_cube": {
+          "mse": 0.019706465586801423,
+          "psnr_db": 17.053912607429794,
+          "edge_f1": 0.6378312176944981,
+          "prediction_128_rgb_sha256": "7363c704a3d9113cbf5d483e4e974806a8a320998934644d1d8a13b4818655f0"
+        },
+        "revised": {
+          "mse": 0.012650308341845093,
+          "psnr_db": 18.978988887545775,
+          "edge_f1": 0.6451894614851909,
+          "prediction_128_rgb_sha256": "1e721a910e93d617ee88b480a7e151230ae82ff600612bc1d6378206d5daa94e"
+        }
+      }
+    },
+    {
+      "episode": 19,
+      "scored": 379,
+      "first_native_rgb_sha256": "112242141b0b746eddb6ea0545e147212353de28f2883a4b9b6f687a879fd5f5",
+      "commands_float32_le_sha256": "70041847cd9da837c81ab843a161ed8c7329ea66be30ad22835f8f802de6a110",
+      "targets_128_rgb_sha256": "2c64b912a07c77531737eb2cac960eb05a025e1b1cf2846d4c59a6cef67b6018",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 155,
+          "release_frame": 308
+        },
+        "revised": {
+          "attach_frame": 159,
+          "release_frame": 312
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.036026202238571156,
+          "psnr_db": 14.433815173324241,
+          "edge_f1": 0.6410860637642504,
+          "prediction_128_rgb_sha256": "54d478690883b8f8ba898032a6d521138a8707642d03b38d2b184bfcadbdc1b5"
+        },
+        "arm": {
+          "mse": 0.015393207593765137,
+          "psnr_db": 18.126708736627787,
+          "edge_f1": 0.6951479504591648,
+          "prediction_128_rgb_sha256": "1b51dd66cb5a6d7dfe34d3ff5230b312f46dd101f969e16c7feaa97afbc0dfdc"
+        },
+        "arm_cube": {
+          "mse": 0.015005224051159933,
+          "psnr_db": 18.237575155036424,
+          "edge_f1": 0.6978048763746452,
+          "prediction_128_rgb_sha256": "5d3380e51324175b12ec4f987ecebbaa9a9f849aa257886b3cb8cc11a809d6ae"
+        },
+        "revised": {
+          "mse": 0.009502312475228447,
+          "psnr_db": 20.221706922880898,
+          "edge_f1": 0.6904385805043874,
+          "prediction_128_rgb_sha256": "aa1b16b52a1ca579a0578515917f449c36a39b95065c90991fec25a89b22844c"
+        }
+      }
+    },
+    {
+      "episode": 20,
+      "scored": 260,
+      "first_native_rgb_sha256": "0b88791a9c11e23262bbad2278b084aa045301b0678c3e98fc2ed0271b29902a",
+      "commands_float32_le_sha256": "e99620466ffb3b4156f613c890c1d8c6208858d9d793dfaa572b417fe6583833",
+      "targets_128_rgb_sha256": "53f65a0433943743976e8a7632983f16d77824d0d6fd0f96ac8c7ce92be1c9d8",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 80,
+          "release_frame": 182
+        },
+        "revised": {
+          "attach_frame": 84,
+          "release_frame": 186
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.02587440622989865,
+          "psnr_db": 15.871296076813968,
+          "edge_f1": 0.6895998255037177,
+          "prediction_128_rgb_sha256": "03525c00f386feeae0f99fa421a4ae87fcfc2ba1e892d6db235173da7be4f137"
+        },
+        "arm": {
+          "mse": 0.009838282971083225,
+          "psnr_db": 20.070806903137246,
+          "edge_f1": 0.744918551976695,
+          "prediction_128_rgb_sha256": "86248dcb212d2e4dc3bb81d6fc226abf0af4da10d0d8bea0df6809fa1ae2007c"
+        },
+        "arm_cube": {
+          "mse": 0.009832138466914232,
+          "psnr_db": 20.0735201386923,
+          "edge_f1": 0.7488147265438436,
+          "prediction_128_rgb_sha256": "fcbc7bff05b609fed7e3d7af860873bd08c96c783d5ea48da0a18aa54adce718"
+        },
+        "revised": {
+          "mse": 0.007190255333658802,
+          "psnr_db": 21.432556870816338,
+          "edge_f1": 0.7227801554419557,
+          "prediction_128_rgb_sha256": "ea9666ace4601425b2ee7fe7d3c965c8a604ef729ba76e75b5a4e175041d3c0a"
+        }
+      }
+    },
+    {
+      "episode": 21,
+      "scored": 254,
+      "first_native_rgb_sha256": "13ca2a8f4f4ae1d77a24e5e7fdca0ef647778ab0e2cd9dfa8157a96ff752c94b",
+      "commands_float32_le_sha256": "ab9f2a3ae8c00408f867af7e1eacd964cf347c9ba8a0ca16ecae700aeb34ddcf",
+      "targets_128_rgb_sha256": "0f57954f8e25d9e4211fd50cbf2e9741a5864892888bc8cfc7281c4a1c82940d",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 90,
+          "release_frame": 184
+        },
+        "revised": {
+          "attach_frame": 94,
+          "release_frame": 188
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.023729740574922966,
+          "psnr_db": 16.24707009675425,
+          "edge_f1": 0.699933620171596,
+          "prediction_128_rgb_sha256": "db905a9240e1c935048646ef1d33268fa6b24753519d4c22c0933bb7113ac02f"
+        },
+        "arm": {
+          "mse": 0.010640403935417753,
+          "psnr_db": 19.730418848611663,
+          "edge_f1": 0.7374690139270504,
+          "prediction_128_rgb_sha256": "5f5a56d928e1a8299a3fdacf754327fb1762be962e8a7d0c1ddbd256a2918451"
+        },
+        "arm_cube": {
+          "mse": 0.010323494995160176,
+          "psnr_db": 19.86173248430721,
+          "edge_f1": 0.7435996639837655,
+          "prediction_128_rgb_sha256": "55372ccdf332caca56741dcc77fa5d34dc8ab2f8fb36aa183d4426465988530e"
+        },
+        "revised": {
+          "mse": 0.007067247505742568,
+          "psnr_db": 21.507496987665036,
+          "edge_f1": 0.7209358022165147,
+          "prediction_128_rgb_sha256": "788427facf380e17f95260f102aa0e3fab08b10922e693015291e690457dd337"
+        }
+      }
+    },
+    {
+      "episode": 22,
+      "scored": 310,
+      "first_native_rgb_sha256": "922a32337953ad6fd83b99419b40a4e013378e1ba5ed0f843cc9f506ce088d95",
+      "commands_float32_le_sha256": "48165c5bbc1e2f628d8c106be7c27530b3092b24e296619afeb2c2f98434e86a",
+      "targets_128_rgb_sha256": "fbbe907bafa19580a0f69a98c101866a9eb0374ac20548c2345dca28b1837347",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 131,
+          "release_frame": 234
+        },
+        "revised": {
+          "attach_frame": 135,
+          "release_frame": 238
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.024362696234185296,
+          "psnr_db": 16.132746497488995,
+          "edge_f1": 0.6930090249415466,
+          "prediction_128_rgb_sha256": "fc9bfb61b977039cb6ad3077a2e23c2a5dbc7e4754e33ba66897d574353e8870"
+        },
+        "arm": {
+          "mse": 0.017137188630850918,
+          "psnr_db": 17.660604229176315,
+          "edge_f1": 0.6732699862839127,
+          "prediction_128_rgb_sha256": "10592acdd6adb47a07fa41c3fa823b08af84f4536329be1c38d73b48c6bb29eb"
+        },
+        "arm_cube": {
+          "mse": 0.016837691360516962,
+          "psnr_db": 17.737174554801346,
+          "edge_f1": 0.6725311767194285,
+          "prediction_128_rgb_sha256": "29866411ea946e978ec7539b8073e405e9b834740c8638cc72b1ee5c3e514184"
+        },
+        "revised": {
+          "mse": 0.012927920382435051,
+          "psnr_db": 18.884713311963143,
+          "edge_f1": 0.6723221999334141,
+          "prediction_128_rgb_sha256": "36ada27e94e60cdef864dfc4eb36c4dc5418621f0c5d04c49284511500a0849a"
+        }
+      }
+    },
+    {
+      "episode": 23,
+      "scored": 306,
+      "first_native_rgb_sha256": "59f7c7d493f418868aa8fd5346cd1cb8441971b3590cce501c284bbdb78baed5",
+      "commands_float32_le_sha256": "1d556128daffa64393cd92a2ad1ebf277b8ff31b6ef04efb4fa3bb80378a8e36",
+      "targets_128_rgb_sha256": "bb27736ddafa12a8d03048c508821d3391be113e793ac89952c7bdf1873feb7b",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 112,
+          "release_frame": 233
+        },
+        "revised": {
+          "attach_frame": 116,
+          "release_frame": 237
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.031205491826795072,
+          "psnr_db": 15.057689681550453,
+          "edge_f1": 0.665386557495943,
+          "prediction_128_rgb_sha256": "afd16ba977db86af42c5ae1d446b887b5f048f1cb309aec7e50b709de2f4d594"
+        },
+        "arm": {
+          "mse": 0.014564508565373013,
+          "psnr_db": 18.36704164723056,
+          "edge_f1": 0.7014596124642828,
+          "prediction_128_rgb_sha256": "37d9a2b6f76b51797752a5a94b623912ea471fd4ba4c8f599240af90f7d41942"
+        },
+        "arm_cube": {
+          "mse": 0.01441652448989901,
+          "psnr_db": 18.411394259401096,
+          "edge_f1": 0.7024979681860744,
+          "prediction_128_rgb_sha256": "7ff2b194a681472af946418a46cf12d593e23e64ffec7f0a2bb3fed75ea9eded"
+        },
+        "revised": {
+          "mse": 0.010764873417366368,
+          "psnr_db": 19.679910726182467,
+          "edge_f1": 0.6734788373179391,
+          "prediction_128_rgb_sha256": "fbc328d0937b5418bc9bed19e2bf199be8a7f1b929775711789bf34a02bf9b5b"
+        }
+      }
+    },
+    {
+      "episode": 24,
+      "scored": 326,
+      "first_native_rgb_sha256": "004aec148fb93c286875ba667d4d76826b5696a2d046081001b85194596d571e",
+      "commands_float32_le_sha256": "f1f252eaaa8669808c829a60b89aad48a6ce6de5d15855d1efa57c9f36caa962",
+      "targets_128_rgb_sha256": "3ee288667acba6ee85f71403b5ebea7e9226d78caaa589e56ed29aafd38ac4e9",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 108,
+          "release_frame": 237
+        },
+        "revised": {
+          "attach_frame": 112,
+          "release_frame": 241
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.030327111035807906,
+          "psnr_db": 15.181689586627861,
+          "edge_f1": 0.6652080664551095,
+          "prediction_128_rgb_sha256": "c3206dcd638b09b5b40a4deed924dc930f21955b21a9be4ceb3d1e226999de23"
+        },
+        "arm": {
+          "mse": 0.01310439379062548,
+          "psnr_db": 18.82583064719338,
+          "edge_f1": 0.6857706823236996,
+          "prediction_128_rgb_sha256": "114903e28223fdfb73a47cfb124eda541794f125a82a4edfd0b29431bf8b52fd"
+        },
+        "arm_cube": {
+          "mse": 0.012932594334173536,
+          "psnr_db": 18.88314345034743,
+          "edge_f1": 0.6864922508203763,
+          "prediction_128_rgb_sha256": "347a763f701067482f86627667ac098d8b7c0b3e19a078decc354d5ba76a654f"
+        },
+        "revised": {
+          "mse": 0.008513370373788631,
+          "psnr_db": 20.6989847223506,
+          "edge_f1": 0.6824458243101083,
+          "prediction_128_rgb_sha256": "5074d80ab7db40166832a9873e7fb74e747c3f06c0cb012dc83f63dcda9275c4"
+        }
+      }
+    },
+    {
+      "episode": 25,
+      "scored": 272,
+      "first_native_rgb_sha256": "3af202389c20a79d59db3a777354176a2afd48ec596bed0e43c27d96ebd6910b",
+      "commands_float32_le_sha256": "1c7fab6191c674a6da02f3110ef9faeac1a02ebe04d43ba70a8c693a739b69d8",
+      "targets_128_rgb_sha256": "a837d47431248e9a97d5485b28b1cfc56fcf7080b7de505a8127b8da1dceb42a",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 109,
+          "release_frame": 183
+        },
+        "revised": {
+          "attach_frame": 113,
+          "release_frame": 187
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.043730586105480015,
+          "psnr_db": 13.59214701921779,
+          "edge_f1": 0.6050014084137194,
+          "prediction_128_rgb_sha256": "1dd1597b9e683cd174089f5c774be108ef8e4124f59cc56bc57e0a8f32252983"
+        },
+        "arm": {
+          "mse": 0.012919611092676937,
+          "psnr_db": 18.887505593166686,
+          "edge_f1": 0.7007402607805657,
+          "prediction_128_rgb_sha256": "5802856ca69191259d2b673cc776f1db0215067f267ca9419a677d67ac02fc19"
+        },
+        "arm_cube": {
+          "mse": 0.012282239885456226,
+          "psnr_db": 19.10722424629104,
+          "edge_f1": 0.7018900463318437,
+          "prediction_128_rgb_sha256": "bfa0dff0a293456a89a292c69bede8cd7e27cc4254d61ec4cc61ed63e47dffcf"
+        },
+        "revised": {
+          "mse": 0.008068946814050139,
+          "psnr_db": 20.93183147148483,
+          "edge_f1": 0.6939018344260001,
+          "prediction_128_rgb_sha256": "779d9bd9cc0f04acc4835653d53f5e344bb24ea330428ae2e27eae4a92ffc090"
+        }
+      }
+    },
+    {
+      "episode": 26,
+      "scored": 325,
+      "first_native_rgb_sha256": "6a33439fc82e05b75ba7ef125a0ae4db44bc294a9d8b316e862f12e6f0baf8bb",
+      "commands_float32_le_sha256": "659b6bbb2551f6b617fe46bba6d66aa4e8190543b92626433987758bcd48b760",
+      "targets_128_rgb_sha256": "3fb0058dd96c7e70c4a8a1b9fde5ae0ceed6df053cd3e8b81012b8f0f14f63ca",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 137,
+          "release_frame": 239
+        },
+        "revised": {
+          "attach_frame": 140,
+          "release_frame": 244
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03242294049468001,
+          "psnr_db": 14.891476007551383,
+          "edge_f1": 0.6350616136005587,
+          "prediction_128_rgb_sha256": "e7c2b8a16c233137d098d9b204c6f1b620392b1a0c3742c91302d7b34ae4f6f6"
+        },
+        "arm": {
+          "mse": 0.015041528750884162,
+          "psnr_db": 18.227080218339527,
+          "edge_f1": 0.6910201574147685,
+          "prediction_128_rgb_sha256": "4b2c12002854b37a19b04cb80ad19ca1e4164b41f97f22d69ab519e3b3cd8e37"
+        },
+        "arm_cube": {
+          "mse": 0.01465888762851011,
+          "psnr_db": 18.338989843421636,
+          "edge_f1": 0.6927858607440862,
+          "prediction_128_rgb_sha256": "5ae972d68c37aaa24e9d0231858e8dd2f616bb584a88f9e69f588044f8b1b22b"
+        },
+        "revised": {
+          "mse": 0.010242584528941038,
+          "psnr_db": 19.895904432594993,
+          "edge_f1": 0.6695447583719555,
+          "prediction_128_rgb_sha256": "87dc5e02989c1ad4c679dcb6fc9fe9092845a9aedafb9c0746fbebdf45dd999a"
+        }
+      }
+    },
+    {
+      "episode": 27,
+      "scored": 273,
+      "first_native_rgb_sha256": "4268ad0066e39c6826b4d56eadbca966a6b01f4fcb437b0d02fb4ce5337a2d31",
+      "commands_float32_le_sha256": "c742e9492d65308d13fba57682d21573148e2512d9f1455fdb25dd63639e3457",
+      "targets_128_rgb_sha256": "a327c1a4d712dcac9e5e9e0bdd8640f7bf4806bfe5292627c4c6eae68d55a0f4",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 93,
+          "release_frame": 184
+        },
+        "revised": {
+          "attach_frame": 102,
+          "release_frame": 188
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03034813153536457,
+          "psnr_db": 15.178680422776946,
+          "edge_f1": 0.6073684077419489,
+          "prediction_128_rgb_sha256": "eff15931fcac0aa351bd758b7a8e547c02e9aa348d0e5e5dd11218e2d6d2ea23"
+        },
+        "arm": {
+          "mse": 0.026614962356496536,
+          "psnr_db": 15.748741437454964,
+          "edge_f1": 0.554914281710405,
+          "prediction_128_rgb_sha256": "02c7f5cb54f7d30b1db00589b3a62264f0e4e2ecf0f024f23657ba3d9e155c55"
+        },
+        "arm_cube": {
+          "mse": 0.025967487694432034,
+          "psnr_db": 15.855700655121417,
+          "edge_f1": 0.5626691869838939,
+          "prediction_128_rgb_sha256": "1ace42f744c092d080a39d59e7141aef5ffce07aeb356587a7c413b03c8cedcf"
+        },
+        "revised": {
+          "mse": 0.02056835701040305,
+          "psnr_db": 16.8680039813579,
+          "edge_f1": 0.5760684988177028,
+          "prediction_128_rgb_sha256": "9b698f32b3e1cc5829234573c70973d90f332808ec44b6281e1f7732452eb8cd"
+        }
+      }
+    },
+    {
+      "episode": 28,
+      "scored": 253,
+      "first_native_rgb_sha256": "7efcda30975f2c6fea39b38f5fcc23724447798cdcd8385cba04797405488a9a",
+      "commands_float32_le_sha256": "15cd5e8c173251a367b6f9b673deb9bc41433df4c83c01a2a209af39874efa21",
+      "targets_128_rgb_sha256": "084c6f4520084bf52a68075ee44e307372c2d93c8ca551cc13e3165bac923cb4",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 76,
+          "release_frame": 175
+        },
+        "revised": {
+          "attach_frame": 80,
+          "release_frame": 179
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.026240446221043538,
+          "psnr_db": 15.810287840185882,
+          "edge_f1": 0.6700971431026348,
+          "prediction_128_rgb_sha256": "df8b25a0772d5f69844bb744356e9cc224554dc7eaed1ca3cc535ac87f3a47fd"
+        },
+        "arm": {
+          "mse": 0.013315512731910855,
+          "psnr_db": 18.75642105803914,
+          "edge_f1": 0.7113240434772143,
+          "prediction_128_rgb_sha256": "04004963af414187fc00e44c84e68ec134f8a74629c193aaf4c1a908deedfc31"
+        },
+        "arm_cube": {
+          "mse": 0.013049301530206182,
+          "psnr_db": 18.84412733513082,
+          "edge_f1": 0.7112817203723335,
+          "prediction_128_rgb_sha256": "5ad92a3a0f9d4c2137f7fd5d89817118571c591f318193c62926d55831670e63"
+        },
+        "revised": {
+          "mse": 0.00857749513032353,
+          "psnr_db": 20.666395198324675,
+          "edge_f1": 0.7145788841874154,
+          "prediction_128_rgb_sha256": "54794c6111719d5901f8ceb81b6bc98079449226564f7b0f4d26c5efabdf8e57"
+        }
+      }
+    },
+    {
+      "episode": 29,
+      "scored": 248,
+      "first_native_rgb_sha256": "df8cdfb515ca3e14ae723b43869cf1b763818a48b53f681202c473d0b7ef4863",
+      "commands_float32_le_sha256": "758e04599fadb342f6f8d0e2396a97c3a737c70eefb536a27bbb8da0c9ac4b19",
+      "targets_128_rgb_sha256": "a80fbb5463e9733bb325315a0da8b9cf62d5170f75d0689d285fef170031f44c",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 72,
+          "release_frame": 173
+        },
+        "revised": {
+          "attach_frame": 76,
+          "release_frame": 177
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.027124255878666615,
+          "psnr_db": 15.666421673267052,
+          "edge_f1": 0.6634033766499092,
+          "prediction_128_rgb_sha256": "49203c71e1acec9c75659c9ce807bf264e02975e1f9c941c5062c1db2b571a3a"
+        },
+        "arm": {
+          "mse": 0.015441485130949482,
+          "psnr_db": 18.113109324226514,
+          "edge_f1": 0.6986987357274415,
+          "prediction_128_rgb_sha256": "fd2b3d7693ac112f179796bed49a32d48f9c5a2c676508daf2574015fae89a17"
+        },
+        "arm_cube": {
+          "mse": 0.015161307478018263,
+          "psnr_db": 18.192633444820913,
+          "edge_f1": 0.6971310677304156,
+          "prediction_128_rgb_sha256": "f93f8f1cd366e66b3b7952474d34327674f26a284d4dfa5fa904b6a9a05dba5b"
+        },
+        "revised": {
+          "mse": 0.010875811044698102,
+          "psnr_db": 19.635383464098233,
+          "edge_f1": 0.6615200882590548,
+          "prediction_128_rgb_sha256": "15c637980e392ca06c245641422f6d02a3d302a06878d8de1b3799b5d4edfc3f"
+        }
+      }
+    },
+    {
+      "episode": 30,
+      "scored": 270,
+      "first_native_rgb_sha256": "0fbd0ce7550b15db3d6d6e8714a84e0e6dd80e70f730cd08164e870917bf948e",
+      "commands_float32_le_sha256": "7dcfef98b8d077a9b0ec14c1f3f98b01fd7c893c58411ae0ec31a23febeace97",
+      "targets_128_rgb_sha256": "60c6d3ffc4c3e7787fab735ce11dbc9d3891696687a858a48cc0754a5ea86b84",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 72,
+          "release_frame": 182
+        },
+        "revised": {
+          "attach_frame": 76,
+          "release_frame": 186
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.031431285444257606,
+          "psnr_db": 15.026378572919295,
+          "edge_f1": 0.631058527907481,
+          "prediction_128_rgb_sha256": "e5ffa9c4477daf1242b80bbfaee622e36c939c0c7f00b88f92c437dc565dd05e"
+        },
+        "arm": {
+          "mse": 0.012352814321984039,
+          "psnr_db": 19.082340865123008,
+          "edge_f1": 0.6948090850461162,
+          "prediction_128_rgb_sha256": "40f2d558853eb4895200e6027dfe5c4b97cae73def533d78046dfe3e77ca2822"
+        },
+        "arm_cube": {
+          "mse": 0.011727739620035376,
+          "psnr_db": 19.307856848275335,
+          "edge_f1": 0.6941852648914889,
+          "prediction_128_rgb_sha256": "099af3c232d0292f6e44228f5f47df12916e5537d7969717d60c7c13b783ef4c"
+        },
+        "revised": {
+          "mse": 0.007330231950941235,
+          "psnr_db": 21.34882282736764,
+          "edge_f1": 0.7125325818977,
+          "prediction_128_rgb_sha256": "7de6efa2b3f67dc2f28a96589dd8b4bdd606255945907f0a913e57c6305401df"
+        }
+      }
+    },
+    {
+      "episode": 31,
+      "scored": 304,
+      "first_native_rgb_sha256": "bb18b22a36d8e07566d3214c03613eec9a6aeb0d81e651bcdad833e608b74034",
+      "commands_float32_le_sha256": "c337e62729878c33c9a45cfb8015271df607c1fbc5c3348a2cc0a6656a4b2bcf",
+      "targets_128_rgb_sha256": "67cd4d8e4c2c84dc1f833f01d014e48fccc6fe930f7ad0b5a4bc8c6e634cf5b0",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 100,
+          "release_frame": 222
+        },
+        "revised": {
+          "attach_frame": 103,
+          "release_frame": 226
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.031353720867584874,
+          "psnr_db": 15.037109123653046,
+          "edge_f1": 0.6281441773474962,
+          "prediction_128_rgb_sha256": "8187b8eeffb58d9eac98afe4fa10c739da7017a0b4500fce5eeb43af45906383"
+        },
+        "arm": {
+          "mse": 0.017047243017616336,
+          "psnr_db": 17.68345847700891,
+          "edge_f1": 0.6816476613407368,
+          "prediction_128_rgb_sha256": "5a16bae99586b3d787cb4e9e816bf607d83cc42f087034363368efd3e53de2d7"
+        },
+        "arm_cube": {
+          "mse": 0.016574051355247327,
+          "psnr_db": 17.805713198143906,
+          "edge_f1": 0.6853064393922935,
+          "prediction_128_rgb_sha256": "f57d3482f183c79608bf28981bd37ff23cc9f381d8732bdec2f8b69e27803bf8"
+        },
+        "revised": {
+          "mse": 0.00969017911615228,
+          "psnr_db": 20.136681952466947,
+          "edge_f1": 0.7139682356436698,
+          "prediction_128_rgb_sha256": "e5f032153e0f0c3bfab0c40638a20511cde448b21cfc92f28613fc8301b88931"
+        }
+      }
+    },
+    {
+      "episode": 32,
+      "scored": 342,
+      "first_native_rgb_sha256": "a078de887ef561059d246d89524b60d7d8874648950d70ba47775646612d1ecc",
+      "commands_float32_le_sha256": "e16cdd4f0f6ed16a718aaf55abd917ecdf1cbdfd76aef33c02a02f2ecc9ac087",
+      "targets_128_rgb_sha256": "f596fe976ce27fcf9aa372cb732b422b9809b46e065de65ce976514c202b4606",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 98,
+          "release_frame": 262
+        },
+        "revised": {
+          "attach_frame": 102,
+          "release_frame": 267
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.028899979793191678,
+          "psnr_db": 15.39102460901183,
+          "edge_f1": 0.6337433817211545,
+          "prediction_128_rgb_sha256": "3fc1a8806c616453017b214c4098e6d3bbaf594b6312c9c5b5b9e67ee49757ba"
+        },
+        "arm": {
+          "mse": 0.016128723295070653,
+          "psnr_db": 17.924000087951825,
+          "edge_f1": 0.6785501581647878,
+          "prediction_128_rgb_sha256": "fcb636d5ed064b3e1a1dc46cd39ca531fba2ec4e5a182a026899017cf41e1e7e"
+        },
+        "arm_cube": {
+          "mse": 0.015573612375587303,
+          "psnr_db": 18.076106390169404,
+          "edge_f1": 0.6866924530302368,
+          "prediction_128_rgb_sha256": "0e097412f697c23bf65766bcb72c137a2786ba2d1cb8fe2e4574ca7a6b0fffa9"
+        },
+        "revised": {
+          "mse": 0.011565690812593902,
+          "psnr_db": 19.36828421938975,
+          "edge_f1": 0.6581622979223241,
+          "prediction_128_rgb_sha256": "308f203a9dd4223572d2997eccec2b9b4f7032d32441b1e4b7932eb75042addf"
+        }
+      }
+    },
+    {
+      "episode": 33,
+      "scored": 249,
+      "first_native_rgb_sha256": "5fcfe95b64aa7d9bd9a9752e8ac244ae87ec459ee487a0e3f13fdab22cad47f0",
+      "commands_float32_le_sha256": "925d70a6d0c57f7f0276f54e3a289dd9bba0f73d70796953281c037014fe8249",
+      "targets_128_rgb_sha256": "848d68445147d10bc5fa318349fba2164d15bf5e1dac3834df242ad8ff7981b1",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 80,
+          "release_frame": 171
+        },
+        "revised": {
+          "attach_frame": 83,
+          "release_frame": 175
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.041537614094914126,
+          "psnr_db": 13.815584527978293,
+          "edge_f1": 0.6196002084826439,
+          "prediction_128_rgb_sha256": "f2de62d89dd2e828340167dcb45e899cf04fd6cb80445bd57638b31fbd98c1d6"
+        },
+        "arm": {
+          "mse": 0.024912409809354285,
+          "psnr_db": 16.035842605692544,
+          "edge_f1": 0.6090328981013865,
+          "prediction_128_rgb_sha256": "b5a30456312607960863e9f2417e7d6bb4b34852e72f6547e6a2807781766520"
+        },
+        "arm_cube": {
+          "mse": 0.024223059169417856,
+          "psnr_db": 16.157710099749828,
+          "edge_f1": 0.6127976148611279,
+          "prediction_128_rgb_sha256": "c13029f3568544efb98a87e0d77c8dfe5429d5bc04655a043859f0444347a785"
+        },
+        "revised": {
+          "mse": 0.018760511880086757,
+          "psnr_db": 17.267553160814625,
+          "edge_f1": 0.5939121693645453,
+          "prediction_128_rgb_sha256": "b7ad4175402dab3bf638734d404b35272118da40de1d4e22d2cd5c31b6174bd7"
+        }
+      }
+    },
+    {
+      "episode": 34,
+      "scored": 261,
+      "first_native_rgb_sha256": "6b14a9faba96f3b6c538a622d914de2adc62b9945907a4de95c3ab6e1fd8379f",
+      "commands_float32_le_sha256": "0b6110ed57cb59348f9f2973d05294394b5bbd664e861d5e3bb5df15d02d4f2e",
+      "targets_128_rgb_sha256": "5683decb36a0f762c9fc19ae3b02c769616b2663b1ab83e237e7c62785b1bbae",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 96,
+          "release_frame": 194
+        },
+        "revised": {
+          "attach_frame": 103,
+          "release_frame": 198
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.030550031161887127,
+          "psnr_db": 15.1498834242867,
+          "edge_f1": 0.6507209434095366,
+          "prediction_128_rgb_sha256": "60e1bdd6afde49f6926fe1ee8b3c4c1c149d43fbcb8c964f9a0147e10f00c523"
+        },
+        "arm": {
+          "mse": 0.021119487100912396,
+          "psnr_db": 16.753166331054743,
+          "edge_f1": 0.6477389252167292,
+          "prediction_128_rgb_sha256": "7a3c7fc5844f936e7540a73517bb31982a04c52c19d30086ba274c4c26c55b93"
+        },
+        "arm_cube": {
+          "mse": 0.020658159487406035,
+          "psnr_db": 16.849083740104824,
+          "edge_f1": 0.6502339947285316,
+          "prediction_128_rgb_sha256": "8d969a9d892e20081903a22f148f2f0ebd230b3b3a72fc391f83e2147191f3aa"
+        },
+        "revised": {
+          "mse": 0.01560597315526293,
+          "psnr_db": 18.06709144474899,
+          "edge_f1": 0.6395032278323524,
+          "prediction_128_rgb_sha256": "982fdf01eee615f27dad20f320413486ae5ddce0b18fb62d95a9e83e6e8ac1f3"
+        }
+      }
+    },
+    {
+      "episode": 35,
+      "scored": 306,
+      "first_native_rgb_sha256": "1d36b3765412fa874807e5e6af8ef6d72ceee63e873fa0096098581fa96d402f",
+      "commands_float32_le_sha256": "6837e74eacc13c3db848e3129c9bb1512c38055c7773e5150785ebb92ab2ac08",
+      "targets_128_rgb_sha256": "bd9e5306ffc77b468419f3d7d1d7f9c84324a95cea9cd301e03e3b28e685dd88",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 83,
+          "release_frame": 178
+        },
+        "revised": {
+          "attach_frame": 86,
+          "release_frame": 182
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03809060394339026,
+          "psnr_db": 14.191821413531676,
+          "edge_f1": 0.6483338004584758,
+          "prediction_128_rgb_sha256": "d6bc876af5cbce6fb7548ab5e9ffc836dfe0abc26c13e8b22c0f880ce07f9aa3"
+        },
+        "arm": {
+          "mse": 0.014818704554951247,
+          "psnr_db": 18.291897605420417,
+          "edge_f1": 0.679420925717617,
+          "prediction_128_rgb_sha256": "160ecd4e3ea66dfec177f8f92420d51720a10b2179800b7214ded71baffa5023"
+        },
+        "arm_cube": {
+          "mse": 0.014740389092548302,
+          "psnr_db": 18.31491052534198,
+          "edge_f1": 0.6827101183579734,
+          "prediction_128_rgb_sha256": "04e53c35be75ae8b05defb8c6c41a24d8bc22e6adf142cc1fdc333cef1a4082f"
+        },
+        "revised": {
+          "mse": 0.009469223035178099,
+          "psnr_db": 20.23685654088364,
+          "edge_f1": 0.6963660710326024,
+          "prediction_128_rgb_sha256": "235c84db29c357ceb40ba51f5bdff4a7f125e7721004c7e307eacb9b130c4c82"
+        }
+      }
+    },
+    {
+      "episode": 36,
+      "scored": 319,
+      "first_native_rgb_sha256": "3f1b5de827870666e282c1766b050f2ec41206df4296ccfa1ee9dc19a92fe267",
+      "commands_float32_le_sha256": "8dff57e27170332f44bacaf60173f9e87d55f42c4ce949453fc82790ede5d6a5",
+      "targets_128_rgb_sha256": "75f7d058b5aa977c5b2ba5fc1d96f9b5bf6020448ee36fbf2326c82d2992180b",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 83,
+          "release_frame": 181
+        },
+        "revised": {
+          "attach_frame": 87,
+          "release_frame": 185
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.02846481559232769,
+          "psnr_db": 15.456916253951675,
+          "edge_f1": 0.6606506026715618,
+          "prediction_128_rgb_sha256": "aa9653537de1edc3926c8b3b45fa53cc116ab5d43eb988f4023c63f6bcacbe74"
+        },
+        "arm": {
+          "mse": 0.01370448512609202,
+          "psnr_db": 18.631372761476484,
+          "edge_f1": 0.7148175713023024,
+          "prediction_128_rgb_sha256": "06c94b8bbc9ff5ecc0609ffd6bcf1b5c34ee773244223bd32ab04badff60ba23"
+        },
+        "arm_cube": {
+          "mse": 0.01308093316825925,
+          "psnr_db": 18.833612731853176,
+          "edge_f1": 0.7267459806393559,
+          "prediction_128_rgb_sha256": "0f3b8502b4ef068f1a081c8e40506c1bd2f38f4ff56ebbcd444e38a999d1543a"
+        },
+        "revised": {
+          "mse": 0.008874735425338337,
+          "psnr_db": 20.51844585318316,
+          "edge_f1": 0.7233595023456983,
+          "prediction_128_rgb_sha256": "f111625b9d6e05df51a9f88b60624357da446e21078e8683bf9dfbddc415404f"
+        }
+      }
+    },
+    {
+      "episode": 37,
+      "scored": 295,
+      "first_native_rgb_sha256": "2c3c6b0b82a410d7dca2027df9aed61995cb63a7dd1b386273ad78fe7c72518e",
+      "commands_float32_le_sha256": "ba3e8e2eb8453c66f0b55ab3016dbcc7e752eee0047bb6a10d2f570cda9456d0",
+      "targets_128_rgb_sha256": "9025aa734210998e912e13b69a0ba59c6e148b122e09e41fbda4fc616630e0b3",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 84,
+          "release_frame": 199
+        },
+        "revised": {
+          "attach_frame": 83,
+          "release_frame": 203
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.03087859820592687,
+          "psnr_db": 15.103424235321937,
+          "edge_f1": 0.6595095943945927,
+          "prediction_128_rgb_sha256": "28552bcd0448c9287cdfe002c5165d5dc3d4f24c6cd34b38baf261a01e0361eb"
+        },
+        "arm": {
+          "mse": 0.015046379261588881,
+          "psnr_db": 18.22567995478458,
+          "edge_f1": 0.6969319345177706,
+          "prediction_128_rgb_sha256": "701b2e9516496a35b9deb6f48849d3a3e7993e4df17c3a7683f8ea601e4cb89f"
+        },
+        "arm_cube": {
+          "mse": 0.014862403752878759,
+          "psnr_db": 18.279109448024528,
+          "edge_f1": 0.6980088311427501,
+          "prediction_128_rgb_sha256": "bb8deb44ac924c8b0e4a8c359a4552775a162747036f0bd98e5f2fcc42e02e4e"
+        },
+        "revised": {
+          "mse": 0.009541619423838035,
+          "psnr_db": 20.203779096617346,
+          "edge_f1": 0.6974123345772589,
+          "prediction_128_rgb_sha256": "39ef12c76406df6a0bd87f8d8884d5dfa868d262d48fd153a02863cdd03f5a44"
+        }
+      }
+    },
+    {
+      "episode": 38,
+      "scored": 334,
+      "first_native_rgb_sha256": "405433c2a09888daeeb2bb287656682ffaca7c45f0f477bf202cc3393f1ff9b1",
+      "commands_float32_le_sha256": "7c50af50c7530e5a6feaf43f07a65b37d5a0fa04423072fae6ce84b2db1cd42c",
+      "targets_128_rgb_sha256": "a1c61628b55c525a941e4be985587171af5ca0c8edac5da0901a5a85772ffb13",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 115,
+          "release_frame": 243
+        },
+        "revised": {
+          "attach_frame": 119,
+          "release_frame": 247
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.036118905756877866,
+          "psnr_db": 14.422654153615307,
+          "edge_f1": 0.638799714780035,
+          "prediction_128_rgb_sha256": "0690158034ba3d7cdb0a6b83c689b338ae4e52afa820a1920f934c75766b9b0a"
+        },
+        "arm": {
+          "mse": 0.014641897303483314,
+          "psnr_db": 18.344026435614655,
+          "edge_f1": 0.7165155539843995,
+          "prediction_128_rgb_sha256": "ccbe60642d55580494dd839da93ac7c541ec6a259e965c53134ae3d2b8c5de39"
+        },
+        "arm_cube": {
+          "mse": 0.014070452140798727,
+          "psnr_db": 18.51691946694683,
+          "edge_f1": 0.7256110599994674,
+          "prediction_128_rgb_sha256": "6e890e99f98e7d2f59cceb3e2758c0fc13ee8df6926357e27959b716216655dd"
+        },
+        "revised": {
+          "mse": 0.009736450502478683,
+          "psnr_db": 20.115993396450666,
+          "edge_f1": 0.7054292452631638,
+          "prediction_128_rgb_sha256": "35f080c5649ac448db5c3ead46e705cb389ddd0a9dfcb5fcdaedb2b20457b6ae"
+        }
+      }
+    },
+    {
+      "episode": 39,
+      "scored": 299,
+      "first_native_rgb_sha256": "ffb566f91064dd1f20480a016c35f5e5eaacaf43f74913c51edd0b4b37eee079",
+      "commands_float32_le_sha256": "318dc3a1ee9836ce918cfc90a3b09252660536914efd2e997c49443af9353f21",
+      "targets_128_rgb_sha256": "b623f609c37729301ceef4e1f8d2b04a0df220c9de8ac08cb675faeb58bf63af",
+      "events": {
+        "fallback": false,
+        "arm_cube": {
+          "attach_frame": 105,
+          "release_frame": 218
+        },
+        "revised": {
+          "attach_frame": 109,
+          "release_frame": 223
+        }
+      },
+      "scores": {
+        "repeat": {
+          "mse": 0.021305898724311944,
+          "psnr_db": 16.71500141689894,
+          "edge_f1": 0.6845326753753019,
+          "prediction_128_rgb_sha256": "1b1c1024c2f78b2c7cf9d8c46d0bcfa965b3e731741dc416c7c607238a466459"
+        },
+        "arm": {
+          "mse": 0.011164165236131156,
+          "psnr_db": 19.521737443252093,
+          "edge_f1": 0.7380450882851254,
+          "prediction_128_rgb_sha256": "1f720648e193c19a7ca60c5347708f8406f27214a8b0bc234dbd50b4a5c35bf8"
+        },
+        "arm_cube": {
+          "mse": 0.011337486088350989,
+          "psnr_db": 19.454832328320563,
+          "edge_f1": 0.7354500438662226,
+          "prediction_128_rgb_sha256": "258afbf2facdf27ed01a57c36c1d8d39bb566e12bc531df5fff24a1412b834b5"
+        },
+        "revised": {
+          "mse": 0.007321764220559765,
+          "psnr_db": 21.353842606168143,
+          "edge_f1": 0.7292766659299063,
+          "prediction_128_rgb_sha256": "42b206b626f381189b0223a829ae8ce76de900edeee5a9816fb89f9bf14958f3"
+        }
+      }
+    }
+  ],
+  "scored_frames": 12800,
+  "development": {
+    "repeat": {
+      "macro_psnr_db": 15.023063835911747,
+      "macro_edge_f1": 0.6625500686700782,
+      "pooled_mse": 0.031559404422024734,
+      "pooled_psnr_db": 15.008712012379284,
+      "pooled_edge_f1": 0.6607350158092358
+    },
+    "arm": {
+      "macro_psnr_db": 18.686970530453895,
+      "macro_edge_f1": 0.7123795264417366,
+      "pooled_mse": 0.013566726642743958,
+      "pooled_psnr_db": 18.675249255518008,
+      "pooled_edge_f1": 0.7113225659856213,
+      "macro_delta_psnr_db": 3.6639066945421495,
+      "episodes_beating_repeat_psnr_db": 6,
+      "macro_delta_edge_f1": 0.049829457771658335,
+      "episodes_beating_repeat_edge_f1": 6
+    },
+    "arm_cube": {
+      "macro_psnr_db": 18.855672695345476,
+      "macro_edge_f1": 0.7174200393757616,
+      "pooled_mse": 0.013059527898296026,
+      "pooled_psnr_db": 18.840725225150663,
+      "pooled_edge_f1": 0.7167054355275699,
+      "macro_delta_psnr_db": 3.8326088594337295,
+      "episodes_beating_repeat_psnr_db": 6,
+      "macro_delta_edge_f1": 0.05486997070568358,
+      "episodes_beating_repeat_edge_f1": 6
+    },
+    "revised": {
+      "macro_psnr_db": 20.8927366358627,
+      "macro_edge_f1": 0.7199416685065619,
+      "pooled_mse": 0.008228605199006297,
+      "pooled_psnr_db": 20.846737742302125,
+      "pooled_edge_f1": 0.7186354320542161,
+      "macro_delta_psnr_db": 5.86967279995095,
+      "episodes_beating_repeat_psnr_db": 6,
+      "macro_delta_edge_f1": 0.057391599836483675,
+      "episodes_beating_repeat_edge_f1": 6
+    }
+  },
+  "unseen": {
+    "repeat": {
+      "macro_psnr_db": 15.08264310698691,
+      "macro_edge_f1": 0.6535048461116967,
+      "pooled_mse": 0.03147277311153943,
+      "pooled_psnr_db": 15.02064989086165,
+      "pooled_edge_f1": 0.6538309725278348
+    },
+    "arm": {
+      "macro_psnr_db": 18.238066458744697,
+      "macro_edge_f1": 0.6923944287392213,
+      "pooled_mse": 0.015412035552795429,
+      "pooled_psnr_db": 18.12139997818584,
+      "pooled_edge_f1": 0.6930636659112901,
+      "macro_delta_psnr_db": 3.155423351757792,
+      "episodes_beating_repeat_psnr_db": 34,
+      "macro_delta_edge_f1": 0.038889582627524476,
+      "episodes_beating_repeat_edge_f1": 30
+    },
+    "arm_cube": {
+      "macro_psnr_db": 18.337221782580063,
+      "macro_edge_f1": 0.6955174909120553,
+      "pooled_mse": 0.015077227694590073,
+      "pooled_psnr_db": 18.21678506452092,
+      "pooled_edge_f1": 0.6960732079630007,
+      "macro_delta_psnr_db": 3.254578675593156,
+      "episodes_beating_repeat_psnr_db": 34,
+      "macro_delta_edge_f1": 0.0420126448003586,
+      "episodes_beating_repeat_edge_f1": 29
+    },
+    "revised": {
+      "macro_psnr_db": 20.067115286080654,
+      "macro_edge_f1": 0.6884061037534178,
+      "pooled_mse": 0.010228142130240824,
+      "pooled_psnr_db": 19.902032456485937,
+      "pooled_edge_f1": 0.6888836442248267,
+      "macro_delta_psnr_db": 4.984472179093745,
+      "episodes_beating_repeat_psnr_db": 34,
+      "macro_delta_edge_f1": 0.03490125764172099,
+      "episodes_beating_repeat_edge_f1": 28
+    }
+  },
+  "all": {
+    "repeat": {
+      "macro_psnr_db": 15.073706216325633,
+      "macro_edge_f1": 0.6548616294954539,
+      "pooled_mse": 0.03148662058507481,
+      "pooled_psnr_db": 15.018739490812163,
+      "pooled_edge_f1": 0.6549345406960962
+    },
+    "arm": {
+      "macro_psnr_db": 18.305402069501078,
+      "macro_edge_f1": 0.6953921933945985,
+      "pooled_mse": 0.01511707445670439,
+      "pooled_psnr_db": 18.205322478720966,
+      "pooled_edge_f1": 0.6959822369700465,
+      "macro_delta_psnr_db": 3.231695853175445,
+      "episodes_beating_repeat_psnr_db": 40,
+      "macro_delta_edge_f1": 0.040530563899144556,
+      "episodes_beating_repeat_edge_f1": 36
+    },
+    "arm_cube": {
+      "macro_psnr_db": 18.414989419494876,
+      "macro_edge_f1": 0.6988028731816113,
+      "pooled_mse": 0.014754710992776199,
+      "pooled_psnr_db": 18.31069292803925,
+      "pooled_edge_f1": 0.6993711405877748,
+      "macro_delta_psnr_db": 3.3412832031692425,
+      "episodes_beating_repeat_psnr_db": 40,
+      "macro_delta_edge_f1": 0.04394124368615735,
+      "episodes_beating_repeat_edge_f1": 35
+    },
+    "revised": {
+      "macro_psnr_db": 20.19095848854796,
+      "macro_edge_f1": 0.6931364384663893,
+      "pooled_mse": 0.009908528648888805,
+      "pooled_psnr_db": 20.03990830591395,
+      "pooled_edge_f1": 0.6936392815606806,
+      "macro_delta_psnr_db": 5.117252272222326,
+      "episodes_beating_repeat_psnr_db": 40,
+      "macro_delta_edge_f1": 0.03827480897093539,
+      "episodes_beating_repeat_edge_f1": 34
+    }
+  },
+  "software": {
+    "python": "3.12.14",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5",
+    "pyarrow": "26.0.1",
+    "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "sha256": {
+    "benchmark.py": "634a1305dcb2905a1bbde38f742bb66e050e337be40a5a5dab62b18122161e16",
+    "projection.py": "baa7b0f752b1264589275e0d67b5aba6e47747a316088d2f2cf05b16a5f323a3",
+    "original.py": "f636fbbce76da5dda565b220cbeeb6448fbc0f3cc6b130e322c29e21c2e19172",
+    "footage.py": "7866ed73a02a37411584adc1ed30079c877217503ab5cdf29bad222dd3676c37",
+    "dataset.json": "d878d4ff85c0c12686a30cf4f331fc94315d71c8d6405c25e55737237580da4c",
+    "frames.csv": "7d0b02fc2e25ec45b5e570500d5c1ff89f61fc64175e5b9aa72912fcefc57f05"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "clips": 30,
+  "station_days": 10,
+  "stations": 5,
+  "frames": 2400,
+  "targets_per_clip": 80,
+  "before_tracking": 6,
+  "first_pose_delay_ms": 33.449,
+  "over_100ms": 2,
+  "held_poses": 20,
+  "max_pose_age_ms": 133.311,
+  "categories": {
+    "other": 5,
+    "aligning/handling fabric": 8,
+    "sewing": 11,
+    "inspecting": 2,
+    "idle": 3,
+    "folding": 1
+  },
+  "methods": {
+    "static": {
+      "mse": 3409.073994335598,
+      "mse_unit": 0.05242712794057052,
+      "pooled_psnr": 12.80443933125998,
+      "mean_frame_psnr": 14.311822489990409,
+      "mean_clip_psnr": 13.70508392262529,
+      "pooled_gain_db": 0.0,
+      "static_mse_divided_by_method": 1.0,
+      "lower_mse_clips": 0,
+      "lower_mse_days": 0,
+      "station_day_bootstrap_gain_95_db": [
+        0.0,
+        0.0
+      ]
+    },
+    "blur": {
+      "mse": 2865.902124404907,
+      "mse_unit": 0.04407385043298589,
+      "pooled_psnr": 13.558190064732612,
+      "mean_frame_psnr": 15.159686355998758,
+      "mean_clip_psnr": 14.571280511495127,
+      "pooled_gain_db": 0.7537507334726326,
+      "static_mse_divided_by_method": 1.189529106840478,
+      "lower_mse_clips": 29,
+      "lower_mse_days": 10,
+      "station_day_bootstrap_gain_95_db": [
+        0.6412650319918627,
+        0.8992300626975415
+      ]
+    },
+    "rotation": {
+      "mse": 2344.0247022840713,
+      "mse_unit": 0.0360480538605778,
+      "pooled_psnr": 14.431181767261517,
+      "mean_frame_psnr": 15.870337599774421,
+      "mean_clip_psnr": 15.299504796352222,
+      "pooled_gain_db": 1.6267424360015368,
+      "static_mse_divided_by_method": 1.4543677765058185,
+      "lower_mse_clips": 28,
+      "lower_mse_days": 10,
+      "station_day_bootstrap_gain_95_db": [
+        1.1722573324360488,
+        2.062442471451049
+      ]
+    },
+    "planes": {
+      "mse": 1748.3866530354817,
+      "mse_unit": 0.02688791469489399,
+      "pooled_psnr": 15.704428783872693,
+      "mean_frame_psnr": 17.12327815312497,
+      "mean_clip_psnr": 16.58538126895114,
+      "pooled_gain_db": 2.8999894526127132,
+      "static_mse_divided_by_method": 1.9498398643211412,
+      "lower_mse_clips": 30,
+      "lower_mse_days": 10,
+      "station_day_bootstrap_gain_95_db": [
+        2.4856511001283432,
+        3.2677229652398303
+      ]
+    }
+  }
+}

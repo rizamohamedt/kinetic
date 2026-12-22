@@ -1,0 +1,5 @@
+benchmark/pilots/robot_v2/original.py
+benchmark/pilots/robot_v2/projection.py
+benchmark/pilots/robot_v2/GEOMETRY-LICENSE.txt
+benchmark/pilots/robot_v2/results/results.json
+benchmark/pilots/robot_v2/development_checks.csv

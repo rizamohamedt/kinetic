@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic · Browser guide</title><link rel="icon" href="kinetic.png"><link rel="stylesheet" href="guide.css"></head>
+<body><header><a href="/" class="brand"><img src="kinetic.png" alt="">kinetic</a><nav>
+<a href="guide.html" aria-current="page">Guide</a><a href="geometry.html">Geometry</a><a href="dynamics.html">Dynamics</a></nav><a class="studio" href="/">Open studio ↗</a></header>
+<main><aside><div class="rail"><div class="cap">Experiment</div><a href="#task">Grasp</a><a href="#replay">Intervention</a><a href="#camera">Camera</a>
+<div class="cap">Data</div><a href="results.html">360 camera paths</a><a href="https://huggingface.co/datasets/rizamohamed/kinetic-episodes">12 recordings ↗</a>
+<a href="https://rizamohamedt.github.io/kinetic-research/">Research ↗</a></div></aside>
+<article><h1>Kinetic in your browser</h1>
+<p>Run a controlled experiment on the same scene twice. Change the finger commands and see whether the robot still picks up its mug.</p>
+<h2 id="task">Try a difficult grasp</h2>
+<p>Open the <a href="/">workspace</a> and enter <strong>Place a red mug weighing 380 g into a white bowl with friction 0.12.</strong> Set the seed to 7 and select Standard. Generate one episode, then choose <strong>Checks → Compare grips</strong>.</p>
+<p>All three plans share the same starting scene. Watch peak lift and final goal error. Precision trades more simulated time for a slower transfer. These controllers have access to the object's pose. Each run uses 600 physics steps per simulated second and records at 20 Hz.</p>
+<h2 id="replay">Isolate the fingers</h2>
+<p>Choose the first successful demonstration under Episodes. Open <strong>Checks → Hold gripper open</strong>. The replay recomputes the original arm motion. With the jaws apart, both pad forces fall to zero during the attempted lift. Use <strong>Export</strong> to save the state trajectory before closing the tab.</p>
+<p>WebGL 2 is required for new simulations. Seeds wrap after 999 and a batch holds up to three runs. The twelve latest simulations live in this tab. The recorded library is always available. Its compressed camera sheets are for visual inspection. Use the <a href="https://huggingface.co/datasets/rizamohamed/kinetic-episodes">HDF5 files</a> for numerical analysis.</p>
+<h2 id="camera">Project a photograph</h2>
+<p>Choose <strong>Predict</strong>, select a local image and compare Single plane against Depth layers. Download the 81 frames and camera matrices. Look for stretching where the camera reveals a surface hidden in the first image.</p>
+<p>The browser projection demo uses an assumed camera. The <a href="results.html">360-clip evaluation</a> used the separate <a href="https://huggingface.co/rizamohamed/kinetic-parallax">Parallax package</a> with supplied poses and intrinsics. <a href="geometry.html">Read the derivation</a> or <a href="dynamics.html">inspect the contact model</a>.</p>
+</article></main><script src="guide.js"></script></body></html>

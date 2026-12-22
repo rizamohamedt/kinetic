@@ -1,0 +1,145 @@
+{
+  "cpu": "Apple M5 Pro",
+  "system": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "logical_cpus": 18,
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "binaries": {
+    "librapid.so": 33720,
+    "libfastsyn.so": 51968,
+    "libhandheld.so": 53296
+  },
+  "timings": {
+    "rapid": [
+      {
+        "cpu_workers": 1,
+        "clips": 360,
+        "frames": 29160,
+        "median_fps": 71519.41460976527,
+        "median_future_fps": 70636.45887384225,
+        "equivalent_us_per_output": 13.982217352537724,
+        "throughput_ratio_to_15fps": 4767.960973984352,
+        "passes_fps": [
+          70816.16787026021,
+          71217.59558187138,
+          72016.87061876532,
+          71519.41460976527,
+          71565.40221972218
+        ],
+        "check_sum": 34006
+      },
+      {
+        "cpu_workers": 6,
+        "clips": 360,
+        "frames": 29160,
+        "median_fps": 396773.1565815054,
+        "median_future_fps": 391874.7225496349,
+        "equivalent_us_per_output": 2.5203317901234565,
+        "throughput_ratio_to_15fps": 26451.54377210036,
+        "passes_fps": [
+          383223.2484249833,
+          402326.2070821002,
+          400866.98345422896,
+          395730.33566970745,
+          396773.1565815054
+        ],
+        "check_sum": 34006
+      }
+    ],
+    "rapid_calibrated": [
+      {
+        "cpu_workers": 1,
+        "clips": 360,
+        "frames": 29160,
+        "median_fps": 53953.307009670265,
+        "median_future_fps": 53287.21679967434,
+        "equivalent_us_per_output": 18.534545061728394,
+        "throughput_ratio_to_15fps": 3596.8871339780176,
+        "passes_fps": [
+          53894.294824063814,
+          53973.84607332107,
+          53936.628556634416,
+          53954.276248762326,
+          53953.307009670265
+        ],
+        "check_sum": 34118
+      },
+      {
+        "cpu_workers": 6,
+        "clips": 360,
+        "frames": 29160,
+        "median_fps": 291252.8004491126,
+        "median_future_fps": 287657.0868633211,
+        "equivalent_us_per_output": 3.4334433813443073,
+        "throughput_ratio_to_15fps": 19416.853363274175,
+        "passes_fps": [
+          295656.53179192863,
+          292813.5893461322,
+          290243.35322565323,
+          291252.8004491126,
+          289501.2376177908
+        ],
+        "check_sum": 34118
+      }
+    ],
+    "sprint": [
+      {
+        "cpu_workers": 1,
+        "clips": 360,
+        "frames": 29160,
+        "median_fps": 9751.902262540114,
+        "median_future_fps": 9631.508407447025,
+        "equivalent_us_per_output": 102.54409581618657,
+        "throughput_ratio_to_15fps": 650.1268175026743,
+        "passes_fps": [
+          9827.155165621482,
+          9478.560526508683,
+          9751.902262540114,
+          9731.01009623099,
+          9766.880891543075
+        ],
+        "check_sum": 30159
+      },
+      {
+        "cpu_workers": 6,
+        "clips": 360,
+        "frames": 29160,
+        "median_fps": 52606.97850981835,
+        "median_future_fps": 51957.50963932676,
+        "equivalent_us_per_output": 19.008884910836766,
+        "throughput_ratio_to_15fps": 3507.131900654557,
+        "passes_fps": [
+          52517.5976365986,
+          53470.21983441057,
+          53505.671210314686,
+          51491.28572587377,
+          52606.97850981835
+        ],
+        "check_sum": 30159
+      }
+    ]
+  },
+  "one_clip": {
+    "clip_concurrency": 1,
+    "cpu_workers": 6,
+    "frames": 29160,
+    "clips": 360,
+    "verified_clips": 360,
+    "median_fps": 40298.58403890693,
+    "median_future_fps": 39801.070655710544,
+    "equivalent_us_per_output": 24.814767661179697,
+    "ms_per_clip": 2.0099961805555555,
+    "throughput_ratio_to_15fps": 2686.572269260462,
+    "ratio_to_65ms": 2619.4079625289505,
+    "passes_fps": [
+      41154.99070835758,
+      39809.0956184811,
+      38721.455002492294,
+      40298.58403890693,
+      40705.96318447993
+    ],
+    "check_sum": 30159
+  }
+}

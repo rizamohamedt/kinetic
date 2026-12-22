@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tabletop revisit · 3D memory</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; background:#f8f8f5; color:#152f32; font:17px/1.5 system-ui,sans-serif }
+main { max-width:1180px; margin:auto; padding:clamp(16px,4vw,56px) }
+h1 { font-size:clamp(2rem,5vw,3.5rem); line-height:1.05; letter-spacing:-.05em; margin:.45em 0 .35em }
+p { max-width:79ch; margin:0 0 1.15rem }
+.kicker { font:bold .83rem/1.2 system-ui; letter-spacing:.1em; color:#066653 }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px }
+figure { margin:0 } figcaption { margin:0 0 8px; font-weight:700 }
+img { width:100%; height:auto; display:block }
+.controls { display:flex; gap:18px; flex-wrap:wrap; margin:30px 0 25px }
+fieldset { border:0; margin:0; padding:0 }
+legend { font-size:.85rem; color:#486265; padding:0 0 6px }
+label { display:inline-block; position:relative; cursor:pointer }
+input { opacity:0; position:absolute; top:12px; left:8px }
+span { display:inline-block; background:#e1e9e5; border-radius:5px; font-weight:600; font-size:15px; padding:8px 14px }
+:checked+span { background:#0a6356; color:white }
+:focus-visible+span { outline:3px solid #e06037; outline-offset:3px }
+#note { margin:22px 0; font-size:1.1rem; color:#833820; font-weight:550 }
+section { border-top:1px solid #b5c7c3; padding-top:20px; margin-top:26px }
+h2 { margin:0 0 .5em; letter-spacing:-.02em }
+.small { font-size:.91rem; color:#41595b }
+a { color:#066653 }
+aside { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:13px }
+aside figcaption { font-weight:500; font-size:15px }
+@media(max-width:700px) {
+.grid {grid-template-columns:1fr 1fr;gap:14px}
+.grid figure:first-child {grid-column:1/-1;width:min(240px,100%)}
+aside { grid-template-columns:1fr 1fr }
+figcaption {font-size:.88rem}
+}
+</style>
+<main>
+<div class="kicker">TABLETOP REVISIT &nbsp; / &nbsp; SEED 1200</div>
+<h1>Where did the mug go?</h1>
+<p>The camera turns away and returns to a new viewpoint. Compare two predictions of the same view, then switch the actual outcome. The renderer gets no information about the robot’s action.</p>
+<div class="controls">
+<fieldset><legend>Last camera turn</legend>
+<label><input type="radio" name="angle" value="25" checked><span>25°</span></label>
+<label><input type="radio" name="angle" value="45"><span>45°</span></label></fieldset>
+<fieldset><legend>Baseline</legend>
+<label><input type="radio" name="control" value="latest" checked><span>Last view</span></label>
+<label><input type="radio" name="control" value="recent4"><span>4 recent views</span></label>
+<label><input type="radio" name="control" value="one_prior"><span>1 earlier view</span></label></fieldset>
+<fieldset><legend>Actual outcome</legend>
+<label><input type="radio" name="state" value="static"><span>Nothing moved</span></label>
+<label><input type="radio" name="state" value="post_action" checked><span>Robot moved mug</span></label></fieldset>
+</div>
+<div class="grid">
+<figure><figcaption id="caption">Last view only</figcaption><img id="baseline" width="320" height="240" alt="The selected baseline prediction"></figure>
+<figure><figcaption>With 3D memory</figcaption><img id="memory" width="320" height="240" alt="The red mug remains on the counter in the prediction"></figure>
+<figure><figcaption>Actual scene</figcaption><img id="target" width="320" height="240" alt="Simulator reference image"></figure>
+</div>
+<p id="note" aria-live="polite"></p>
+<section>
+<h2>What the map saw</h2>
+<aside>
+<figure><figcaption>Earlier view 1</figcaption><img id="p0" alt="Earlier view one"></figure>
+<figure><figcaption>Earlier view 2</figcaption><img id="p1" alt="Earlier view two"></figure>
+<figure><figcaption>Earlier view 3</figcaption><img id="p2" alt="Earlier view three"></figure>
+<figure><figcaption>Last observation</figcaption><img id="last" alt="Last camera view, with the mug outside the frame"></figure>
+</aside>
+<p class="small">The renderer projects RGB and depth from these four observations into the new camera. Every baseline uses the same projection and hole filling. Only the available observations change.</p>
+</section>
+<section>
+<h2>Across 24 simulated scenes</h2>
+<p>Using memory cut whole-image mean squared error by 86% across the two turns and two outcomes. After the robot moved the object, memory made the error 2.11 times as large inside its old and new silhouettes. The object occupies a small fraction of the image.</p>
+<p class="small"><a href="results/trials.csv">All trial scores</a> &nbsp; · &nbsp; <a href="results/summary.json">Aggregate results</a> &nbsp; · &nbsp; <a href="README.md">Experiment protocol</a></p>
+</section>
+<section id="touch">
+<div class="kicker">ACTION AND TOUCH &nbsp; / &nbsp; 45° TURN</div>
+<h2 style="margin-top:12px">Did the mug actually move?</h2>
+<p>The arm follows the same commands in both trials. Try changing the weight and grip. The first two predictions are made before the action. The third uses fingertip force measurements collected during the transfer.</p>
+<fieldset style="margin-bottom:20px"><legend>Object and friction</legend>
+<label><input type="radio" name="surface" value="standard" checked><span>80 g · High grip</span></label>
+<label><input type="radio" name="surface" value="slippery"><span>420 g · Low grip</span></label>
+</fieldset>
+<aside>
+<figure><figcaption>Memory alone</figcaption><img id="action-memory" alt="Remembered geometry"></figure>
+<figure><figcaption>With commands</figcaption><img id="action-command" alt="Commanded transfer"></figure>
+<figure><figcaption>With touch feedback</figcaption><img id="action-feedback" alt="Updated using both tactile pads"></figure>
+<figure><figcaption>Actual scene</figcaption><img id="action-truth" alt="Measured scene following the action"></figure>
+</aside>
+<p id="action-note" style="color:#833820;font-weight:550" aria-live="polite"></p>
+<p class="small">Twenty-four layouts per condition, each viewed twice. Error covers both the starting and ending object silhouettes. The gripper in these trials uses the original controller. <a href="action/trials.csv">Trial scores</a> · <a href="action/summary.json">Group means</a></p>
+</section>
+</main>
+<script>
+const read = k => document.querySelector('input[name="'+k+'"]:checked').value;
+const names = {latest:'Last view only',recent4:'Four recent views',one_prior:'One earlier view'};
+function update() {
+  const surface=read('surface');
+  for(const name of ['memory','command','feedback','truth']){
+    document.getElementById('action-'+name).src='action/'+surface+'-'+name+'.png';
+  }
+  document.getElementById('action-note').textContent=surface==='standard'
+    ? 'All 24 transfers succeeded. Moving the remembered points with the commanded gripper cut object-region error by a factor of 12.26.'
+    : 'All 24 transfers failed. The commands alone still put the object in the bowl. Force feedback reduced object-region error from 4,512 to 84 by keeping the object near its starting position.';
+
+  const prefix = 'results/examples/seed-1200-turn-'+read('angle')+'/';
+  const sources = {baseline:read('control'),memory:'memory',target:read('state'),
+    p0:'prior_0',p1:'prior_1',p2:'prior_2',last:'last_input'};
+  for (const [key,name] of Object.entries(sources)) {
+    document.getElementById(key).src=prefix+name+'.png';
+  }
+  document.getElementById('caption').textContent=names[read('control')];
+  document.getElementById('note').textContent=read('state')==='static'
+    ? 'The mug is still on the left. The earlier views recover its location.'
+    : 'The mug is now in the bowl. The map still places it on the left.';
+}
+document.addEventListener('change',update);
+update();
+</script>
+</html>

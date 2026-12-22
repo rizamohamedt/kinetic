@@ -1,0 +1,14 @@
+{
+  "name": "Kinetic LiDAR",
+  "method": "first-view RGB-D reprojection",
+  "weights": false,
+  "input": "RGB uint8 HWC, 128 x 128",
+  "conditioning": {
+    "cam": "T x 4 x 4 optical camera to world in metres",
+    "K": "3 x 3 pixel intrinsics or T x 3 x 3",
+    "time_s": "T timestamps in seconds, increasing",
+    "depth": "128 x 128 axial Z in metres, NaN for missing values"
+  },
+  "output": "RGB uint8 THWC including frame zero",
+  "version": 1
+}

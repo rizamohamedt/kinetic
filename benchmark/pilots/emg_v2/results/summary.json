@@ -1,0 +1,389 @@
+{
+  "clips": 30,
+  "station_days": 10,
+  "stations": 5,
+  "frames": 2400,
+  "targets_per_clip": 80,
+  "before_tracking": 6,
+  "first_pose_delay_ms": 33.449,
+  "over_100ms": 2,
+  "held_poses": 20,
+  "max_pose_age_ms": 133.311,
+  "categories": {
+    "other": 5,
+    "aligning/handling fabric": 8,
+    "sewing": 11,
+    "inspecting": 2,
+    "idle": 3,
+    "folding": 1
+  },
+  "methods": {
+    "static": {
+      "mse": 3409.073994335598,
+      "mse_unit": 0.05242712794057052,
+      "pooled_psnr": 12.80443933125998,
+      "mean_frame_psnr": 14.311822489990409,
+      "mean_clip_psnr": 13.70508392262529,
+      "mean_frame_gain_db": 0.0,
+      "pooled_gain_over_planes_db": -2.8999894526127132,
+      "clips_better_than_planes": 0,
+      "pooled_gain_db": 0.0,
+      "static_mse_divided_by_method": 1.0,
+      "lower_mse_clips": 0,
+      "lower_mse_days": 0,
+      "station_day_bootstrap_gain_95_db": [
+        0.0,
+        0.0
+      ]
+    },
+    "blur": {
+      "mse": 2865.902124404907,
+      "mse_unit": 0.04407385043298589,
+      "pooled_psnr": 13.558190064732612,
+      "mean_frame_psnr": 15.159686355998758,
+      "mean_clip_psnr": 14.571280511495127,
+      "mean_frame_gain_db": 0.8478638660083497,
+      "pooled_gain_over_planes_db": -2.146238719140081,
+      "clips_better_than_planes": 0,
+      "pooled_gain_db": 0.7537507334726326,
+      "static_mse_divided_by_method": 1.189529106840478,
+      "lower_mse_clips": 29,
+      "lower_mse_days": 10,
+      "station_day_bootstrap_gain_95_db": [
+        0.6412650319918627,
+        0.8992300626975415
+      ]
+    },
+    "rotation": {
+      "mse": 2344.0247022840713,
+      "mse_unit": 0.0360480538605778,
+      "pooled_psnr": 14.431181767261517,
+      "mean_frame_psnr": 15.870337599774421,
+      "mean_clip_psnr": 15.299504796352222,
+      "mean_frame_gain_db": 1.5585151097840129,
+      "pooled_gain_over_planes_db": -1.273247016611176,
+      "clips_better_than_planes": 0,
+      "pooled_gain_db": 1.6267424360015368,
+      "static_mse_divided_by_method": 1.4543677765058185,
+      "lower_mse_clips": 28,
+      "lower_mse_days": 10,
+      "station_day_bootstrap_gain_95_db": [
+        1.1722573324360488,
+        2.062442471451049
+      ]
+    },
+    "planes": {
+      "mse": 1748.3866530354817,
+      "mse_unit": 0.02688791469489399,
+      "pooled_psnr": 15.704428783872693,
+      "mean_frame_psnr": 17.12327815312497,
+      "mean_clip_psnr": 16.58538126895114,
+      "mean_frame_gain_db": 2.811455663134563,
+      "pooled_gain_over_planes_db": 0.0,
+      "clips_better_than_planes": 0,
+      "pooled_gain_db": 2.8999894526127132,
+      "static_mse_divided_by_method": 1.9498398643211412,
+      "lower_mse_clips": 30,
+      "lower_mse_days": 10,
+      "station_day_bootstrap_gain_95_db": [
+        2.4856511001283432,
+        3.2677229652398303
+      ]
+    },
+    "table": {
+      "mse": 1749.5571950615779,
+      "mse_unit": 0.02690591611013576,
+      "pooled_psnr": 15.701522162246839,
+      "mean_frame_psnr": 17.379979005920134,
+      "mean_clip_psnr": 16.76305526955145,
+      "mean_frame_gain_db": 3.0681565159297257,
+      "pooled_gain_over_planes_db": -0.0029066216258542,
+      "clips_better_than_planes": 15,
+      "pooled_gain_db": 2.8970828309868595,
+      "static_mse_divided_by_method": 1.9485353230853428,
+      "lower_mse_clips": 30,
+      "lower_mse_days": 10,
+      "station_day_bootstrap_gain_95_db": [
+        2.366882695403434,
+        3.4858217869561297
+      ]
+    },
+    "workstation": {
+      "mse": 1558.909954867893,
+      "mse_unit": 0.02397400930208217,
+      "pooled_psnr": 16.202593304984337,
+      "mean_frame_psnr": 17.749796981990976,
+      "mean_clip_psnr": 17.143242527987777,
+      "mean_frame_gain_db": 3.437974492000567,
+      "pooled_gain_over_planes_db": 0.49816452111164367,
+      "clips_better_than_planes": 27,
+      "pooled_gain_db": 3.398153973724357,
+      "static_mse_divided_by_method": 2.1868318844782113,
+      "lower_mse_clips": 30,
+      "lower_mse_days": 10,
+      "station_day_bootstrap_gain_95_db": [
+        3.094189058107301,
+        3.7706930090727084
+      ]
+    }
+  },
+  "splits": {
+    "development": {
+      "clips": 6,
+      "station_days": 2,
+      "stations": 2,
+      "frames": 480,
+      "targets_per_clip": 80,
+      "before_tracking": 0,
+      "first_pose_delay_ms": 0.0,
+      "over_100ms": 0,
+      "held_poses": 2,
+      "max_pose_age_ms": 33.329,
+      "categories": {
+        "other": 1,
+        "aligning/handling fabric": 2,
+        "sewing": 3
+      },
+      "methods": {
+        "static": {
+          "mse": 3526.898742802938,
+          "mse_unit": 0.05423911945871493,
+          "pooled_psnr": 12.656873696079051,
+          "mean_frame_psnr": 14.931843794552028,
+          "mean_clip_psnr": 14.06379823112974,
+          "mean_frame_gain_db": 0.0,
+          "pooled_gain_over_planes_db": -3.360275266378986,
+          "clips_better_than_planes": 0,
+          "pooled_gain_db": 0.0,
+          "static_mse_divided_by_method": 1.0,
+          "lower_mse_clips": 0,
+          "lower_mse_days": 0,
+          "station_day_bootstrap_gain_95_db": [
+            0.0,
+            0.0
+          ]
+        },
+        "blur": {
+          "mse": 2906.377155685425,
+          "mse_unit": 0.04469630381676932,
+          "pooled_psnr": 13.497283895828753,
+          "mean_frame_psnr": 15.880955494799878,
+          "mean_clip_psnr": 15.111905545494224,
+          "mean_frame_gain_db": 0.9491117002478493,
+          "pooled_gain_over_planes_db": -2.5198650666292846,
+          "clips_better_than_planes": 0,
+          "pooled_gain_db": 0.8404101997497011,
+          "static_mse_divided_by_method": 1.2135034628605084,
+          "lower_mse_clips": 6,
+          "lower_mse_days": 2,
+          "station_day_bootstrap_gain_95_db": [
+            0.7577193618496986,
+            1.2713873938770412
+          ]
+        },
+        "rotation": {
+          "mse": 2111.7485554589166,
+          "mse_unit": 0.03247594856530437,
+          "pooled_psnr": 14.884381550921603,
+          "mean_frame_psnr": 16.336285346827133,
+          "mean_clip_psnr": 15.78505369931635,
+          "mean_frame_gain_db": 1.4044415522751041,
+          "pooled_gain_over_planes_db": -1.1327674115364346,
+          "clips_better_than_planes": 0,
+          "pooled_gain_db": 2.2275078548425515,
+          "static_mse_divided_by_method": 1.6701319547186748,
+          "lower_mse_clips": 6,
+          "lower_mse_days": 2,
+          "station_day_bootstrap_gain_95_db": [
+            1.0754366676739149,
+            2.504617875984794
+          ]
+        },
+        "planes": {
+          "mse": 1626.9172525193958,
+          "mse_unit": 0.02501987316446591,
+          "pooled_psnr": 16.017148962458037,
+          "mean_frame_psnr": 17.546257329187174,
+          "mean_clip_psnr": 16.999000512452174,
+          "mean_frame_gain_db": 2.614413534635146,
+          "pooled_gain_over_planes_db": 0.0,
+          "clips_better_than_planes": 0,
+          "pooled_gain_db": 3.3602752663789843,
+          "static_mse_divided_by_method": 2.1678415035191785,
+          "lower_mse_clips": 6,
+          "lower_mse_days": 2,
+          "station_day_bootstrap_gain_95_db": [
+            2.44667047332741,
+            3.572262763434511
+          ]
+        },
+        "table": {
+          "mse": 1455.957874340481,
+          "mse_unit": 0.02239074008981901,
+          "pooled_psnr": 16.499315512797242,
+          "mean_frame_psnr": 18.116702492567644,
+          "mean_clip_psnr": 17.452416904653692,
+          "mean_frame_gain_db": 3.1848586980156153,
+          "pooled_gain_over_planes_db": 0.48216655033920475,
+          "clips_better_than_planes": 4,
+          "pooled_gain_db": 3.842441816718188,
+          "static_mse_divided_by_method": 2.422390650828789,
+          "lower_mse_clips": 6,
+          "lower_mse_days": 2,
+          "station_day_bootstrap_gain_95_db": [
+            2.632180036071523,
+            4.13614878253188
+          ]
+        },
+        "workstation": {
+          "mse": 1376.1045654296875,
+          "mse_unit": 0.021162699968161284,
+          "pooled_psnr": 16.74428925177931,
+          "mean_frame_psnr": 18.33822388705098,
+          "mean_clip_psnr": 17.673653233721137,
+          "mean_frame_gain_db": 3.406380092498951,
+          "pooled_gain_over_planes_db": 0.7271402893212731,
+          "clips_better_than_planes": 6,
+          "pooled_gain_db": 4.087415555700258,
+          "static_mse_divided_by_method": 2.5629583909574976,
+          "lower_mse_clips": 6,
+          "lower_mse_days": 2,
+          "station_day_bootstrap_gain_95_db": [
+            3.0523707504934805,
+            4.3319980379490906
+          ]
+        }
+      }
+    },
+    "reserve": {
+      "clips": 24,
+      "station_days": 8,
+      "stations": 5,
+      "frames": 1920,
+      "targets_per_clip": 80,
+      "before_tracking": 6,
+      "first_pose_delay_ms": 33.449,
+      "over_100ms": 2,
+      "held_poses": 18,
+      "max_pose_age_ms": 133.311,
+      "categories": {
+        "inspecting": 2,
+        "aligning/handling fabric": 6,
+        "sewing": 8,
+        "other": 4,
+        "idle": 3,
+        "folding": 1
+      },
+      "methods": {
+        "static": {
+          "mse": 3379.617807218763,
+          "mse_unit": 0.05197413006103442,
+          "pooled_psnr": 12.84212771123077,
+          "mean_frame_psnr": 14.156817163850006,
+          "mean_clip_psnr": 13.615405345499177,
+          "mean_frame_gain_db": 0.0,
+          "pooled_gain_over_planes_db": -2.78751699252466,
+          "clips_better_than_planes": 0,
+          "pooled_gain_db": 0.0,
+          "static_mse_divided_by_method": 1.0,
+          "lower_mse_clips": 0,
+          "lower_mse_days": 0,
+          "station_day_bootstrap_gain_95_db": [
+            0.0,
+            0.0
+          ]
+        },
+        "blur": {
+          "mse": 2855.783366584778,
+          "mse_unit": 0.04391823708704003,
+          "pooled_psnr": 13.573551011339378,
+          "mean_frame_psnr": 14.979369071298482,
+          "mean_clip_psnr": 14.436124252995354,
+          "mean_frame_gain_db": 0.8225519074484762,
+          "pooled_gain_over_planes_db": -2.056093692416052,
+          "clips_better_than_planes": 0,
+          "pooled_gain_db": 0.7314233001086073,
+          "static_mse_divided_by_method": 1.1834293338785138,
+          "lower_mse_clips": 23,
+          "lower_mse_days": 8,
+          "station_day_bootstrap_gain_95_db": [
+            0.6030945249747002,
+            0.8993311807088462
+          ]
+        },
+        "rotation": {
+          "mse": 2402.09373899036,
+          "mse_unit": 0.03694108018439616,
+          "pooled_psnr": 14.324904096195471,
+          "mean_frame_psnr": 15.753850663011242,
+          "mean_clip_psnr": 15.178117570611192,
+          "mean_frame_gain_db": 1.5970334991612365,
+          "pooled_gain_over_planes_db": -1.3047406075599586,
+          "clips_better_than_planes": 0,
+          "pooled_gain_db": 1.4827763849647009,
+          "static_mse_divided_by_method": 1.4069466783753712,
+          "lower_mse_clips": 22,
+          "lower_mse_days": 8,
+          "station_day_bootstrap_gain_95_db": [
+            1.0613241266856832,
+            1.916975965111918
+          ]
+        },
+        "planes": {
+          "mse": 1778.7540031645033,
+          "mse_unit": 0.02735492507750101,
+          "pooled_psnr": 15.62964470375543,
+          "mean_frame_psnr": 17.01753335910942,
+          "mean_clip_psnr": 16.481976458075884,
+          "mean_frame_gain_db": 2.860716195259416,
+          "pooled_gain_over_planes_db": 0.0,
+          "clips_better_than_planes": 0,
+          "pooled_gain_db": 2.787516992524657,
+          "static_mse_divided_by_method": 1.8999916802470904,
+          "lower_mse_clips": 24,
+          "lower_mse_days": 8,
+          "station_day_bootstrap_gain_95_db": [
+            2.384888935572554,
+            3.170692169354939
+          ]
+        },
+        "table": {
+          "mse": 1822.9570252418519,
+          "mse_unit": 0.028034710115214946,
+          "pooled_psnr": 15.523039302383395,
+          "mean_frame_psnr": 17.195798134258258,
+          "mean_clip_psnr": 16.59071486077589,
+          "mean_frame_gain_db": 3.038980970408252,
+          "pooled_gain_over_planes_db": -0.10660540137203434,
+          "clips_better_than_planes": 11,
+          "pooled_gain_db": 2.680911591152623,
+          "static_mse_divided_by_method": 1.8539207235400346,
+          "lower_mse_clips": 24,
+          "lower_mse_days": 8,
+          "station_day_bootstrap_gain_95_db": [
+            2.2445293642543565,
+            3.2246524833238235
+          ]
+        },
+        "workstation": {
+          "mse": 1604.611302227444,
+          "mse_unit": 0.024676836635562385,
+          "pooled_psnr": 16.077105139974922,
+          "mean_frame_psnr": 17.60269025572597,
+          "mean_clip_psnr": 17.01063985155444,
+          "mean_frame_gain_db": 3.4458730918759652,
+          "pooled_gain_over_planes_db": 0.44746043621949205,
+          "clips_better_than_planes": 21,
+          "pooled_gain_db": 3.2349774287441497,
+          "static_mse_divided_by_method": 2.1061909526172107,
+          "lower_mse_clips": 24,
+          "lower_mse_days": 8,
+          "station_day_bootstrap_gain_95_db": [
+            3.0484316304253194,
+            3.4568727606125673
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+numpy==2.5.5
+h5py==3.16.0
+mujoco==4.2.0
+pillow==13.0.0
+pyarrow==26.0.1
+opencv-python-headless==5.1.0.95

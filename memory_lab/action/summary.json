@@ -1,0 +1,50 @@
+{
+  "standard": {
+    "memory": {
+      "mse": 245.58803132233797,
+      "psnr_db": 24.228731631272908,
+      "object_mse": 11500.329928565465,
+      "object_gain": 1.0,
+      "object_wins": 0
+    },
+    "command": {
+      "mse": 85.45654052734375,
+      "psnr_db": 28.813350532467297,
+      "object_mse": 938.2415834853851,
+      "object_gain": 12.257322773782818,
+      "object_wins": 48
+    },
+    "feedback": {
+      "mse": 85.45654052734375,
+      "psnr_db": 28.813350532467297,
+      "object_mse": 938.2415834853851,
+      "object_gain": 12.257322773782818,
+      "object_wins": 48
+    },
+    "successful_placements": 24
+  },
+  "slippery": {
+    "memory": {
+      "mse": 60.724648256655094,
+      "psnr_db": 30.29715353004347,
+      "object_mse": 84.2161517925248,
+      "object_gain": 1.0,
+      "object_wins": 0
+    },
+    "command": {
+      "mse": 207.1106856734664,
+      "psnr_db": 24.968778543969453,
+      "object_mse": 4512.10237890923,
+      "object_gain": 0.018664503754651837,
+      "object_wins": 0
+    },
+    "feedback": {
+      "mse": 60.724648256655094,
+      "psnr_db": 30.29715353004347,
+      "object_mse": 84.2161517925248,
+      "object_gain": 1.0,
+      "object_wins": 0
+    },
+    "successful_placements": 0
+  }
+}

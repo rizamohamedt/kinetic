@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MemoBench explorer · Kinetic</title>
+  <link rel="icon" href="/kinetic.png">
+  <link rel="stylesheet" href="/results.css">
+  <script src="/results.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/kinetic.png" alt=""><strong>kinetic</strong><span>Benchmarks</span></a>
+  <nav aria-label="Kinetic">
+    <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>Studio</a>
+    <a href="/guide.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-6-2-10-1v14c4-1 8-1 10 1 2-2 6-2 10-1V5c-4-1-8-1-10 1v14"/></svg>Docs</a>
+    <a id="films" hidden href="/films.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>Sprint videos</a>
+  </nav>
+</header>
+<main>
+  <div class="topline">
+    <div>
+      <h1>MemoBench explorer</h1>
+      <p>Parallax uses one image and a known camera path. Static repeats the first image.</p>
+    </div>
+    <div class="tools">
+      <label class="select">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>
+        <select id="frames" aria-label="Frames to score">
+          <option value="">All 81 frames</option>
+          <option value="_without_first">Exclude first frame</option>
+          <option value="_moving">Changed views only</option>
+        </select>
+      </label>
+      <button id="download" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Export CSV
+      </button>
+    </div>
+  </div>
+
+  <div id="waiting" role="status">
+    <span>Loading scores…</span>
+    <button id="retry" hidden>Try again</button>
+  </div>
+  <div id="explorer" hidden>
+    <div class="filters" role="group" aria-label="Filter all results">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="search" aria-label="Search by clip ID or scene" placeholder="Search clip or scene" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="select">
+        <select id="family" aria-label="Clip family">
+          <option value="all">All families</option>
+          <option value="real">Real</option>
+          <option value="synthetic">Synthetic</option>
+        </select>
+      </label>
+      <label class="select">
+        <select id="development" aria-label="Development split">
+          <option value="all">All splits</option>
+          <option value="no">Outside development</option>
+          <option value="yes">Development</option>
+        </select>
+      </label>
+      <label class="select">
+        <select id="outcome" aria-label="Parallax compared with Static">
+          <option value="all">All outcomes</option>
+          <option value="win">Wins both</option>
+          <option value="loss">Loses both</option>
+          <option value="mixed">Mixed or tied</option>
+          <option value="ssimWin">Wins SSIM</option>
+          <option value="ssimLoss">Loses SSIM</option>
+          <option value="psnrWin">Wins PSNR</option>
+          <option value="psnrLoss">Loses PSNR</option>
+        </select>
+      </label>
+      <button class="clear" id="reset">Reset</button>
+      <span id="count" role="status"></span>
+    </div>
+    <div id="empty" hidden>
+      <h2>No matching clips</h2>
+      <p>Try another clip ID or broaden the filters.</p>
+      <button id="showAll">Show all clips</button>
+    </div>
+    <div id="populated">
+      <div class="overview">
+        <section class="plots" aria-label="Paired comparisons with Static">
+          <div class="plotbar">
+            <div class="legend"><span><i class="real"></i>Real</span><span><i class="synthetic"></i>Synthetic</span><span><i class="equal"></i>Equal scores</span></div>
+            <span id="wins"></span>
+          </div>
+          <div id="chartSwitch" role="group" aria-label="Chart metric">
+            <button aria-pressed="true" data-metric="ssim">SSIM</button>
+            <button aria-pressed="false" data-metric="psnr">PSNR</button>
+          </div>
+          <div class="pair" id="pair" data-visible="ssim">
+            <section class="metric" id="ssim">
+              <div class="headline">
+                <h2>Mean SSIM</h2>
+                <span class="winCount"></span>
+              </div>
+              <div class="readout"><strong></strong><span></span></div>
+              <div class="plot"></div>
+            </section>
+            <section class="metric" id="psnr">
+              <div class="headline">
+                <h2>Mean PSNR <small>dB</small></h2>
+                <span class="winCount"></span>
+              </div>
+              <div class="readout"><strong></strong><span></span></div>
+              <div class="plot"></div>
+            </section>
+          </div>
+          <div class="caption"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>Select a point to inspect the clip. Above the diagonal, Parallax scores higher.</div>
+        </section>
+
+        <aside aria-label="Clip inspector" id="inspector">
+          <div class="inspectorTitle">
+            <h2>Selected clip</h2>
+            <div class="paging">
+              <button id="prev" aria-label="Previous clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+              <button id="next" aria-label="Next clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <label class="select clip"><select id="clip" aria-label="Selected clip"></select></label>
+          <div id="tags"></div>
+          <div class="diffBar">
+            <label for="base">Deltas vs</label>
+            <label class="select"><select id="base">
+              <option value="frozen">Static</option>
+              <option value="sprint">Sprint</option>
+              <option value="five_plane">Five planes</option>
+              <option value="real3">Parallax</option>
+            </select></label>
+            <label class="precise"><input type="checkbox" id="exact">Exact</label>
+          </div>
+          <table id="scores" aria-label="Selected clip scores and deltas">
+            <thead><tr><th>Method</th><th>SSIM</th><th>PSNR (dB)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div id="revisit"></div>
+          <span class="sr" id="announcement" aria-live="polite"></span>
+        </aside>
+      </div>
+
+      <section class="catalog" aria-label="Filtered clips">
+        <div class="listHead">
+          <h2>Clip scores</h2>
+          <span>Deltas vs Static</span>
+          <div class="paging">
+            <span id="range"></span>
+            <button id="prevPage" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button id="nextPage" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Clip scores, scroll horizontally for all columns">
+          <table id="list">
+            <thead><tr></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <details>
+      <summary>How to read these scores</summary>
+      <p>Each clip has 81 samples at 128 × 128. The full score includes the observed image. Exact matches receive 99 dB. “Exclude first frame” scores samples 1–80. “Changed views only” drops any frame where both the pose and intrinsics match the initial camera within 0.00001 per entry.</p>
+      <p>SSIM measures grayscale structure with an 11 × 11 Gaussian window. PSNR measures pixel error across all three channels. Higher is better on both axes. Each clip contributes its mean frame scores with equal weight. A win requires a strictly higher score than Static. The inspector can compare any pair of methods.</p>
+      <p>Revisit PSNR uses separately sampled references from the return phase of real clips and stays fixed when you change the frame selection. On synthetic clips Parallax, Sprint and Five planes share a renderer. Each family has 12 development clips. Earlier methods had already been evaluated across the release.</p>
+    </details>
+  </div>
+</main>
+</body>
+</html>

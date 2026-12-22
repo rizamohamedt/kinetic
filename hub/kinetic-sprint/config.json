@@ -1,0 +1,10 @@
+{
+  "name": "Kinetic Sprint",
+  "method": "analytic view synthesis",
+  "weights": false,
+  "input": "BGR uint8 HWC, 128 x 128",
+  "conditioning": "OpenCV camera-to-world poses and intrinsics per frame",
+  "output": "BGR uint8 THWC",
+  "workers": 6,
+  "version": 1
+}

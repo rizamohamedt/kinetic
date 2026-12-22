@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kinetic · Robotics studio</title><link rel="stylesheet" href="studio.css"><link rel="icon" href="kinetic.png"></head>
+<body>
+<header>
+ <div class="identity"><img src="kinetic.png" alt=""><strong>kinetic</strong><span>Studio</span></div>
+ <nav aria-label="Studio">
+  <button class="active" id="workspace"><i data-lucide="box"></i>Workspace</button>
+  <button id="library"><i data-lucide="gallery-horizontal-end"></i>Episodes<span class="count" id="episodeCount">2</span></button>
+  <button id="robotLab"><i data-lucide="bot"></i>Robots</button>
+  <button id="predict"><i data-lucide="scan-line"></i>Predict</button>
+ </nav>
+ <div class="end"><button id="evidence"><span class="pin"></span>Local CPU</button><button class="dark" id="export"><i data-lucide="download"></i>Export<i data-lucide="chevron-down"></i></button></div>
+</header>
+<main>
+ <aside class="left" id="create">
+  <form id="form">
+   <div class="scroller">
+    <h2>Scene setup<button type="button" title="Reset setup" id="reset"><i data-lucide="rotate-ccw"></i></button></h2>
+    <div class="section">
+     <div class="labelRow"><label for="prompt">Task prompt</label><button type="button" id="examples">Examples<i data-lucide="chevron-down"></i></button></div>
+     <textarea id="prompt" rows="4" maxlength="400" spellcheck="false">A kitchen where a robot arm puts the red mug in the white bowl.</textarea>
+     <div id="chips"></div>
+     <div id="hint" class="small">One pick and place task per episode.</div>
+    </div>
+    <div class="section">
+     <div class="labelRow"><label for="room">Environment</label></div>
+     <div class="select"><i data-lucide="house"></i><select id="room"><option value="kitchen">Kitchen</option><option value="lab">Laboratory</option><option value="warehouse">Warehouse</option></select><i data-lucide="chevron-down"></i></div>
+     <div class="labelRow"><label>Robot</label></div>
+     <button type="button" class="select" id="robotPick"><i data-lucide="bot"></i>Franka Panda<i data-lucide="chevron-right"></i></button>
+     <div class="labelRow"><label for="direction">Transfer</label></div>
+     <div class="select"><i data-lucide="move-horizontal"></i><select id="direction"><option value="left_to_right">Left to right</option><option value="right_to_left">Right to left</option></select><i data-lucide="chevron-down"></i></div>
+    </div>
+    <div class="section">
+     <div class="labelRow"><label for="variation">Position variation</label><output id="varLabel">60%</output></div>
+     <input type="range" min="0" max="100" step="5" value="60" id="variation">
+     <div class="pair">
+      <label>Seed<div class="numeric"><input type="number" id="seed" min="0" max="99999999" value="0"><button type="button" title="Randomize seed" id="dice"><i data-lucide="dices"></i></button></div></label>
+      <label>Extra props<div class="numeric"><input type="number" id="distractors" min="0" max="4" value="2"></div></label>
+     </div>
+    </div>
+    <details class="section" id="physics"><summary><i data-lucide="sliders-horizontal"></i>Physics<i data-lucide="chevron-down"></i></summary>
+     <div class="pair">
+      <label>Mass (g)<div class="numeric"><input type="number" id="mass" min="10" max="500" step="any" value="80"></div></label>
+      <label>Friction<div class="numeric"><input type="number" id="friction" min="0.01" max="5" step=".01" value="1.5"></div></label>
+     </div>
+     <div class="labelRow"><label for="grip">Grip plan</label></div>
+     <div class="select"><i data-lucide="hand"></i><select id="grip"><option value="standard">Standard · 8.4 s</option><option value="firm">Firm · 11.2 s</option><option value="precision">Precision · 14.3 s</option></select><i data-lucide="chevron-down"></i></div>
+     <p class="small">Precision slows the transfer and adjusts finger gains. All grips use known poses and 600 physics steps per second.</p>
+    </details>
+   </div>
+   <div class="launch">
+    <div class="labelRow"><label for="count">Episodes</label><div id="copies"><button type="button" id="dec" title="Fewer"><i data-lucide="minus"></i></button><input type="number" min="1" max="12" value="1" id="count"><button type="button" id="inc" title="More"><i data-lucide="plus"></i></button></div></div>
+    <button class="primary" id="generate"><i data-lucide="play"></i>Generate episode</button>
+    <div id="jobText" role="status"></div>
+   </div>
+  </form>
+ </aside>
+ <section class="viewer">
+  <div id="scene">
+   <div id="viewport"></div>
+   <div id="top"><div class="select glass"><i data-lucide="box"></i><select id="view" aria-label="Camera view"><option value="orbit">3D view</option><option value="rgb">Front RGB</option><option value="wrist_rgb">Wrist RGB</option><option value="depth">Depth</option><option value="segmentation">Masks</option></select><i data-lucide="chevron-down"></i></div>
+    <div class="glass tools">
+     <button id="fit" title="Reset camera"><i data-lucide="scan"></i></button>
+     <button id="trace" title="Toggle end effector path"><i data-lucide="route"></i></button>
+     <button id="fullscreen" title="Full screen"><i data-lucide="maximize"></i></button>
+    </div>
+   </div>
+   <div id="loading">Loading episode…</div>
+   <div class="bottom"><div class="glass" id="stage"><span class="pin"></span><span id="phase">Transfer</span></div><span id="sceneNote">Drag to orbit · Scroll to zoom</span></div>
+  </div>
+  <div class="transport">
+   <div class="meta">
+    <div id="episodeName"></div><span id="frameLabel"></span>
+   </div>
+   <div id="rail"><div id="segments"></div><div id="shade"></div><div id="head"></div><input type="range" aria-label="Playhead" min="0" max="168" value="67" id="time"></div>
+   <div class="controls"><span class="time"><b id="currentTime"></b><span id="totalTime"></span></span>
+    <div class="playback">
+     <button id="prev" title="Previous frame (left arrow)"><i data-lucide="skip-back"></i></button>
+     <button id="play" title="Play or pause (space)"><i data-lucide="play"></i></button>
+     <button id="next" title="Next frame (right arrow)"><i data-lucide="skip-forward"></i></button>
+    </div>
+    <div class="rightControls"><button id="loop" title="Loop" class="on"><i data-lucide="repeat"></i></button>
+     <div class="select speed"><select id="speed" aria-label="Playback rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><i data-lucide="chevron-down"></i></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <aside class="right">
+  <div class="tabs"><button class="active" id="inspect">Telemetry</button><button id="review">Checks</button><button id="streams">Data</button></div>
+  <div id="readouts" class="scroller"></div>
+ </aside>
+</main>
+<div id="toast" hidden role="status"></div>
+<dialog id="modal"><div class="modalHead"><h2 id="title"></h2><button id="close" title="Close"><i data-lucide="x"></i></button></div><div id="body"></div></dialog>
+<script type="module" src="studio.js"></script>
+</body></html>

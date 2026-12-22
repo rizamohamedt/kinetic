@@ -1,0 +1,41 @@
+et-xmlfile==2.0.0
+    # via openpyxl
+glfw==2.11.1
+    # via mujoco
+h5py==3.16.0
+    # via -r requirements.txt
+mujoco==4.2.0
+    # via -r requirements.txt
+mujoco-core==4.2.0
+    # via
+    #   mujoco
+    #   mujoco-studio
+mujoco-studio==4.2.0
+    # via mujoco
+mujoco-studio-wasm==4.2.0
+    # via mujoco-studio
+numpy==2.5.5
+    # via
+    #   -r benchmark/requirements.txt
+    #   -r requirements.txt
+    #   -r requirements-dev.txt
+    #   h5py
+    #   mujoco
+    #   mujoco-core
+    #   mujoco-studio
+    #   opencv-python-headless
+opencv-python-headless==5.1.0.95
+    # via
+    #   -r benchmark/requirements.txt
+    #   -r requirements.txt
+    #   -r requirements-dev.txt
+openpyxl==3.1.5
+    # via -r benchmark/requirements.txt
+pillow==13.0.0
+    # via -r requirements.txt
+pyarrow==26.0.1
+    # via -r requirements.txt
+pyopengl==4.0.0
+    # via mujoco
+websockets==17.4
+    # via mujoco-studio

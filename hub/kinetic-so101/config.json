@@ -1,0 +1,41 @@
+{
+  "name": "Kinetic SO-101",
+  "model_type": "kinetic_so101",
+  "implementation": "projection.Forecaster",
+  "entrypoint": "run.py",
+  "task": "action-conditioned RGB forecasting",
+  "learned_parameters": 0,
+  "weights_required": false,
+  "fps": 30,
+  "input_npz": {
+    "first_rgb": {"shape": [600, 800, 3], "dtype": "uint8", "layout": "HWC", "channels": "RGB"},
+    "actions": {
+      "shape": ["T", 6],
+      "dtype": "float32",
+      "semantics": "Recorded position targets in the source dataset convention, in order from frame zero",
+      "names": ["shoulder_pan.pos", "shoulder_lift.pos", "elbow_flex.pos", "wrist_flex.pos", "wrist_roll.pos", "gripper.pos"]
+    }
+  },
+  "output_npy": {
+    "shape": ["T", 128, 128, 3],
+    "dtype": "uint8",
+    "layout": "THWC",
+    "channels": "RGB",
+    "first_output": "Forecast for t=1 after the command at t=0",
+    "includes_input_image": false
+  },
+  "assumptions": {
+    "external_camera": "Fixed, estimated intrinsics and pose, 800x600",
+    "joint_multipliers": [1.1, 1.0, 0.96, 0.95, 1.6, 1.0],
+    "extra_command_delay_frames": 3,
+    "command_update_fraction": 0.42,
+    "initial_segmentation_failure": "Repeat downscaled frame zero and flag fallback"
+  },
+  "evaluation": {
+    "dataset": "mohsinarf/so101_pick_blue_cube_into_tray",
+    "revision": "1ba30676bf22502233f2ab6be8a6730de8e3ae24",
+    "development_episodes_inclusive": [0, 5],
+    "held_out_episodes_inclusive": [6, 39],
+    "summary_file": "results.json"
+  }
+}

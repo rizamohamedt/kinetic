@@ -1,0 +1,3 @@
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pyliblzfse==0.4.1; sys_platform != "darwin"

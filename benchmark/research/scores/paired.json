@@ -1,0 +1,1003 @@
+{
+  "source": "clips.csv",
+  "source_sha256": "0a5b511e9c81cac6570797f7515f04cb79866373a0e89e66abc8723034aa7c63",
+  "difference": "Parallax (real3) minus the named control. Static repeats the first frame.",
+  "unit": "One equally weighted clip. SSIM is unitless. PSNR is in dB.",
+  "interval": "Pointwise 95% paired percentile bootstrap, linear quantiles. Resample real and synthetic clips independently with replacement, preserving each stratum size.",
+  "revisit": "Revisit PSNR is reported for real-only splits.",
+  "draws": 50000,
+  "rng": "PCG64",
+  "seed": 20261217,
+  "groups": {
+    "real": {
+      "n": 164,
+      "vs_static": {
+        "wins_both_ssim_and_psnr": 163,
+        "ties_both_ssim_and_psnr": 0,
+        "losses_both_ssim_and_psnr": 0,
+        "ssim": {
+          "parallax_mean": 0.6461109,
+          "control_mean": 0.471861415,
+          "mean_delta": 0.174249486,
+          "ci95": [
+            0.164333249,
+            0.184255774
+          ],
+          "wins": 164,
+          "ties": 0,
+          "losses": 0
+        },
+        "psnr": {
+          "parallax_mean": 20.102685864,
+          "control_mean": 17.634604712,
+          "mean_delta": 2.468081153,
+          "ci95": [
+            2.28910084,
+            2.6504444
+          ],
+          "wins": 163,
+          "ties": 0,
+          "losses": 1
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.641687287,
+          "control_mean": 0.465259682,
+          "mean_delta": 0.176427605,
+          "ci95": [
+            0.166387414,
+            0.186558971
+          ],
+          "wins": 164,
+          "ties": 0,
+          "losses": 0
+        },
+        "psnr_without_first": {
+          "parallax_mean": 19.116469437,
+          "control_mean": 16.617537271,
+          "mean_delta": 2.498932167,
+          "ci95": [
+            2.317714601,
+            2.683574955
+          ],
+          "wins": 163,
+          "ties": 0,
+          "losses": 1
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.641687287,
+          "control_mean": 0.465259682,
+          "mean_delta": 0.176427605,
+          "ci95": [
+            0.166387414,
+            0.186558971
+          ],
+          "wins": 164,
+          "ties": 0,
+          "losses": 0
+        },
+        "psnr_moving": {
+          "parallax_mean": 19.116469437,
+          "control_mean": 16.617537271,
+          "mean_delta": 2.498932167,
+          "ci95": [
+            2.317714601,
+            2.683574955
+          ],
+          "wins": 163,
+          "ties": 0,
+          "losses": 1
+        },
+        "revisit_psnr": {
+          "parallax_mean": 18.963250342,
+          "control_mean": 15.922575172,
+          "mean_delta": 3.04067517,
+          "ci95": [
+            2.743346752,
+            3.336549988
+          ],
+          "wins": 160,
+          "ties": 0,
+          "losses": 4
+        }
+      },
+      "vs_sprint": {
+        "wins_both_ssim_and_psnr": 88,
+        "ties_both_ssim_and_psnr": 0,
+        "losses_both_ssim_and_psnr": 39,
+        "ssim": {
+          "parallax_mean": 0.6461109,
+          "control_mean": 0.643590459,
+          "mean_delta": 0.002520442,
+          "ci95": [
+            0.001297266,
+            0.003719454
+          ],
+          "wins": 111,
+          "ties": 0,
+          "losses": 53
+        },
+        "psnr": {
+          "parallax_mean": 20.102685864,
+          "control_mean": 20.084024515,
+          "mean_delta": 0.018661349,
+          "ci95": [
+            -0.012756213,
+            0.04849326
+          ],
+          "wins": 102,
+          "ties": 0,
+          "losses": 62
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.641687287,
+          "control_mean": 0.639135339,
+          "mean_delta": 0.002551947,
+          "ci95": [
+            0.001313482,
+            0.003765947
+          ],
+          "wins": 111,
+          "ties": 0,
+          "losses": 53
+        },
+        "psnr_without_first": {
+          "parallax_mean": 19.116469437,
+          "control_mean": 19.097574822,
+          "mean_delta": 0.018894615,
+          "ci95": [
+            -0.012915665,
+            0.049099426
+          ],
+          "wins": 102,
+          "ties": 0,
+          "losses": 62
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.641687287,
+          "control_mean": 0.639135339,
+          "mean_delta": 0.002551947,
+          "ci95": [
+            0.001313482,
+            0.003765947
+          ],
+          "wins": 111,
+          "ties": 0,
+          "losses": 53
+        },
+        "psnr_moving": {
+          "parallax_mean": 19.116469437,
+          "control_mean": 19.097574822,
+          "mean_delta": 0.018894615,
+          "ci95": [
+            -0.012915665,
+            0.049099426
+          ],
+          "wins": 102,
+          "ties": 0,
+          "losses": 62
+        },
+        "revisit_psnr": {
+          "parallax_mean": 18.963250342,
+          "control_mean": 18.823561234,
+          "mean_delta": 0.139689108,
+          "ci95": [
+            0.101649207,
+            0.178914733
+          ],
+          "wins": 118,
+          "ties": 0,
+          "losses": 46
+        }
+      }
+    },
+    "synthetic": {
+      "n": 196,
+      "vs_static": {
+        "wins_both_ssim_and_psnr": 176,
+        "ties_both_ssim_and_psnr": 0,
+        "losses_both_ssim_and_psnr": 7,
+        "ssim": {
+          "parallax_mean": 0.475738506,
+          "control_mean": 0.389081675,
+          "mean_delta": 0.086656832,
+          "ci95": [
+            0.078387446,
+            0.095178154
+          ],
+          "wins": 185,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr": {
+          "parallax_mean": 17.840315224,
+          "control_mean": 16.629153056,
+          "mean_delta": 1.211162167,
+          "ci95": [
+            1.062334896,
+            1.360958287
+          ],
+          "wins": 180,
+          "ties": 0,
+          "losses": 16
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.469185238,
+          "control_mean": 0.381445196,
+          "mean_delta": 0.087740042,
+          "ci95": [
+            0.079367289,
+            0.096367881
+          ],
+          "wins": 185,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr_without_first": {
+          "parallax_mean": 16.825819164,
+          "control_mean": 15.59951747,
+          "mean_delta": 1.226301694,
+          "ci95": [
+            1.075614083,
+            1.377970265
+          ],
+          "wins": 180,
+          "ties": 0,
+          "losses": 16
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.392525886,
+          "control_mean": 0.285532858,
+          "mean_delta": 0.106993028,
+          "ci95": [
+            0.095676901,
+            0.119038277
+          ],
+          "wins": 185,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr_moving": {
+          "parallax_mean": 14.616965195,
+          "control_mean": 13.109438937,
+          "mean_delta": 1.507526258,
+          "ci95": [
+            1.321598361,
+            1.696246756
+          ],
+          "wins": 180,
+          "ties": 0,
+          "losses": 16
+        }
+      },
+      "vs_sprint": {
+        "wins_both_ssim_and_psnr": 0,
+        "ties_both_ssim_and_psnr": 196,
+        "losses_both_ssim_and_psnr": 0,
+        "ssim": {
+          "parallax_mean": 0.475738506,
+          "control_mean": 0.475738506,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 196,
+          "losses": 0
+        },
+        "psnr": {
+          "parallax_mean": 17.840315224,
+          "control_mean": 17.840315224,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 196,
+          "losses": 0
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.469185238,
+          "control_mean": 0.469185238,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 196,
+          "losses": 0
+        },
+        "psnr_without_first": {
+          "parallax_mean": 16.825819164,
+          "control_mean": 16.825819164,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 196,
+          "losses": 0
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.392525886,
+          "control_mean": 0.392525886,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 196,
+          "losses": 0
+        },
+        "psnr_moving": {
+          "parallax_mean": 14.616965195,
+          "control_mean": 14.616965195,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 196,
+          "losses": 0
+        }
+      }
+    },
+    "all": {
+      "n": 360,
+      "vs_static": {
+        "wins_both_ssim_and_psnr": 339,
+        "ties_both_ssim_and_psnr": 0,
+        "losses_both_ssim_and_psnr": 7,
+        "ssim": {
+          "parallax_mean": 0.553352597,
+          "control_mean": 0.426792445,
+          "mean_delta": 0.126560152,
+          "ci95": [
+            0.120089313,
+            0.133124505
+          ],
+          "wins": 349,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr": {
+          "parallax_mean": 18.870950738,
+          "control_mean": 17.087192144,
+          "mean_delta": 1.783758594,
+          "ci95": [
+            1.668194025,
+            1.899399688
+          ],
+          "wins": 343,
+          "ties": 0,
+          "losses": 17
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.547769504,
+          "control_mean": 0.419627351,
+          "mean_delta": 0.128142154,
+          "ci95": [
+            0.121590429,
+            0.134788562
+          ],
+          "wins": 349,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr_without_first": {
+          "parallax_mean": 17.869337622,
+          "control_mean": 16.063282046,
+          "mean_delta": 1.806055576,
+          "ci95": [
+            1.68904645,
+            1.923142184
+          ],
+          "wins": 343,
+          "ties": 0,
+          "losses": 17
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.506032746,
+          "control_mean": 0.367408411,
+          "mean_delta": 0.138624335,
+          "ci95": [
+            0.130832006,
+            0.146678005
+          ],
+          "wins": 349,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr_moving": {
+          "parallax_mean": 16.66673935,
+          "control_mean": 14.707572622,
+          "mean_delta": 1.959166728,
+          "ci95": [
+            1.827191109,
+            2.091890357
+          ],
+          "wins": 343,
+          "ties": 0,
+          "losses": 17
+        }
+      },
+      "vs_sprint": {
+        "wins_both_ssim_and_psnr": 88,
+        "ties_both_ssim_and_psnr": 196,
+        "losses_both_ssim_and_psnr": 39,
+        "ssim": {
+          "parallax_mean": 0.553352597,
+          "control_mean": 0.552204396,
+          "mean_delta": 0.001148201,
+          "ci95": [
+            0.000590977,
+            0.001694418
+          ],
+          "wins": 111,
+          "ties": 196,
+          "losses": 53
+        },
+        "psnr": {
+          "parallax_mean": 18.870950738,
+          "control_mean": 18.862449457,
+          "mean_delta": 0.008501281,
+          "ci95": [
+            -0.005811164,
+            0.022091374
+          ],
+          "wins": 102,
+          "ties": 196,
+          "losses": 62
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.547769504,
+          "control_mean": 0.546606951,
+          "mean_delta": 0.001162554,
+          "ci95": [
+            0.000598364,
+            0.001715598
+          ],
+          "wins": 111,
+          "ties": 196,
+          "losses": 53
+        },
+        "psnr_without_first": {
+          "parallax_mean": 17.869337622,
+          "control_mean": 17.860730075,
+          "mean_delta": 0.008607547,
+          "ci95": [
+            -0.005883803,
+            0.022367516
+          ],
+          "wins": 102,
+          "ties": 196,
+          "losses": 62
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.506032746,
+          "control_mean": 0.504870193,
+          "mean_delta": 0.001162554,
+          "ci95": [
+            0.000598364,
+            0.001715598
+          ],
+          "wins": 111,
+          "ties": 196,
+          "losses": 53
+        },
+        "psnr_moving": {
+          "parallax_mean": 16.66673935,
+          "control_mean": 16.658131803,
+          "mean_delta": 0.008607547,
+          "ci95": [
+            -0.005883803,
+            0.022367516
+          ],
+          "wins": 102,
+          "ties": 196,
+          "losses": 62
+        }
+      }
+    },
+    "real_outside_development": {
+      "n": 152,
+      "vs_static": {
+        "wins_both_ssim_and_psnr": 151,
+        "ties_both_ssim_and_psnr": 0,
+        "losses_both_ssim_and_psnr": 0,
+        "ssim": {
+          "parallax_mean": 0.638754588,
+          "control_mean": 0.465580088,
+          "mean_delta": 0.1731745,
+          "ci95": [
+            0.162813952,
+            0.183539159
+          ],
+          "wins": 152,
+          "ties": 0,
+          "losses": 0
+        },
+        "psnr": {
+          "parallax_mean": 19.9068766,
+          "control_mean": 17.462741869,
+          "mean_delta": 2.444134731,
+          "ci95": [
+            2.260097848,
+            2.633113461
+          ],
+          "wins": 151,
+          "ties": 0,
+          "losses": 1
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.63423902,
+          "control_mean": 0.458899839,
+          "mean_delta": 0.175339182,
+          "ci95": [
+            0.164849126,
+            0.185833399
+          ],
+          "wins": 152,
+          "ties": 0,
+          "losses": 0
+        },
+        "psnr_without_first": {
+          "parallax_mean": 18.918212558,
+          "control_mean": 16.443526143,
+          "mean_delta": 2.474686415,
+          "ci95": [
+            2.288349071,
+            2.666027379
+          ],
+          "wins": 151,
+          "ties": 0,
+          "losses": 1
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.63423902,
+          "control_mean": 0.458899839,
+          "mean_delta": 0.175339182,
+          "ci95": [
+            0.164849126,
+            0.185833399
+          ],
+          "wins": 152,
+          "ties": 0,
+          "losses": 0
+        },
+        "psnr_moving": {
+          "parallax_mean": 18.918212558,
+          "control_mean": 16.443526143,
+          "mean_delta": 2.474686415,
+          "ci95": [
+            2.288349071,
+            2.666027379
+          ],
+          "wins": 151,
+          "ties": 0,
+          "losses": 1
+        },
+        "revisit_psnr": {
+          "parallax_mean": 18.73563445,
+          "control_mean": 15.708928985,
+          "mean_delta": 3.026705466,
+          "ci95": [
+            2.716678457,
+            3.332988142
+          ],
+          "wins": 148,
+          "ties": 0,
+          "losses": 4
+        }
+      },
+      "vs_sprint": {
+        "wins_both_ssim_and_psnr": 80,
+        "ties_both_ssim_and_psnr": 0,
+        "losses_both_ssim_and_psnr": 37,
+        "ssim": {
+          "parallax_mean": 0.638754588,
+          "control_mean": 0.636441007,
+          "mean_delta": 0.002313582,
+          "ci95": [
+            0.001034413,
+            0.003540779
+          ],
+          "wins": 101,
+          "ties": 0,
+          "losses": 51
+        },
+        "psnr": {
+          "parallax_mean": 19.9068766,
+          "control_mean": 19.89275769,
+          "mean_delta": 0.01411891,
+          "ci95": [
+            -0.01852665,
+            0.044982983
+          ],
+          "wins": 94,
+          "ties": 0,
+          "losses": 58
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.63423902,
+          "control_mean": 0.631896519,
+          "mean_delta": 0.002342501,
+          "ci95": [
+            0.001047343,
+            0.003585038
+          ],
+          "wins": 101,
+          "ties": 0,
+          "losses": 51
+        },
+        "psnr_without_first": {
+          "parallax_mean": 18.918212558,
+          "control_mean": 18.903917162,
+          "mean_delta": 0.014295396,
+          "ci95": [
+            -0.018758233,
+            0.04554527
+          ],
+          "wins": 94,
+          "ties": 0,
+          "losses": 58
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.63423902,
+          "control_mean": 0.631896519,
+          "mean_delta": 0.002342501,
+          "ci95": [
+            0.001047343,
+            0.003585038
+          ],
+          "wins": 101,
+          "ties": 0,
+          "losses": 51
+        },
+        "psnr_moving": {
+          "parallax_mean": 18.918212558,
+          "control_mean": 18.903917162,
+          "mean_delta": 0.014295396,
+          "ci95": [
+            -0.018758233,
+            0.04554527
+          ],
+          "wins": 94,
+          "ties": 0,
+          "losses": 58
+        },
+        "revisit_psnr": {
+          "parallax_mean": 18.73563445,
+          "control_mean": 18.599184069,
+          "mean_delta": 0.136450382,
+          "ci95": [
+            0.096352216,
+            0.17660891
+          ],
+          "wins": 108,
+          "ties": 0,
+          "losses": 44
+        }
+      }
+    },
+    "synthetic_outside_development": {
+      "n": 184,
+      "vs_static": {
+        "wins_both_ssim_and_psnr": 164,
+        "ties_both_ssim_and_psnr": 0,
+        "losses_both_ssim_and_psnr": 7,
+        "ssim": {
+          "parallax_mean": 0.47535583,
+          "control_mean": 0.389592325,
+          "mean_delta": 0.085763505,
+          "ci95": [
+            0.077250026,
+            0.09450857
+          ],
+          "wins": 173,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr": {
+          "parallax_mean": 17.789609481,
+          "control_mean": 16.606240146,
+          "mean_delta": 1.183369335,
+          "ci95": [
+            1.030815031,
+            1.336812916
+          ],
+          "wins": 168,
+          "ties": 0,
+          "losses": 16
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.468797777,
+          "control_mean": 0.381962229,
+          "mean_delta": 0.086835549,
+          "ci95": [
+            0.078215651,
+            0.095689927
+          ],
+          "wins": 173,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr_without_first": {
+          "parallax_mean": 16.774479599,
+          "control_mean": 15.576318148,
+          "mean_delta": 1.198161451,
+          "ci95": [
+            1.043700219,
+            1.353523078
+          ],
+          "wins": 168,
+          "ties": 0,
+          "losses": 16
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.392156659,
+          "control_mean": 0.285802382,
+          "mean_delta": 0.106354277,
+          "ci95": [
+            0.094318812,
+            0.118788521
+          ],
+          "wins": 173,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr_moving": {
+          "parallax_mean": 14.539586233,
+          "control_mean": 13.059372443,
+          "mean_delta": 1.48021379,
+          "ci95": [
+            1.288492009,
+            1.677844968
+          ],
+          "wins": 168,
+          "ties": 0,
+          "losses": 16
+        }
+      },
+      "vs_sprint": {
+        "wins_both_ssim_and_psnr": 0,
+        "ties_both_ssim_and_psnr": 184,
+        "losses_both_ssim_and_psnr": 0,
+        "ssim": {
+          "parallax_mean": 0.47535583,
+          "control_mean": 0.47535583,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 184,
+          "losses": 0
+        },
+        "psnr": {
+          "parallax_mean": 17.789609481,
+          "control_mean": 17.789609481,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 184,
+          "losses": 0
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.468797777,
+          "control_mean": 0.468797777,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 184,
+          "losses": 0
+        },
+        "psnr_without_first": {
+          "parallax_mean": 16.774479599,
+          "control_mean": 16.774479599,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 184,
+          "losses": 0
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.392156659,
+          "control_mean": 0.392156659,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 184,
+          "losses": 0
+        },
+        "psnr_moving": {
+          "parallax_mean": 14.539586233,
+          "control_mean": 14.539586233,
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 184,
+          "losses": 0
+        }
+      }
+    },
+    "outside_development": {
+      "n": 336,
+      "vs_static": {
+        "wins_both_ssim_and_psnr": 315,
+        "ties_both_ssim_and_psnr": 0,
+        "losses_both_ssim_and_psnr": 7,
+        "ssim": {
+          "parallax_mean": 0.549274316,
+          "control_mean": 0.423967741,
+          "mean_delta": 0.125306574,
+          "ci95": [
+            0.118646525,
+            0.132004094
+          ],
+          "wins": 325,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr": {
+          "parallax_mean": 18.747420797,
+          "control_mean": 16.993705211,
+          "mean_delta": 1.753715586,
+          "ci95": [
+            1.635574276,
+            1.874189404
+          ],
+          "wins": 319,
+          "ties": 0,
+          "losses": 17
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.543640244,
+          "control_mean": 0.416767338,
+          "mean_delta": 0.126872907,
+          "ci95": [
+            0.120129607,
+            0.133654145
+          ],
+          "wins": 325,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr_without_first": {
+          "parallax_mean": 17.744263557,
+          "control_mean": 15.968626526,
+          "mean_delta": 1.77563703,
+          "ci95": [
+            1.656018954,
+            1.897616772
+          ],
+          "wins": 319,
+          "ties": 0,
+          "losses": 17
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.501670108,
+          "control_mean": 0.364108374,
+          "mean_delta": 0.137561734,
+          "ci95": [
+            0.129445046,
+            0.14585994
+          ],
+          "wins": 325,
+          "ties": 0,
+          "losses": 11
+        },
+        "psnr_moving": {
+          "parallax_mean": 16.52039338,
+          "control_mean": 14.590299117,
+          "mean_delta": 1.930094264,
+          "ci95": [
+            1.795120998,
+            2.068602911
+          ],
+          "wins": 319,
+          "ties": 0,
+          "losses": 17
+        }
+      },
+      "vs_sprint": {
+        "wins_both_ssim_and_psnr": 80,
+        "ties_both_ssim_and_psnr": 184,
+        "losses_both_ssim_and_psnr": 37,
+        "ssim": {
+          "parallax_mean": 0.549274316,
+          "control_mean": 0.548227695,
+          "mean_delta": 0.00104662,
+          "ci95": [
+            0.000467949,
+            0.001601781
+          ],
+          "wins": 101,
+          "ties": 184,
+          "losses": 51
+        },
+        "psnr": {
+          "parallax_mean": 18.747420797,
+          "control_mean": 18.741033671,
+          "mean_delta": 0.006387126,
+          "ci95": [
+            -0.008381104,
+            0.020349445
+          ],
+          "wins": 94,
+          "ties": 184,
+          "losses": 58
+        },
+        "ssim_without_first": {
+          "parallax_mean": 0.543640244,
+          "control_mean": 0.542580542,
+          "mean_delta": 0.001059703,
+          "ci95": [
+            0.000473798,
+            0.001621803
+          ],
+          "wins": 101,
+          "ties": 184,
+          "losses": 51
+        },
+        "psnr_without_first": {
+          "parallax_mean": 17.744263557,
+          "control_mean": 17.737796592,
+          "mean_delta": 0.006466965,
+          "ci95": [
+            -0.008485867,
+            0.020603813
+          ],
+          "wins": 94,
+          "ties": 184,
+          "losses": 58
+        },
+        "ssim_moving": {
+          "parallax_mean": 0.501670108,
+          "control_mean": 0.500610405,
+          "mean_delta": 0.001059703,
+          "ci95": [
+            0.000473798,
+            0.001621803
+          ],
+          "wins": 101,
+          "ties": 184,
+          "losses": 51
+        },
+        "psnr_moving": {
+          "parallax_mean": 16.52039338,
+          "control_mean": 16.513926415,
+          "mean_delta": 0.006466965,
+          "ci95": [
+            -0.008485867,
+            0.020603813
+          ],
+          "wins": 94,
+          "ties": 184,
+          "losses": 58
+        }
+      }
+    }
+  }
+}

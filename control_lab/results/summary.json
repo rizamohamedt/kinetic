@@ -1,0 +1,65 @@
+{
+  "mujoco": "4.2.0",
+  "numpy": "2.5.5",
+  "command_model": "24 mm preload per finger, no mass or friction input",
+  "sha256": {
+    "trials.py": "da647d9eaff3eecd97600a550367cfa783c60b9692d4d1465e9f9938c18f547f",
+    "studio_engine/engine.py": "32d3269200c6adc19ce0459b40ff173ca8fc230dc43f942e088ba20c6e30dd16",
+    "studio_engine/scene.py": "6d2d90aa0ae7955b96a9fef99f5b1621f9243a3014f48034e362b88066b181d7",
+    "studio_engine/world.py": "a017858e92fdb12b989e9975f09521ed2c0c0cce221f3450e461ce72f2db627b",
+    "studio_engine/planner.py": "25e1ff7997cc924713a016e823e645355f53edd615de6eec6f71ec0c8ff4642f",
+    "studio_engine/panda/panda.xml": "c047a49f3c770ff2393e2a74f7e0fbd9d99080a305407254f8ff53ac053cde3b",
+    "grip.py": "bd6678bcf1f9f69de0088e0c0df229c9f01e2de01f281008444358a41425a86b",
+    "control_cli.py": "e58e4030eef4b6adfda20f3235561a54b5afe66771fa8c39879fd0d07e59607c",
+    "stress.csv": "03d2af445530b12b4424f365ddf624059d17c1ea45db1b1ab71b5a78be2959aa",
+    "standard.csv": "c98bb06411be98777ab912979392b1724317f0158589cb959a6ddfbb37dd4d03"
+  },
+  "stress": {
+    "attempts": 1000,
+    "stock_successes": 789,
+    "new_successes": 999,
+    "improved": 210,
+    "regressed": 0,
+    "failure_seeds": [
+      100425
+    ],
+    "stock_failures": {
+      "lifted_while_grasped, inside_goal, supported": 209,
+      "inside_goal, upright, supported, settled": 1,
+      "inside_goal, upright, supported": 1
+    },
+    "failures": {
+      "lifted_while_grasped, inside_goal, supported": 1
+    },
+    "verified_replays": 1000,
+    "maxima": {
+      "peak_actuator_N": 21.310462068733592,
+      "peak_normal_N": 32.286712646484375,
+      "peak_sum_normal_N": 59.784603118896484,
+      "max_command_mm_s": 48.750000000000114,
+      "max_measured_slide_mm_s": 794.6148315591596,
+      "goal_error": 0.275025873323798
+    },
+    "measured_slide_over_50_mm_s": 5
+  },
+  "standard": {
+    "attempts": 1000,
+    "stock_successes": 1000,
+    "new_successes": 1000,
+    "improved": 0,
+    "regressed": 0,
+    "failure_seeds": [],
+    "stock_failures": {},
+    "failures": {},
+    "verified_replays": 1000,
+    "maxima": {
+      "peak_actuator_N": 20.451460899371476,
+      "peak_normal_N": 20.508203506469727,
+      "peak_sum_normal_N": 40.959800720214844,
+      "max_command_mm_s": 48.750000000000114,
+      "max_measured_slide_mm_s": 49.03185676292508,
+      "goal_error": 0.0007998778582998438
+    },
+    "measured_slide_over_50_mm_s": 0
+  }
+}

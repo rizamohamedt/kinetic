@@ -1,0 +1,13 @@
+{
+  "name": "Kinetic Workstation",
+  "method": "gravity-aligned tabletop reprojection",
+  "weights": false,
+  "input": "RGB uint8 HWC, 128 x 128",
+  "conditioning": {
+    "cam": "T x 4 x 4 optical camera to world in metres, world +Y points down",
+    "K": "3 x 3 pixel intrinsics, fixed",
+    "time_s": "T timestamps in seconds, increasing"
+  },
+  "output": "RGB uint8 THWC including frame zero",
+  "version": 1
+}

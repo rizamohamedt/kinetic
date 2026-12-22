@@ -1,0 +1,117 @@
+{
+  "source_sha256": "348e9e2fbcb5290d4690fdd5b6dc6991ebf9c302d47ace63b063c3eaa87be94e",
+  "real_development": {
+    "n": 12,
+    "ssim": {
+      "mean": 0.74363144,
+      "delta": 0.004340582,
+      "wins": 11,
+      "ties": 0,
+      "losses": 1
+    },
+    "psnr": {
+      "mean": 22.967381615,
+      "delta": 0.384445077,
+      "wins": 11,
+      "ties": 0,
+      "losses": 1
+    },
+    "revisit_psnr": {
+      "mean": 22.565906203,
+      "delta": 0.719521239,
+      "wins": 10,
+      "ties": 0,
+      "losses": 2
+    },
+    "ssim_without_first": {
+      "mean": 0.740426833,
+      "delta": 0.00439484,
+      "wins": 11,
+      "ties": 0,
+      "losses": 1
+    },
+    "psnr_without_first": {
+      "mean": 22.016973885,
+      "delta": 0.389250641,
+      "wins": 11,
+      "ties": 0,
+      "losses": 1
+    }
+  },
+  "real_outside_development": {
+    "n": 152,
+    "ssim": {
+      "mean": 0.637223884,
+      "delta": -0.001530704,
+      "wins": 72,
+      "ties": 0,
+      "losses": 80
+    },
+    "psnr": {
+      "mean": 19.833330381,
+      "delta": -0.073546219,
+      "wins": 77,
+      "ties": 0,
+      "losses": 75
+    },
+    "revisit_psnr": {
+      "mean": 18.856042925,
+      "delta": 0.120408474,
+      "wins": 86,
+      "ties": 0,
+      "losses": 66
+    },
+    "ssim_without_first": {
+      "mean": 0.632689182,
+      "delta": -0.001549838,
+      "wins": 72,
+      "ties": 0,
+      "losses": 80
+    },
+    "psnr_without_first": {
+      "mean": 18.843747011,
+      "delta": -0.074465547,
+      "wins": 77,
+      "ties": 0,
+      "losses": 75
+    }
+  },
+  "real": {
+    "n": 164,
+    "ssim": {
+      "mean": 0.645009802,
+      "delta": -0.001101098,
+      "wins": 83,
+      "ties": 0,
+      "losses": 81
+    },
+    "psnr": {
+      "mean": 20.062651203,
+      "delta": -0.040034661,
+      "wins": 88,
+      "ties": 0,
+      "losses": 76
+    },
+    "revisit_psnr": {
+      "mean": 19.127496335,
+      "delta": 0.164245994,
+      "wins": 96,
+      "ties": 0,
+      "losses": 68
+    },
+    "ssim_without_first": {
+      "mean": 0.640572425,
+      "delta": -0.001114862,
+      "wins": 83,
+      "ties": 0,
+      "losses": 81
+    },
+    "psnr_without_first": {
+      "mean": 19.075934343,
+      "delta": -0.040535094,
+      "wins": 88,
+      "ties": 0,
+      "losses": 76
+    }
+  }
+}

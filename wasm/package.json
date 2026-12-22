@@ -1,0 +1,1 @@
+{"name":"kinetic-browser-physics","private":true,"type":"module","scripts":{"build":"../.runtime/bin/python build.py","test":"node test.mjs"},"dependencies":{"@mujoco/mujoco":"4.2.0"}}

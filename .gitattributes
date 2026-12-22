@@ -1,0 +1,11 @@
+*.csv -text
+*.xlsx binary
+*.stl binary
+*.glb binary
+*.npz binary
+web/doc-* linguist-generated=true
+web/studio.js linguist-generated=true
+web/guide*.html linguist-generated=true
+websrc/package-lock.json linguist-generated=true
+studio_engine/panda/** linguist-vendored=true
+robots_lab/so101/** linguist-vendored=true

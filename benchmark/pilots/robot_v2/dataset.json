@@ -1,0 +1,82 @@
+{
+  "id": "mohsinarf/so101_pick_blue_cube_into_tray",
+  "revision": "1ba30676bf22502233f2ab6be8a6730de8e3ae24",
+  "files": {
+    "data/chunk-000/file-000.parquet": {
+      "bytes": 15443,
+      "sha256": "b6f7311c14c2da316143373402e05eabc824ed3556f760f842bc6eba0bc8d7c9"
+    },
+    "meta/episodes/chunk-000/file-000.parquet": {
+      "bytes": 53288,
+      "sha256": "d10770fb30b558678761b32a5c2287db0c28f8ecd6a84905a5a3f5b78b976889"
+    },
+    "videos/observation.images.fixed camera/chunk-000/file-000.mp4": {
+      "bytes": 3219249,
+      "sha256": "00adbcf537b131ecf4d716dc992f0d4a21eda0be196173760534dded31a78316"
+    },
+    "data/chunk-000/file-001.parquet": {
+      "bytes": 81374,
+      "sha256": "bb0dedf833e204cc32bcae384fe321fc978952e4445f5da48d84884b24fa51d4"
+    },
+    "meta/episodes/chunk-000/file-001.parquet": {
+      "bytes": 59610,
+      "sha256": "da95bf60e1af6cb58e6b50545fce41b3fd9ab320bb98910ae7aeb81c00ce0fa6"
+    },
+    "videos/observation.images.fixed camera/chunk-000/file-001.mp4": {
+      "bytes": 18411417,
+      "sha256": "e1f087668349dbd792c3b557989e885df5baf088e2d92d014419cbe27e37e556"
+    },
+    "data/chunk-000/file-002.parquet": {
+      "bytes": 32556,
+      "sha256": "fa1bad246fca9416d20b673be8127f62d8f9e20ca262f25120dbc0aa85e6889c"
+    },
+    "meta/episodes/chunk-000/file-002.parquet": {
+      "bytes": 54970,
+      "sha256": "80b95cbfb099b2e01ece4acba4f92b3280795ffad3ab8467bfa1d5dd1bafba9a"
+    },
+    "videos/observation.images.fixed camera/chunk-000/file-002.mp4": {
+      "bytes": 6784349,
+      "sha256": "62ad51a14ecdc188c4aa49fd8f4101fdda737f542034ffa7ff35bc35e9e87ce5"
+    },
+    "data/chunk-000/file-003.parquet": {
+      "bytes": 62388,
+      "sha256": "8c8f99bac821309c550134eece9d2f10bb3e227243bb89586530a16038fa3627"
+    },
+    "meta/episodes/chunk-000/file-003.parquet": {
+      "bytes": 58115,
+      "sha256": "436d13237b52161599187ef092418b5346c901d4aa78850989b23b29ace035f2"
+    },
+    "videos/observation.images.fixed camera/chunk-000/file-003.mp4": {
+      "bytes": 13759772,
+      "sha256": "e3154574915d8c12406515c51fcde3b5098e2461664c87a025861c2abdecc259"
+    },
+    "data/chunk-000/file-004.parquet": {
+      "bytes": 70493,
+      "sha256": "f86a062131f016afb4f3ebf8f94567219ab0dfc6ba6eec7840ba4bf6b9491ca0"
+    },
+    "meta/episodes/chunk-000/file-004.parquet": {
+      "bytes": 58125,
+      "sha256": "299ae014d47e292ff8982d2a15614c351bd4ff5f19bdab99ae981a2fa646fed2"
+    },
+    "videos/observation.images.fixed camera/chunk-000/file-004.mp4": {
+      "bytes": 15525416,
+      "sha256": "aff00e02fc7f181b12c2cc2acb12bc4948822c988bb6bfbcc3cdf7d40f08f7da"
+    },
+    "data/chunk-000/file-005.parquet": {
+      "bytes": 334864,
+      "sha256": "4a45c469aa85283dd6e37750857da7c54719af39c4065a6ef41ac1da7c48a183"
+    },
+    "meta/episodes/chunk-000/file-005.parquet": {
+      "bytes": 87670,
+      "sha256": "54c85c69f35e26972fd992ed6376ca7cf334c1a043a1e6ec3a2bce3f503308fc"
+    },
+    "videos/observation.images.fixed camera/chunk-000/file-005.mp4": {
+      "bytes": 74712433,
+      "sha256": "3ee2f8dde5c70862535a2b06b959b26191751ffeed58ae1a87a042fe28df0343"
+    },
+    "meta/info.json": {
+      "bytes": 3243,
+      "sha256": "7166a1909c4c6ee4dfbb2c761b5a16da99d73894000e69bfa4bfa9db9b17d183"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "clips": 10,
+  "targets": 800,
+  "targets_per_clip": 80,
+  "methods": {
+    "static": {
+      "mse": 2922.219429550171,
+      "mse_unit": 0.04493993740177118,
+      "pooled_psnr": 13.473675368586855,
+      "mean_frame_psnr": 14.875651675485464,
+      "mean_clip_psnr": 13.789504947771116,
+      "pooled_gain_db": 0.0,
+      "static_to_method_mse_ratio": 1.0,
+      "clips_better_than_static": 0,
+      "clips_where_lidar_beats_method": 10,
+      "leave_one_clip_out_gain_db": [
+        0.0,
+        0.0
+      ]
+    },
+    "blur": {
+      "mse": 2399.333157704671,
+      "mse_unit": 0.03689862603159817,
+      "pooled_psnr": 14.329898050605783,
+      "mean_frame_psnr": 15.69584547788181,
+      "mean_clip_psnr": 14.615539738163141,
+      "pooled_gain_db": 0.8562226820189274,
+      "static_to_method_mse_ratio": 1.2179298319478569,
+      "clips_better_than_static": 10,
+      "clips_where_lidar_beats_method": 10,
+      "leave_one_clip_out_gain_db": [
+        0.7890006102733924,
+        0.8829986680832
+      ]
+    },
+    "rotation": {
+      "mse": 1673.7928235880534,
+      "mse_unit": 0.025740758532688247,
+      "pooled_psnr": 15.89378659385517,
+      "mean_frame_psnr": 17.34126830339666,
+      "mean_clip_psnr": 16.27649868734221,
+      "pooled_gain_db": 2.4201112252683146,
+      "static_to_method_mse_ratio": 1.7458668649838678,
+      "clips_better_than_static": 10,
+      "clips_where_lidar_beats_method": 10,
+      "leave_one_clip_out_gain_db": [
+        2.1987652453504847,
+        2.661368881142808
+      ]
+    },
+    "fixed": {
+      "mse": 1332.1073905944825,
+      "mse_unit": 0.020486080593532987,
+      "pooled_psnr": 16.885411230737287,
+      "mean_frame_psnr": 18.20219078662043,
+      "mean_clip_psnr": 17.12473793835006,
+      "pooled_gain_db": 3.4117358621504312,
+      "static_to_method_mse_ratio": 2.193681568155001,
+      "clips_better_than_static": 10,
+      "clips_where_lidar_beats_method": 9,
+      "leave_one_clip_out_gain_db": [
+        3.146347173329536,
+        3.526601469951842
+      ]
+    },
+    "median": {
+      "mse": 1303.525752385457,
+      "mse_unit": 0.020046532139722524,
+      "pooled_psnr": 16.979607453801158,
+      "mean_frame_psnr": 18.31106996682415,
+      "mean_clip_psnr": 17.23053186752316,
+      "pooled_gain_db": 3.5059320852143028,
+      "static_to_method_mse_ratio": 2.241781126458375,
+      "clips_better_than_static": 10,
+      "clips_where_lidar_beats_method": 8,
+      "leave_one_clip_out_gain_db": [
+        3.22452748204684,
+        3.62568289611049
+      ]
+    },
+    "lidar": {
+      "mse": 1279.8889369710287,
+      "mse_unit": 0.019683028634694788,
+      "pooled_psnr": 17.059080757148337,
+      "mean_frame_psnr": 18.394654019504113,
+      "mean_clip_psnr": 17.318490932927464,
+      "pooled_gain_db": 3.5854053885614814,
+      "static_to_method_mse_ratio": 2.283182036455338,
+      "clips_better_than_static": 10,
+      "clips_where_lidar_beats_method": 0,
+      "leave_one_clip_out_gain_db": [
+        3.298986225336394,
+        3.712849109777876
+      ]
+    }
+  }
+}

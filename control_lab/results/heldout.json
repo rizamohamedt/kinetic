@@ -1,0 +1,11 @@
+{
+  "pairs": 1000,
+  "standard": 775,
+  "firm": 998,
+  "recovered": 223,
+  "regressed": 0,
+  "failed_firm": [
+    200168,
+    200883
+  ]
+}

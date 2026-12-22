@@ -1,0 +1,11 @@
+{
+  "studio_engine/engine.py": "3643d6267633c446ff02e270b6c6599158bcac48b3db35d6a2d9c12d2a8f4030",
+  "studio_engine/world.py": "ca629bec6f6c2aba5a97be6645d8361d78fc6a89a5c9070103c89b823503799b",
+  "studio_engine/scene.py": "07ac4bd4ce25072178a9e8910331aeed24356285f38e18c7868f4047c35f6d96",
+  "control_lab/grip.py": "1ca30b7943f866530c706c7e57f76b30ea43ada64292c2237bde805d981debaa",
+  "control_lab/precision.py": "ba727ff3cd87c6db00ff930b41886ac8cdabbff5ac112006c5690a4802543874",
+  "control_lab/results/precision/standard.csv": "d2a868d01de436ea2686cfab2b9c291a598594fcb28353c9e401396baad35df0",
+  "control_lab/results/precision/stress.csv": "df58d2256b658c88f169c59bf7cb3ff0469392668e54617d399ccfcc5aeec2c6",
+  "control_lab/results/precision/stress2.csv": "2ff0438254ac3afd8bb05e6e1eebf385ae12ec6adbaf9f7d1b9abba8adfd6bf7",
+  "control_lab/results/precision/fresh.csv": "500c8b58cba7643b94ad7fdb5dbb4253021daf127a3006b97284ead6d581bb26"
+}

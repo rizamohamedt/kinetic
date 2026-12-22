@@ -1,0 +1,27 @@
+{
+  "name": "Kinetic Parallax",
+  "version": 1,
+  "method": "analytic view synthesis",
+  "weights": false,
+  "input": "first [128,128,3] BGR uint8",
+  "conditioning": "cam [T,4,4] OpenCV camera-to-world, K [T,3,3] pinhole intrinsics",
+  "output": "[T,128,128,3] BGR uint8 with frame zero included",
+  "scene": "auto",
+  "handheld": "Real3",
+  "outdoor": "FastSyn",
+  "identity_tolerance": 0.1,
+  "workers": 1,
+  "evaluation": {
+    "dataset": "tonyc54/MemoBench",
+    "revision": "fcdb9d2138c4152c76a84b9a57b4106b47f89e7b",
+    "clips": 360,
+    "frames_per_clip": 81,
+    "development_clips": 24,
+    "ssim": 0.553352597,
+    "psnr_db": 18.870950738,
+    "ssim_without_first": 0.547769504,
+    "psnr_without_first_db": 17.869337622,
+    "real_ssim": 0.646110901,
+    "real_revisit_psnr_db": 18.963250342
+  }
+}

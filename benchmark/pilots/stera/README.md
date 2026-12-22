@@ -1,0 +1,5 @@
+# Stera-10M access and benchmark scope
+
+As of 17 December 2026, [FPV Labs’ dataset metadata](https://huggingface.co/api/datasets/fpvlabs/stera-10m) marks revision `7e9393a138022cc57cbb36360ecce07b834f79c3` as `gated: auto`. The [file listing](https://huggingface.co/datasets/fpvlabs/stera-10m/tree/main/session_data_20260404_181944) is visible, but downloading the RGB recordings and matching camera annotations requires a Hugging Face login and acceptance of the access conditions, including contact sharing with the dataset owners.
+
+No Stera-10M footage or annotations were downloaded. There is no independent Stera-10M result in this comparison. The published 12.37 and 16.60 dB imply a 4.23 dB difference, equivalent to a 2.65-fold MSE ratio for a single pooled PSNR calculation. If the dB values are means of per-frame scores, the same calculation gives a geometric mean ratio. The benchmark page omits the exact clip list, prediction horizons and aggregation details needed to reproduce the reported test.

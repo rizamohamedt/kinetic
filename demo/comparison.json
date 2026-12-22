@@ -1,0 +1,121 @@
+{
+  "success": {
+    "success": true,
+    "frames": 169,
+    "duration": 8.4,
+    "peak_force": 7.729581832885742,
+    "peak_forces": [
+      7.668716907501221,
+      7.729581832885742
+    ],
+    "peak_total_force": 15.398298263549805,
+    "max_lift": 0.14624473452568054,
+    "goal_error": 0.0007144906514307422,
+    "reason": "ok",
+    "seed": 0,
+    "checks": {
+      "bilateral_grasp": true,
+      "lifted_while_grasped": true,
+      "inside_goal": true,
+      "upright": true,
+      "released": true,
+      "supported": true,
+      "settled": true
+    },
+    "final_tilt_deg": 0.0,
+    "final_speed": 2.6572405602864255e-05,
+    "held_frames": 52,
+    "bilateral_frames": 81,
+    "fps": 20,
+    "physics_hz": 600,
+    "engine": "MuJoCo 4.2.0"
+  },
+  "open": {
+    "success": false,
+    "frames": 169,
+    "duration": 8.4,
+    "peak_force": 0.0,
+    "peak_forces": [
+      0.0,
+      0.0
+    ],
+    "peak_total_force": 0.0,
+    "max_lift": 0.0,
+    "goal_error": 0.31012595926900577,
+    "reason": "bilateral_grasp, lifted_while_grasped, inside_goal, supported",
+    "seed": 0,
+    "checks": {
+      "bilateral_grasp": false,
+      "lifted_while_grasped": false,
+      "inside_goal": false,
+      "upright": true,
+      "released": true,
+      "supported": false,
+      "settled": true
+    },
+    "final_tilt_deg": 0.0,
+    "final_speed": 4.5953353017423506e-05,
+    "held_frames": 0,
+    "bilateral_frames": 0,
+    "fps": 20,
+    "physics_hz": 600,
+    "engine": "MuJoCo 4.2.0",
+    "mode": "keep_open"
+  },
+  "replay_metrics": {
+    "mode": "replay",
+    "frames_scored": 168,
+    "first_frame_excluded": true,
+    "interpretation": "same-simulator error",
+    "forecast": {
+      "object_rmse_m": 0.0,
+      "object_final_error_m": 0.0,
+      "object_max_error_m": 0.0,
+      "rgb_mae_8bit": 0.0,
+      "rgb_rmse_8bit": 0.0,
+      "rgb_psnr_db": null,
+      "rgb_exact": true,
+      "depth_mae_m": 0.0,
+      "depth_rmse_m": 0.0
+    },
+    "frozen": {
+      "object_rmse_m": 0.2277315025763772,
+      "object_final_error_m": 0.31005442521320925,
+      "object_max_error_m": 0.3427155492611663,
+      "rgb_mae_8bit": 11.267695648354827,
+      "rgb_rmse_8bit": 30.072590094481377,
+      "rgb_psnr_db": 18.567386915442746,
+      "rgb_exact": false,
+      "depth_mae_m": 0.07756762859564448,
+      "depth_rmse_m": 0.22824129414585861
+    }
+  },
+  "open_metrics": {
+    "mode": "keep_open",
+    "frames_scored": 168,
+    "first_frame_excluded": true,
+    "interpretation": "counterfactual divergence",
+    "forecast": {
+      "object_rmse_m": 0.22773222086327866,
+      "object_final_error_m": 0.3100545978222906,
+      "object_max_error_m": 0.3427168584845347,
+      "rgb_mae_8bit": 1.293965308779762,
+      "rgb_rmse_8bit": 11.613190830913567,
+      "rgb_psnr_db": 26.831772357980277,
+      "rgb_exact": false,
+      "depth_mae_m": 0.001742561580054277,
+      "depth_rmse_m": 0.020896885712452528
+    },
+    "frozen": {
+      "object_rmse_m": 0.2277315025763772,
+      "object_final_error_m": 0.31005442521320925,
+      "object_max_error_m": 0.3427155492611663,
+      "rgb_mae_8bit": 11.267695648354827,
+      "rgb_rmse_8bit": 30.072590094481377,
+      "rgb_psnr_db": 18.567386915442746,
+      "rgb_exact": false,
+      "depth_mae_m": 0.07756762859564448,
+      "depth_rmse_m": 0.22824129414585861
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "api": "studio_engine.simulate({**config, 'grip': 'firm'}, None, render=False)",
+  "engine_sha256": "b4bf50c172cf6d886803074035850112bc17e744fca9ed8eef6255c089f7a4d3",
+  "installed_grip_sha256": "bd6678bcf1f9f69de0088e0c0df229c9f01e2de01f281008444358a41425a86b",
+  "verification_sha256": "bd16cadb950444e0cfef706dee8ad716f5b37d27ad77447249ff38e60b0e8c00",
+  "stress": {
+    "matching_trials": 1000,
+    "successes": 999
+  },
+  "standard": {
+    "matching_trials": 1000,
+    "successes": 1000
+  }
+}

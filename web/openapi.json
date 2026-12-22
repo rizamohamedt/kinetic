@@ -1,0 +1,1353 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Kinetic local API",
+    "version": "0.2.0",
+    "description": "Loopback HTTP for camera prediction, robot simulation and local measurements. POST requests require application/json and a body of 1 to 15,999,999 bytes. Two versioned computation requests may run at once."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Same local server that serves this document."
+    }
+  ],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Read local readiness",
+        "description": "Reports release and native library file presence.",
+        "responses": {
+          "200": {
+            "description": "Server status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          }
+        }
+      }
+    },
+    "/api/v1/benchmarks": {
+      "get": {
+        "operationId": "benchmarks",
+        "summary": "Read stored evidence",
+        "description": "Returns the saved camera metrics and paired grip results without launching a new run.",
+        "responses": {
+          "200": {
+            "description": "Recorded evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Benchmarks"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          }
+        }
+      }
+    },
+    "/api/v1/fresh.csv": {
+      "get": {
+        "operationId": "freshTrials",
+        "summary": "Download the fresh stress trials",
+        "description": "One row per seed with per-plan measurements for seeds 300001 through 301000.",
+        "responses": {
+          "200": {
+            "description": "UTF-8 CSV with a header row.",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "404": {
+            "$ref": "#/components/responses/Missing"
+          }
+        }
+      }
+    },
+    "/api/v1/compare": {
+      "post": {
+        "operationId": "compare",
+        "summary": "Compare three grip plans",
+        "description": "Runs Standard, Firm and Precision sequentially on one shared Panda task in physics-only mode. No files are written.",
+        "responses": {
+          "200": {
+            "description": "Normalized scene and all three plan results.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comparison"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/Busy"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComparisonRequest"
+              },
+              "example": {
+                "prompt": "Move the red cylinder into the white bowl.",
+                "seed": 100425,
+                "mass": 0.4482,
+                "friction": 0.1014,
+                "distractors": 1,
+                "variation": 1,
+                "direction": "right_to_left"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predict": {
+      "post": {
+        "operationId": "predict",
+        "summary": "Forecast a camera path",
+        "description": "Returns a ZIP with camera.json and frames/00000.png through the final sample. Frame zero is the decoded input in RGB.",
+        "responses": {
+          "200": {
+            "description": "prediction.zip with lossless RGB PNGs and camera metadata.",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary",
+                  "contentMediaType": "application/zip"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "429": {
+            "$ref": "#/components/responses/Busy"
+          },
+          "503": {
+            "$ref": "#/components/responses/NativeUnavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              },
+              "example": {
+                "image": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAABTUlEQVR4nO3dsQnDQBBFwbUxLkvgKhS4QlWhQF0pUhEOBpk3+XHB48f7OL7LxHnCv1MArwVgBcAKgBUAKwBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsAJgBcAKgL1+efx5b+Ps5zr31wKwAmAFwAqAFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsAJgBcAKgBUAKwBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsAJgBcAKgBUAKwBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsAJgBcAKgBUAKwBWgDvfEfuPS15WC8AKgBUAKwBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsAJgBRjrAuMdB3CC9mQRAAAAAElFTkSuQmCC",
+                "c2w": [
+                  [
+                    [
+                      1,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0,
+                      0,
+                      0.025
+                    ],
+                    [
+                      0,
+                      1,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  ]
+                ],
+                "K": [
+                  [
+                    [
+                      104,
+                      0,
+                      63.5
+                    ],
+                    [
+                      0,
+                      104,
+                      63.5
+                    ],
+                    [
+                      0,
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      104,
+                      0,
+                      63.5
+                    ],
+                    [
+                      0,
+                      104,
+                      63.5
+                    ],
+                    [
+                      0,
+                      0,
+                      1
+                    ]
+                  ]
+                ],
+                "workers": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "Installed SDK release."
+          },
+          "status": {
+            "type": "string",
+            "const": "ok"
+          },
+          "native": {
+            "type": "boolean",
+            "description": "Both native projection library files exist. No load test is performed."
+          }
+        },
+        "required": [
+          "version",
+          "status",
+          "native"
+        ],
+        "additionalProperties": false
+      },
+      "ComparisonRequest": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "One supported pick-and-place instruction. Use 3 to 400 characters after trimming whitespace.",
+            "minLength": 3,
+            "maxLength": 400
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Deterministic scene seed.",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "mass": {
+            "type": "number",
+            "description": "Target mass in kilograms.",
+            "minimum": 0.01,
+            "maximum": 0.5,
+            "default": 0.08
+          },
+          "friction": {
+            "type": "number",
+            "description": "Dimensionless sliding friction coefficient at the fingers.",
+            "minimum": 0.001,
+            "maximum": 5,
+            "default": 1.5
+          },
+          "distractors": {
+            "type": "integer",
+            "description": "Other movable objects.",
+            "minimum": 0,
+            "maximum": 4,
+            "default": 2
+          },
+          "variation": {
+            "type": "number",
+            "description": "Scale for seeded pose and camera jitter.",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.6
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "left_to_right",
+              "right_to_left"
+            ],
+            "default": "left_to_right"
+          },
+          "room": {
+            "type": "string",
+            "enum": [
+              "kitchen",
+              "lab",
+              "warehouse"
+            ],
+            "default": "kitchen"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false,
+        "description": "The prompt names one object and one goal. Recognized prompt values override the corresponding explicit settings. The endpoint runs all grip modes."
+      },
+      "Configuration": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "One supported pick-and-place instruction. Use 3 to 400 characters after trimming whitespace.",
+            "minLength": 3,
+            "maxLength": 400
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Deterministic scene seed.",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "mass": {
+            "type": "number",
+            "description": "Target mass in kilograms.",
+            "minimum": 0.01,
+            "maximum": 0.5,
+            "default": 0.08
+          },
+          "friction": {
+            "type": "number",
+            "description": "Dimensionless sliding friction coefficient at the fingers.",
+            "minimum": 0.001,
+            "maximum": 5,
+            "default": 1.5
+          },
+          "distractors": {
+            "type": "integer",
+            "description": "Other movable objects.",
+            "minimum": 0,
+            "maximum": 4,
+            "default": 2
+          },
+          "variation": {
+            "type": "number",
+            "description": "Scale for seeded pose and camera jitter.",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.6
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "left_to_right",
+              "right_to_left"
+            ],
+            "default": "left_to_right"
+          },
+          "room": {
+            "type": "string",
+            "enum": [
+              "kitchen",
+              "lab",
+              "warehouse"
+            ],
+            "default": "kitchen"
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "mug",
+              "block",
+              "cylinder"
+            ]
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "bowl",
+              "tray",
+              "bin",
+              "pedestal"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "enum": [
+              "red",
+              "blue",
+              "green",
+              "yellow",
+              "orange",
+              "purple",
+              "white",
+              "black",
+              "pink",
+              "teal",
+              "gray",
+              "brown"
+            ]
+          },
+          "goal_color": {
+            "type": "string",
+            "enum": [
+              "red",
+              "blue",
+              "green",
+              "yellow",
+              "orange",
+              "purple",
+              "white",
+              "black",
+              "pink",
+              "teal",
+              "gray",
+              "brown"
+            ]
+          },
+          "fps": {
+            "type": "integer",
+            "description": "Recorded samples per second.",
+            "const": 20
+          },
+          "width": {
+            "type": "integer",
+            "description": "Configured camera width in pixels.",
+            "const": 320
+          },
+          "height": {
+            "type": "integer",
+            "description": "Configured camera height in pixels.",
+            "const": 240
+          },
+          "wrist": {
+            "type": "boolean",
+            "description": "The parser enables a wrist camera. This route omits rendering.",
+            "const": true
+          }
+        },
+        "required": [
+          "prompt",
+          "seed",
+          "mass",
+          "friction",
+          "distractors",
+          "variation",
+          "direction",
+          "room",
+          "object",
+          "goal",
+          "color",
+          "goal_color",
+          "fps",
+          "width",
+          "height",
+          "wrist"
+        ],
+        "additionalProperties": false
+      },
+      "Checks": {
+        "type": "object",
+        "properties": {
+          "bilateral_grasp": {
+            "type": "boolean"
+          },
+          "lifted_while_grasped": {
+            "type": "boolean"
+          },
+          "inside_goal": {
+            "type": "boolean"
+          },
+          "upright": {
+            "type": "boolean"
+          },
+          "released": {
+            "type": "boolean"
+          },
+          "supported": {
+            "type": "boolean"
+          },
+          "settled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "bilateral_grasp",
+          "lifted_while_grasped",
+          "inside_goal",
+          "upright",
+          "released",
+          "supported",
+          "settled"
+        ],
+        "additionalProperties": false
+      },
+      "PlanResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "True when every physical check passes. A task failure is still an HTTP success."
+          },
+          "frames": {
+            "type": "integer",
+            "description": "Recorded samples including time zero.",
+            "minimum": 1
+          },
+          "duration": {
+            "type": "number",
+            "description": "Episode duration in seconds.",
+            "minimum": 0
+          },
+          "peak_force": {
+            "type": "number",
+            "description": "Largest sampled normal load on either finger in newtons.",
+            "minimum": 0
+          },
+          "peak_forces": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Peak left and right normal loads in newtons."
+          },
+          "peak_total_force": {
+            "type": "number",
+            "description": "Largest simultaneous sum of the two sampled finger loads in newtons.",
+            "minimum": 0
+          },
+          "max_lift": {
+            "type": "number",
+            "description": "Largest rise above the starting height in metres.",
+            "minimum": 0
+          },
+          "goal_error": {
+            "type": "number",
+            "description": "Horizontal center distance at the final frame in metres.",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "description": "ok on success or a list of failed checks."
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Deterministic scene seed.",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "default": 0
+          },
+          "checks": {
+            "$ref": "#/components/schemas/Checks"
+          },
+          "final_tilt_deg": {
+            "type": "number",
+            "description": "Final deviation from upright in degrees.",
+            "minimum": 0,
+            "maximum": 180
+          },
+          "final_speed": {
+            "type": "number",
+            "description": "Final target speed in metres per second.",
+            "minimum": 0
+          },
+          "held_frames": {
+            "type": "integer",
+            "description": "Samples with both finger loads above 0.2 N and lift above 60 mm.",
+            "minimum": 0
+          },
+          "bilateral_frames": {
+            "type": "integer",
+            "description": "Samples with both finger loads above 0.2 N.",
+            "minimum": 0
+          },
+          "fps": {
+            "type": "integer",
+            "description": "Recording frequency in Hz.",
+            "const": 20
+          },
+          "physics_hz": {
+            "type": "integer",
+            "description": "Physics frequency in Hz.",
+            "const": 600
+          },
+          "engine": {
+            "type": "string",
+            "description": "Simulator name and version."
+          }
+        },
+        "required": [
+          "success",
+          "frames",
+          "duration",
+          "peak_force",
+          "peak_forces",
+          "peak_total_force",
+          "max_lift",
+          "goal_error",
+          "reason",
+          "seed",
+          "checks",
+          "final_tilt_deg",
+          "final_speed",
+          "held_frames",
+          "bilateral_frames",
+          "fps",
+          "physics_hz",
+          "engine"
+        ],
+        "additionalProperties": false
+      },
+      "Comparison": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/Configuration"
+          },
+          "plans": {
+            "type": "object",
+            "properties": {
+              "standard": {
+                "$ref": "#/components/schemas/PlanResult"
+              },
+              "firm": {
+                "$ref": "#/components/schemas/PlanResult"
+              },
+              "precision": {
+                "$ref": "#/components/schemas/PlanResult"
+              }
+            },
+            "required": [
+              "standard",
+              "firm",
+              "precision"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "config",
+          "plans"
+        ],
+        "additionalProperties": false
+      },
+      "CameraToWorld": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "prefixItems": [
+          {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              }
+            ]
+          },
+          {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              }
+            ]
+          },
+          {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -1.001,
+                "maximum": 1.001
+              },
+              {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              }
+            ]
+          },
+          {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -1e-06,
+                "maximum": 1e-06
+              },
+              {
+                "type": "number",
+                "minimum": -1e-06,
+                "maximum": 1e-06
+              },
+              {
+                "type": "number",
+                "minimum": -1e-06,
+                "maximum": 1e-06
+              },
+              {
+                "type": "number",
+                "minimum": 0.999989,
+                "maximum": 1.000011
+              }
+            ]
+          }
+        ],
+        "description": "Row-major homogeneous camera-to-world transform. Right/down/forward axes. Translation in metres. The SDK verifies a proper orthonormal rotation."
+      },
+      "Intrinsics": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+          {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 10000
+              },
+              {
+                "type": "number",
+                "minimum": -1e-06,
+                "maximum": 1e-06
+              },
+              {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              }
+            ]
+          },
+          {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -1e-06,
+                "maximum": 1e-06
+              },
+              {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 10000
+              },
+              {
+                "type": "number",
+                "minimum": -10000,
+                "maximum": 10000
+              }
+            ]
+          },
+          {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -1e-06,
+                "maximum": 1e-06
+              },
+              {
+                "type": "number",
+                "minimum": -1e-06,
+                "maximum": 1e-06
+              },
+              {
+                "type": "number",
+                "minimum": 0.999989,
+                "maximum": 1.000011
+              }
+            ]
+          }
+        ],
+        "description": "Row-major pinhole matrix in pixels at 128 by 128 resolution, positive focal lengths and zero skew."
+      },
+      "PredictionRequest": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "Raw base64 of an exact 128 by 128 PNG or JPEG, without a data URI prefix.",
+            "contentEncoding": "base64",
+            "minLength": 4,
+            "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+          },
+          "c2w": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CameraToWorld"
+            },
+            "minItems": 1,
+            "maxItems": 81,
+            "description": "Complete camera path starting at the input view."
+          },
+          "K": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Intrinsics"
+            },
+            "minItems": 1,
+            "maxItems": 81,
+            "description": "One matrix per pose, including the first. Length must equal c2w."
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "parallax",
+              "sprint"
+            ],
+            "default": "parallax",
+            "description": "Handheld method. Outdoor always uses the native outdoor renderer."
+          },
+          "scene": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "handheld",
+              "outdoor"
+            ],
+            "default": "auto",
+            "description": "Auto selects handheld when the first transform is within 0.1 of identity in every entry."
+          },
+          "workers": {
+            "type": "integer",
+            "description": "Native render workers. Use a JSON integer literal.",
+            "minimum": 1,
+            "maximum": 6,
+            "default": 6
+          }
+        },
+        "required": [
+          "image",
+          "c2w",
+          "K"
+        ],
+        "additionalProperties": false,
+        "description": "All camera entries must be finite. Geometry, matching path lengths, image size and media type are checked at runtime."
+      },
+      "PlanEvidence": {
+        "type": "object",
+        "properties": {
+          "n": {
+            "type": "integer",
+            "description": "Trials.",
+            "minimum": 0
+          },
+          "passed": {
+            "type": "integer",
+            "description": "All seven checks passed.",
+            "minimum": 0
+          },
+          "gains_vs_firm": {
+            "type": "integer",
+            "description": "Passed this plan and failed Firm.",
+            "minimum": 0
+          },
+          "losses_vs_firm": {
+            "type": "integer",
+            "description": "Failed this plan and passed Firm.",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 0
+          },
+          "duration_s": {
+            "type": "number",
+            "description": "Single episode duration in seconds.",
+            "minimum": 0
+          },
+          "median_goal_error_mm": {
+            "type": "number",
+            "description": "Median final horizontal error across all attempts, in millimetres.",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "n",
+          "passed",
+          "gains_vs_firm",
+          "losses_vs_firm",
+          "failed",
+          "duration_s",
+          "median_goal_error_mm"
+        ],
+        "additionalProperties": false
+      },
+      "SuiteEvidence": {
+        "type": "object",
+        "properties": {
+          "standard": {
+            "$ref": "#/components/schemas/PlanEvidence"
+          },
+          "firm": {
+            "$ref": "#/components/schemas/PlanEvidence"
+          },
+          "precision": {
+            "$ref": "#/components/schemas/PlanEvidence"
+          }
+        },
+        "required": [
+          "standard",
+          "firm",
+          "precision"
+        ],
+        "additionalProperties": false
+      },
+      "ClipEvidence": {
+        "type": "object",
+        "properties": {
+          "clip": {
+            "type": "string"
+          },
+          "split": {
+            "type": "string",
+            "enum": [
+              "real",
+              "synthetic"
+            ]
+          },
+          "development": {
+            "type": "boolean"
+          },
+          "real3_ssim": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "real3_psnr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "real3_ssim_without_first": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "real3_psnr_without_first": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "real3_ssim_moving": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "real3_psnr_moving": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "real3_revisit_psnr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sprint_ssim": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sprint_psnr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sprint_ssim_without_first": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sprint_psnr_without_first": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sprint_ssim_moving": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sprint_psnr_moving": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sprint_revisit_psnr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "five_plane_ssim": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "five_plane_psnr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "five_plane_ssim_without_first": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "five_plane_psnr_without_first": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "five_plane_ssim_moving": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "five_plane_psnr_moving": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "five_plane_revisit_psnr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "frozen_ssim": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "frozen_psnr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "frozen_ssim_without_first": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "frozen_psnr_without_first": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "frozen_ssim_moving": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "frozen_psnr_moving": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "frozen_revisit_psnr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "clip",
+          "split",
+          "development",
+          "real3_ssim",
+          "real3_psnr",
+          "real3_ssim_without_first",
+          "real3_psnr_without_first",
+          "real3_ssim_moving",
+          "real3_psnr_moving",
+          "real3_revisit_psnr",
+          "sprint_ssim",
+          "sprint_psnr",
+          "sprint_ssim_without_first",
+          "sprint_psnr_without_first",
+          "sprint_ssim_moving",
+          "sprint_psnr_moving",
+          "sprint_revisit_psnr",
+          "five_plane_ssim",
+          "five_plane_psnr",
+          "five_plane_ssim_without_first",
+          "five_plane_psnr_without_first",
+          "five_plane_ssim_moving",
+          "five_plane_psnr_moving",
+          "five_plane_revisit_psnr",
+          "frozen_ssim",
+          "frozen_psnr",
+          "frozen_ssim_without_first",
+          "frozen_psnr_without_first",
+          "frozen_ssim_moving",
+          "frozen_psnr_moving",
+          "frozen_revisit_psnr"
+        ],
+        "additionalProperties": false,
+        "description": "Saved per-clip measurements. PSNR uses dB. SSIM is dimensionless. Missing measurements are null."
+      },
+      "Benchmarks": {
+        "type": "object",
+        "properties": {
+          "clips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClipEvidence"
+            },
+            "minItems": 0
+          },
+          "grips": {
+            "type": "object",
+            "properties": {
+              "standard": {
+                "$ref": "#/components/schemas/SuiteEvidence"
+              },
+              "stress": {
+                "$ref": "#/components/schemas/SuiteEvidence"
+              },
+              "stress2": {
+                "$ref": "#/components/schemas/SuiteEvidence"
+              },
+              "fresh": {
+                "$ref": "#/components/schemas/SuiteEvidence"
+              }
+            },
+            "required": [
+              "standard",
+              "stress",
+              "stress2",
+              "fresh"
+            ],
+            "additionalProperties": false
+          },
+          "films": {
+            "type": "boolean",
+            "description": "The optional local films.html viewer exists."
+          }
+        },
+        "required": [
+          "clips",
+          "grips",
+          "films"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid JSON, media type, input or parameters.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Missing": {
+        "description": "The local data file is unavailable.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Busy": {
+        "description": "Both synchronous computation slots are occupied. Retry after a request finishes.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NativeUnavailable": {
+        "description": "The required native projection library is unavailable. Run make native.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}
