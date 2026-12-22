@@ -141,15 +141,20 @@ def decide(p, cuts):
     )
 
 
-def fit(train, y, test):
+def kernel_votes(train, y, test):
     a = views(train)
     valid = np.zeros((len(y), 4))
     for u, v in StratifiedKFold(5).split(a[0], y):
         valid[v] = support([x[u] for x in a], y[u], [x[v] for x in a])
     old_valid, old_test = forest_votes(train, y, test)
     mixed = np.round(0.75 * old_valid + 0.25 * valid, 10)
-    cuts = calibrate(mixed, y)
     p = np.round(0.75 * old_test + 0.25 * support(a, y, views(test)), 10)
+    return mixed, p
+
+
+def fit(train, y, test):
+    mixed, p = kernel_votes(train, y, test)
+    cuts = calibrate(mixed, y)
     return cuts, decide(mixed, cuts), p
 
 

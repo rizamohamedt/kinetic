@@ -7,6 +7,7 @@ from collections import Counter
 import numpy as np
 
 import envelope
+import transfer
 from benchmark import COUNTS, LABELS, ROOT, score, split, unique_roles
 from kernel import decide
 from phase import FAULTS, candidates, predict
@@ -84,6 +85,7 @@ def main():
         ("phase", "margin_by_fault", predict),
         ("kernel", "cutoffs", decide),
         ("envelope", "cutoffs", envelope.decide),
+        ("transfer", "cutoffs", transfer.decide),
     ]:
         votes = read(f"{stem}.csv")
         assert [(r["episode"], r["truth"]) for r in votes] == [
@@ -95,15 +97,16 @@ def main():
             [[float(row[k]) for k in [*FAULTS, LABELS[0]]] for row in votes]
         )
         assert np.allclose(inputs.sum(1), 1) and (inputs >= 0).all()
-        if stem == "envelope":
+        if stem in ("envelope", "transfer"):
             checks = np.array(
                 [[float(row["check_" + k]) for k in FAULTS] for row in votes]
             )
             decisions = classifier(inputs, checks, margins)
             caps, bound = alarm_bound(truth, inputs, checks)
-            assert caps == [[7, 9, 22, 24], [12, 12, 12, 15], [14, 37, 49, 49]]
-            assert bound == 71
-            print("Upper bound at three false alarms:", bound)
+            if stem == "envelope":
+                assert caps == [[7, 9, 22, 24], [12, 12, 12, 15], [14, 37, 49, 49]]
+                assert bound == 71
+            print(stem, "three-alarm upper bound", bound, caps)
         else:
             decisions = classifier(inputs, margins)
         assert list(decisions) == [row["prediction"] for row in votes]

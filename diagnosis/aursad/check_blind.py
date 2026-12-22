@@ -11,6 +11,7 @@ import envelope
 import kernel
 import phase
 import seating
+import transfer
 
 
 def outputs(path):
@@ -62,6 +63,7 @@ def check(folder):
             ]
 
     for model, name in [
+        (transfer, "transfer.csv"),
         (envelope, "envelope.csv"),
         (phase, "phase.csv"),
         (kernel, "kernel.csv"),

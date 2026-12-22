@@ -1,5 +1,36 @@
 # Physical fault diagnosis on a UR3e
 
+**Transfer identified 17 of 23 extra parts, 20 of 34 damaged screws and 49 of 49 missing screws.** The same fixed rule produced 86 correct diagnoses and nine false alarms. Kernel still identifies two more faults at the same alarm count. None of the settings reached 92 correct diagnoses with three or fewer false alarms.
+
+| Same 376 cycles | Transfer | Kernel | Phase |
+|---|---:|---:|---:|
+| Correct damaged screw | 20/34 | 23/34 | 26/34 |
+| Correct extra part | 17/23 | 16/23 | 16/23 |
+| Correct missing screw | 49/49 | 49/49 | 49/49 |
+| Fault type correct | 86/106 | 88/106 | 91/106 |
+| Any fault flagged | 89/106 | 91/106 | 96/106 |
+| Extra-part false alarms | 4/270 | 5/270 | 12/270 |
+| All false alarms | 9/270 | 9/270 | 17/270 |
+| Overall correct | 347/376 | 349/376 | 344/376 |
+| Macro F1 | 0.842 | 0.852 | 0.831 |
+
+[All Transfer decisions and scores](transfer.csv) · [Matrices and cutoffs](transfer.json) · [Training and evaluation](transfer.py)
+
+## Learning from a second screwdriving station
+
+We used scenario S03 from Nikolai West and Jochen Deuse’s [Industrial screw driving dataset collection](https://doi.org/10.5281/zenodo.15393134), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The station drives screws into plastic components. Its torque traces differ in timing and scale from the UR3e recordings. The script verifies the archive checksum, resamples each torque trace to 512 points and learns two sets of temporal filters.
+
+* Six principal components capture common patterns across all 1,700 external runs.
+* Eight filters contrast torque variation in 150 washer and 150 deformed-thread runs with 500 controls. These 800 runs are a subset of the 1,700.
+
+We applied the filters at three time scales to AURSAD torque, axial force and wrist moment. A kernel ridge classifier learned the target labels from 1,103 AURSAD training cycles. Each fold fit its own feature transforms. The external station supplied no UR3e labels.
+
+We combined 40% ridge scores and 60% Kernel scores to rank the fault candidates with the Phase multipliers. The final check for damaged screws and extra parts used 80% ridge and 20% Kernel. For damaged screws we subtracted the normal score, and for extra parts we subtracted half the normal score. Missing screws used the Kernel score. A cycle returns normal if the proposed fault misses its cutoff.
+
+Five-fold training predictions guided model selection. We selected the highest cutoffs retaining 67 damaged screws, 54 extra parts and 141 missing screws. In development that gave 262/300 correct with 33/803 false alarms. The improvement did not carry over to the reused test split. The [masked check](check_blind.py) repeats training after replacing every nontraining AURSAD label with normal. The [score audit](verify.py) reconstructs all decisions and bounds threshold-only changes. With Transfer’s rankings and scores fixed, changing only the cutoffs could yield at most 65 correct at three false alarms on this holdout. This retrospective limit applies only to these scores.
+
+## Envelope comparison
+
 **Envelope correctly named 88 of 106 faults with 10 false alarms on 270 normal cycles.** It matched the kernel model’s diagnosis count and raised one more false alarm. The kernel model remains the better choice on those two measures. No model here exceeded 91 correct diagnoses while holding false alarms to three or fewer.
 
 | Same 376 cycles | Envelope | Kernel | Phase |
@@ -187,6 +218,7 @@ python3.12 -m venv /tmp/kinetic-aur
 /tmp/kinetic-aur/bin/python phase.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python kernel.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python envelope.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python transfer.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python verify.py
 /tmp/kinetic-aur/bin/python check_blind.py /tmp/aur-data
 ```
