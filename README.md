@@ -18,7 +18,15 @@
 
 [Download Kinetic Temporal (624 KiB)](https://huggingface.co/rizamohamed/kinetic-temporal/resolve/main/kinetic-temporal.zip?download=true) · [Hugging Face model card](https://huggingface.co/rizamohamed/kinetic-temporal) · [All 376 predictions](diagnosis/aursad/temporal.csv)
 
-Unzip the kit and run `python run.py` with NumPy installed. Try the four training examples or pass a 100 Hz recording with `python run.py cycle.npy`. Temporal identified **47/49 missing screws**, 13/23 extra parts and 3/34 damaged screws. It raised seven alarms on 270 normal cycles. The experimental model misses most damaged screws.
+Run the four training examples from Hugging Face in a Python 3.12 environment.
+
+```sh
+python -m pip install numpy huggingface_hub
+hf download rizamohamed/kinetic-temporal config.json model.npz run.py example.npy --local-dir kinetic-temporal
+python kinetic-temporal/run.py
+```
+
+For the offline kit, unzip it and run `python run.py` with NumPy installed. Pass a 100 Hz recording with `python run.py cycle.npy`. Temporal identified **47/49 missing screws**, 13/23 extra parts and 3/34 damaged screws. It raised seven alarms on 270 normal cycles. The experimental model misses most damaged screws.
 
 ## Diagnose a missed pickup
 
