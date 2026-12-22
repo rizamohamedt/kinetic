@@ -119,7 +119,7 @@ def predict(p, cuts):
     return np.where(margin >= np.array(cuts)[j], np.array(FAULTS)[j], NORMAL)
 
 
-def classify(train, y, test):
+def forest_votes(train, y, test):
     base_oof, base_test, classes = fit(
         np.array([timing(z) for z in train]), y, np.array([timing(z) for z in test])
     )
@@ -148,8 +148,13 @@ def classify(train, y, test):
 
     wave_oof, wave_test = train_forest(expanded, 0.25)
     validation = (wave_oof + (base_oof + contact_oof) / 2) / 2
-    cut = thresholds(validation, y)
     p = (wave_test + (base_test + contact_test) / 2) / 2
+    return validation, p
+
+
+def classify(train, y, test):
+    validation, p = forest_votes(train, y, test)
+    cut = thresholds(validation, y)
     return predict(p, cut), cut, predict(validation, cut), p
 
 

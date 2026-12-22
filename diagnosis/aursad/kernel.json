@@ -1,0 +1,77 @@
+{
+  "labels": [
+    "Normal",
+    "Damaged screw",
+    "Extra part",
+    "Missing screw"
+  ],
+  "cutoffs": {
+    "Damaged screw": 0.13530140229999998,
+    "Extra part": 0.3660037468,
+    "Missing screw": 0.028260773299999986
+  },
+  "validation": {
+    "correct": 1024,
+    "macro_f1": 0.8652397123963904,
+    "matrix": [
+      [
+        766,
+        22,
+        10,
+        5
+      ],
+      [
+        29,
+        66,
+        1,
+        1
+      ],
+      [
+        9,
+        2,
+        51,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        141
+      ]
+    ],
+    "faults_detected": 262,
+    "false_alarms": 37
+  },
+  "test": {
+    "correct": 349,
+    "macro_f1": 0.8519280184188478,
+    "matrix": [
+      [
+        261,
+        2,
+        5,
+        2
+      ],
+      [
+        10,
+        23,
+        0,
+        1
+      ],
+      [
+        5,
+        2,
+        16,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        49
+      ]
+    ],
+    "faults_detected": 91,
+    "false_alarms": 9
+  }
+}

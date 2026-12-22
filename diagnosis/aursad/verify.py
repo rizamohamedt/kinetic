@@ -7,6 +7,7 @@ from collections import Counter
 import numpy as np
 
 from benchmark import COUNTS, LABELS, ROOT, score, split, unique_roles
+from kernel import decide
 from phase import FAULTS, predict
 
 
@@ -59,17 +60,23 @@ def main():
         assert metrics["validation"][name]["false_alarms"] <= 6 or not name.endswith(
             "strict"
         )
-    votes = read("phase.csv")
-    assert [(r["episode"], r["truth"]) for r in votes] == [
-        (r["episode"], r["truth"]) for r in predictions
-    ]
-    report = json.loads((ROOT / "phase.json").read_text())
-    margins = [report["margin_by_fault"][k] for k in FAULTS]
-    inputs = np.array([[float(row[k]) for k in [*FAULTS, LABELS[0]]] for row in votes])
-    assert np.allclose(inputs.sum(1), 1) and (inputs >= 0).all()
-    decisions = predict(inputs, margins)
-    assert list(decisions) == [row["prediction"] for row in votes]
-    assert score(truth, decisions) == report["test"]
+    for stem, cutoff_field, classifier in [
+        ("phase", "margin_by_fault", predict),
+        ("kernel", "cutoffs", decide),
+    ]:
+        votes = read(f"{stem}.csv")
+        assert [(r["episode"], r["truth"]) for r in votes] == [
+            (r["episode"], r["truth"]) for r in predictions
+        ]
+        report = json.loads((ROOT / f"{stem}.json").read_text())
+        margins = [report[cutoff_field][k] for k in FAULTS]
+        inputs = np.array(
+            [[float(row[k]) for k in [*FAULTS, LABELS[0]]] for row in votes]
+        )
+        assert np.allclose(inputs.sum(1), 1) and (inputs >= 0).all()
+        decisions = classifier(inputs, margins)
+        assert list(decisions) == [row["prediction"] for row in votes]
+        assert score(truth, decisions) == report["test"]
     print("Verified", len(predictions), "held-out predictions")
 
 

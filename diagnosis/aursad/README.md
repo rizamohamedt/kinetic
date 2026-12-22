@@ -1,5 +1,33 @@
 # Physical fault diagnosis on a UR3e
 
+**The kernel model cleared seven of the 12 extra-part false alarms** without losing any of the 16 correct extra-part diagnoses. Across all fault types it made nine false alarms and named 88 faults. Phase still leads on correct fault diagnoses. Neither model exceeds 91 with three or fewer false alarms.
+
+| Same 376 cycles | Kernel model | Phase |
+|---|---:|---:|
+| Correct damaged screw | 23/34 | 26/34 |
+| Correct extra part | 16/23 | 16/23 |
+| Correct missing screw | 49/49 | 49/49 |
+| Fault type correct | 88/106 | 91/106 |
+| Any fault flagged | 91/106 | 96/106 |
+| Extra-part false alarms | 5/270 | 12/270 |
+| All false alarms | 9/270 | 17/270 |
+| Overall correct | 349/376 | 344/376 |
+| Macro F1 | 0.852 | 0.831 |
+
+[Per-cycle decisions and scores](kernel.csv) · [Validation and test matrices](kernel.json) · [Model](kernel.py)
+
+Thirteen predictions changed. Eight normal cycles stopped triggering alerts. Five damaged screws were classified as normal, including three that Phase had correctly named and two it had called extra parts. The remaining nine false alarms included five extra parts, two damaged screws and two missing screws.
+
+## How the kernel model works
+
+Four support-vector classifiers each compare one label against the others. Their shared kernel averages four radial basis functions over contact timing, short windows across the cycle, frequency and load statistics, and windows centered on contact, peak torque and release. Each fold fits quantile transforms on its own training rows. Softmax transforms the four decision values into relative scores. These scores contribute 25% of the final vote and the existing Phase forests contribute 75%.
+
+One rule applies to every episode. Rank the three fault classes with the Phase multipliers. For extra parts, require an absolute score floor so a weak normal vote alone cannot trigger an alert. For the other two faults, require a minimum margin over normal. Otherwise return normal. The scores are uncalibrated.
+
+The five-fold training predictions determined the highest cutoffs retaining 66 damaged screws, 51 extra parts and 141 missing screws across 300 faults. Training-fold false alarms fell from 50 to 37 across 803 normal cycles. Model selection used those folds, so the validation numbers are development results. The 376-cycle test set is the same published holdout used in previous iterations. Its labels were excluded from fitting and threshold selection. A masked rerun reproduced all test scores and decisions.
+
+## Phase and the previous blend
+
 **91 of 106 faults correctly named, with 17 false alarms on 270 normal cycles.** Adding the timing of load oscillations identified one additional extra part. The three-alarm target remains open.
 
 | Same 376 cycles | Phase | Previous blend |
@@ -118,6 +146,7 @@ python3.12 -m venv /tmp/kinetic-aur
 /tmp/kinetic-aur/bin/python contact.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python seating.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python phase.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python kernel.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python verify.py
 /tmp/kinetic-aur/bin/python check_blind.py /tmp/aur-data
 ```
