@@ -131,7 +131,7 @@ def alibi(x, templates, scale):
     def predict(onset):
         return 0, ((k, k, v) for k, v in templates.items() if k != NORMAL)
 
-    trace = Trace(GRID, np.zeros(len(x)), x, "AURSAD")
+    trace = Trace(np.linspace(0, 1, len(x)), np.zeros(len(x)), x, "AURSAD")
     report, _ = compare(trace, templates[NORMAL], scale, CHANNELS, predict)
     best = NORMAL
     if report["branches"]:

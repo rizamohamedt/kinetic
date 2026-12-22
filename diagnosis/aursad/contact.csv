@@ -1,0 +1,377 @@
+episode,truth,contact,aligned_alibi,status,alert
+1029,Extra part,Normal,Normal,within tolerance,0
+1043,Extra part,Damaged screw,Extra part,unresolved,1
+1051,Extra part,Normal,Normal,unresolved,1
+1059,Extra part,Extra part,Extra part,unresolved,1
+1067,Extra part,Extra part,Damaged screw,unresolved,1
+1075,Extra part,Normal,Damaged screw,unresolved,1
+1077,Extra part,Normal,Normal,within tolerance,0
+1085,Extra part,Extra part,Damaged screw,unresolved,1
+1093,Extra part,Extra part,Normal,unresolved,1
+1101,Extra part,Normal,Extra part,unresolved,1
+1109,Extra part,Normal,Damaged screw,unresolved,1
+1137,Extra part,Extra part,Missing screw,unresolved,1
+1145,Extra part,Extra part,Extra part,unresolved,1
+1575,Extra part,Extra part,Damaged screw,unresolved,1
+2160,Extra part,Damaged screw,Missing screw,unresolved,1
+2218,Extra part,Damaged screw,Damaged screw,compatible,1
+2224,Extra part,Extra part,Normal,unresolved,1
+2228,Extra part,Extra part,Normal,unresolved,1
+2270,Extra part,Normal,Damaged screw,unresolved,1
+2304,Extra part,Damaged screw,Damaged screw,unresolved,1
+2310,Extra part,Extra part,Damaged screw,unresolved,1
+2322,Extra part,Extra part,Damaged screw,unresolved,1
+2336,Extra part,Extra part,Damaged screw,unresolved,1
+3014,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3016,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3050,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3066,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3072,Damaged screw,Damaged screw,Missing screw,unresolved,1
+3076,Damaged screw,Damaged screw,Normal,unresolved,1
+3080,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3084,Damaged screw,Damaged screw,Normal,unresolved,1
+3092,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3096,Damaged screw,Damaged screw,Normal,unresolved,1
+3100,Damaged screw,Normal,Normal,unresolved,1
+3104,Damaged screw,Normal,Normal,unresolved,1
+3108,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3112,Damaged screw,Damaged screw,Extra part,unresolved,1
+3116,Damaged screw,Damaged screw,Extra part,unresolved,1
+3120,Damaged screw,Damaged screw,Normal,unresolved,1
+3230,Missing screw,Missing screw,Missing screw,compatible,1
+3234,Missing screw,Missing screw,Missing screw,compatible,1
+3238,Missing screw,Missing screw,Missing screw,compatible,1
+3242,Missing screw,Missing screw,Missing screw,compatible,1
+3246,Missing screw,Missing screw,Missing screw,compatible,1
+3250,Missing screw,Missing screw,Missing screw,compatible,1
+3252,Missing screw,Missing screw,Missing screw,compatible,1
+3262,Missing screw,Missing screw,Missing screw,compatible,1
+3272,Missing screw,Missing screw,Missing screw,compatible,1
+3280,Missing screw,Missing screw,Missing screw,compatible,1
+3290,Missing screw,Missing screw,Missing screw,compatible,1
+3300,Missing screw,Missing screw,Missing screw,compatible,1
+3310,Missing screw,Missing screw,Missing screw,compatible,1
+3320,Missing screw,Missing screw,Missing screw,compatible,1
+3330,Missing screw,Missing screw,Missing screw,compatible,1
+3340,Missing screw,Missing screw,Missing screw,unresolved,1
+3350,Missing screw,Missing screw,Missing screw,compatible,1
+3360,Missing screw,Missing screw,Missing screw,compatible,1
+3370,Missing screw,Missing screw,Missing screw,compatible,1
+3380,Missing screw,Missing screw,Missing screw,unresolved,1
+3390,Missing screw,Normal,Damaged screw,unresolved,1
+3400,Missing screw,Missing screw,Missing screw,compatible,1
+3410,Missing screw,Missing screw,Missing screw,compatible,1
+3420,Missing screw,Missing screw,Missing screw,compatible,1
+3430,Missing screw,Missing screw,Missing screw,unresolved,1
+3444,Missing screw,Missing screw,Missing screw,compatible,1
+3452,Missing screw,Missing screw,Missing screw,compatible,1
+3460,Missing screw,Missing screw,Missing screw,compatible,1
+3466,Missing screw,Missing screw,Missing screw,compatible,1
+3474,Missing screw,Missing screw,Missing screw,compatible,1
+3482,Missing screw,Missing screw,Missing screw,unresolved,1
+3484,Normal,Normal,Normal,unresolved,1
+3486,Normal,Normal,Normal,within tolerance,0
+3488,Normal,Normal,Normal,unresolved,1
+3490,Missing screw,Missing screw,Extra part,unresolved,1
+3492,Normal,Normal,Normal,unresolved,1
+3494,Normal,Normal,Normal,unresolved,1
+3496,Normal,Normal,Extra part,unresolved,1
+3498,Missing screw,Missing screw,Missing screw,compatible,1
+3500,Normal,Normal,Normal,unresolved,1
+3502,Normal,Normal,Normal,within tolerance,0
+3504,Normal,Normal,Normal,within tolerance,0
+3506,Missing screw,Missing screw,Missing screw,compatible,1
+3508,Normal,Normal,Normal,unresolved,1
+3510,Normal,Normal,Extra part,unresolved,1
+3512,Normal,Normal,Damaged screw,unresolved,1
+3514,Missing screw,Missing screw,Missing screw,compatible,1
+3516,Normal,Normal,Normal,unresolved,1
+3518,Normal,Normal,Normal,within tolerance,0
+3520,Normal,Normal,Missing screw,unresolved,1
+3522,Missing screw,Missing screw,Missing screw,compatible,1
+3524,Normal,Normal,Normal,unresolved,1
+3526,Normal,Normal,Normal,within tolerance,0
+3528,Normal,Normal,Normal,within tolerance,0
+3530,Missing screw,Missing screw,Missing screw,compatible,1
+3532,Normal,Normal,Normal,within tolerance,0
+3534,Normal,Normal,Normal,within tolerance,0
+3536,Normal,Normal,Normal,within tolerance,0
+3538,Missing screw,Missing screw,Missing screw,compatible,1
+3540,Normal,Normal,Missing screw,unresolved,1
+3542,Normal,Normal,Extra part,unresolved,1
+3544,Normal,Normal,Extra part,unresolved,1
+3546,Missing screw,Missing screw,Missing screw,unresolved,1
+3548,Normal,Normal,Missing screw,unresolved,1
+3550,Normal,Normal,Normal,within tolerance,0
+3552,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3554,Damaged screw,Missing screw,Missing screw,compatible,1
+3556,Normal,Normal,Extra part,unresolved,1
+3558,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3560,Normal,Normal,Normal,unresolved,1
+3562,Missing screw,Missing screw,Missing screw,compatible,1
+3564,Normal,Normal,Missing screw,unresolved,1
+3566,Normal,Extra part,Normal,unresolved,1
+3568,Normal,Normal,Normal,within tolerance,0
+3570,Missing screw,Missing screw,Missing screw,compatible,1
+3572,Missing screw,Missing screw,Missing screw,compatible,1
+3574,Normal,Normal,Normal,unresolved,1
+3576,Normal,Normal,Normal,within tolerance,0
+3578,Missing screw,Missing screw,Missing screw,compatible,1
+3580,Normal,Normal,Normal,within tolerance,0
+3582,Normal,Damaged screw,Extra part,unresolved,1
+3584,Normal,Damaged screw,Missing screw,compatible,1
+3586,Missing screw,Missing screw,Missing screw,compatible,1
+3588,Normal,Damaged screw,Extra part,unresolved,1
+3590,Damaged screw,Normal,Extra part,unresolved,1
+3592,Normal,Normal,Normal,unresolved,1
+3594,Missing screw,Missing screw,Missing screw,compatible,1
+3596,Normal,Normal,Extra part,unresolved,1
+3598,Damaged screw,Damaged screw,Extra part,unresolved,1
+3600,Normal,Normal,Normal,within tolerance,0
+3602,Missing screw,Missing screw,Missing screw,compatible,1
+3604,Damaged screw,Normal,Extra part,unresolved,1
+3606,Damaged screw,Damaged screw,Extra part,unresolved,1
+3608,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3610,Missing screw,Missing screw,Missing screw,compatible,1
+3612,Normal,Extra part,Missing screw,unresolved,1
+3614,Normal,Normal,Normal,unresolved,1
+3616,Normal,Normal,Normal,within tolerance,0
+3618,Normal,Normal,Normal,unresolved,1
+3620,Normal,Normal,Extra part,unresolved,1
+3622,Normal,Normal,Normal,unresolved,1
+3624,Normal,Normal,Extra part,unresolved,1
+3626,Normal,Normal,Damaged screw,unresolved,1
+3628,Normal,Normal,Normal,within tolerance,0
+3630,Normal,Normal,Normal,within tolerance,0
+3632,Normal,Normal,Normal,within tolerance,0
+3634,Normal,Normal,Normal,unresolved,1
+3636,Normal,Normal,Normal,unresolved,1
+3638,Normal,Normal,Normal,unresolved,1
+3640,Normal,Normal,Normal,within tolerance,0
+3642,Normal,Normal,Damaged screw,unresolved,1
+3644,Normal,Normal,Normal,within tolerance,0
+3646,Normal,Normal,Missing screw,compatible,1
+3648,Normal,Normal,Normal,within tolerance,0
+3650,Normal,Normal,Normal,within tolerance,0
+3652,Normal,Normal,Extra part,unresolved,1
+3654,Normal,Normal,Normal,unresolved,1
+3656,Normal,Normal,Normal,unresolved,1
+3658,Normal,Normal,Normal,within tolerance,0
+3660,Normal,Normal,Normal,within tolerance,0
+3662,Normal,Extra part,Extra part,unresolved,1
+3664,Normal,Normal,Missing screw,unresolved,1
+3666,Normal,Normal,Normal,unresolved,1
+3668,Normal,Normal,Extra part,unresolved,1
+3670,Normal,Normal,Normal,unresolved,1
+3672,Normal,Normal,Missing screw,unresolved,1
+3674,Normal,Normal,Normal,within tolerance,0
+3676,Normal,Normal,Normal,unresolved,1
+3678,Normal,Normal,Normal,unresolved,1
+3680,Normal,Normal,Normal,unresolved,1
+3682,Normal,Normal,Normal,unresolved,1
+3684,Normal,Normal,Normal,unresolved,1
+3686,Normal,Normal,Normal,within tolerance,0
+3688,Normal,Normal,Normal,within tolerance,0
+3690,Normal,Normal,Normal,unresolved,1
+3692,Normal,Normal,Extra part,unresolved,1
+3694,Normal,Normal,Normal,unresolved,1
+3696,Normal,Normal,Normal,unresolved,1
+3698,Normal,Normal,Normal,unresolved,1
+3700,Normal,Normal,Normal,within tolerance,0
+3702,Normal,Extra part,Extra part,unresolved,1
+3704,Normal,Normal,Normal,within tolerance,0
+3706,Normal,Normal,Normal,within tolerance,0
+3708,Normal,Normal,Normal,within tolerance,0
+3710,Normal,Normal,Normal,within tolerance,0
+3712,Normal,Normal,Normal,within tolerance,0
+3714,Normal,Normal,Normal,unresolved,1
+3716,Normal,Normal,Normal,within tolerance,0
+3718,Normal,Normal,Normal,within tolerance,0
+3720,Normal,Normal,Normal,unresolved,1
+3722,Normal,Normal,Normal,within tolerance,0
+3724,Normal,Missing screw,Missing screw,compatible,1
+3726,Normal,Normal,Normal,unresolved,1
+3728,Normal,Normal,Normal,within tolerance,0
+3730,Normal,Normal,Normal,within tolerance,0
+3732,Normal,Normal,Normal,unresolved,1
+3734,Normal,Normal,Extra part,unresolved,1
+3736,Normal,Normal,Damaged screw,unresolved,1
+3738,Normal,Extra part,Extra part,unresolved,1
+3740,Normal,Normal,Extra part,unresolved,1
+3742,Normal,Normal,Normal,unresolved,1
+3744,Normal,Normal,Normal,within tolerance,0
+3746,Normal,Normal,Missing screw,unresolved,1
+3748,Normal,Normal,Normal,within tolerance,0
+3750,Normal,Extra part,Normal,unresolved,1
+3752,Normal,Normal,Normal,unresolved,1
+3754,Normal,Normal,Normal,unresolved,1
+3756,Normal,Normal,Normal,within tolerance,0
+3758,Normal,Normal,Normal,within tolerance,0
+3760,Normal,Normal,Normal,within tolerance,0
+3762,Normal,Normal,Extra part,unresolved,1
+3764,Normal,Normal,Missing screw,unresolved,1
+3766,Normal,Normal,Normal,within tolerance,0
+3768,Normal,Normal,Normal,within tolerance,0
+3770,Normal,Normal,Normal,unresolved,1
+3772,Normal,Normal,Normal,within tolerance,0
+3774,Normal,Normal,Normal,within tolerance,0
+3776,Normal,Normal,Normal,unresolved,1
+3778,Normal,Normal,Missing screw,unresolved,1
+3780,Normal,Normal,Normal,unresolved,1
+3782,Normal,Normal,Normal,unresolved,1
+3784,Normal,Normal,Normal,within tolerance,0
+3786,Normal,Normal,Extra part,unresolved,1
+3788,Normal,Normal,Normal,unresolved,1
+3790,Normal,Normal,Missing screw,unresolved,1
+3792,Normal,Normal,Normal,within tolerance,0
+3794,Normal,Normal,Normal,unresolved,1
+3796,Normal,Normal,Normal,within tolerance,0
+3798,Normal,Normal,Normal,within tolerance,0
+3800,Normal,Normal,Extra part,unresolved,1
+3802,Normal,Normal,Normal,unresolved,1
+3804,Normal,Normal,Normal,within tolerance,0
+3806,Normal,Normal,Damaged screw,unresolved,1
+3808,Normal,Damaged screw,Damaged screw,unresolved,1
+3810,Normal,Normal,Normal,unresolved,1
+3812,Normal,Normal,Missing screw,unresolved,1
+3814,Normal,Normal,Normal,unresolved,1
+3816,Normal,Normal,Normal,within tolerance,0
+3818,Normal,Normal,Normal,within tolerance,0
+3820,Normal,Normal,Missing screw,unresolved,1
+3822,Normal,Normal,Damaged screw,unresolved,1
+3824,Normal,Missing screw,Missing screw,compatible,1
+3826,Normal,Normal,Normal,within tolerance,0
+3828,Normal,Normal,Normal,unresolved,1
+3830,Normal,Normal,Normal,within tolerance,0
+3832,Normal,Normal,Normal,within tolerance,0
+3834,Normal,Normal,Missing screw,unresolved,1
+3836,Normal,Normal,Normal,within tolerance,0
+3838,Normal,Normal,Normal,within tolerance,0
+3840,Normal,Normal,Normal,unresolved,1
+3842,Normal,Normal,Missing screw,unresolved,1
+3844,Normal,Normal,Normal,within tolerance,0
+3846,Normal,Normal,Extra part,unresolved,1
+3848,Normal,Normal,Normal,within tolerance,0
+3850,Normal,Normal,Normal,within tolerance,0
+3852,Normal,Normal,Normal,within tolerance,0
+3854,Normal,Normal,Normal,within tolerance,0
+3856,Normal,Normal,Normal,within tolerance,0
+3858,Normal,Normal,Damaged screw,unresolved,1
+3860,Normal,Normal,Damaged screw,unresolved,1
+3862,Normal,Normal,Normal,within tolerance,0
+3864,Normal,Normal,Damaged screw,unresolved,1
+3866,Normal,Normal,Normal,unresolved,1
+3868,Normal,Normal,Normal,within tolerance,0
+3870,Normal,Normal,Normal,within tolerance,0
+3872,Normal,Normal,Normal,within tolerance,0
+3874,Normal,Normal,Normal,within tolerance,0
+3876,Normal,Normal,Normal,unresolved,1
+3878,Normal,Normal,Missing screw,unresolved,1
+3880,Normal,Normal,Missing screw,unresolved,1
+3882,Normal,Normal,Normal,within tolerance,0
+3884,Normal,Normal,Missing screw,unresolved,1
+3886,Normal,Normal,Normal,within tolerance,0
+3888,Normal,Normal,Normal,within tolerance,0
+3890,Normal,Normal,Missing screw,unresolved,1
+3892,Normal,Normal,Normal,within tolerance,0
+3894,Normal,Normal,Damaged screw,unresolved,1
+3896,Normal,Normal,Normal,within tolerance,0
+3898,Normal,Normal,Extra part,unresolved,1
+3900,Normal,Extra part,Damaged screw,unresolved,1
+3902,Normal,Normal,Normal,within tolerance,0
+3904,Normal,Extra part,Damaged screw,unresolved,1
+3906,Normal,Normal,Normal,within tolerance,0
+3908,Normal,Damaged screw,Damaged screw,unresolved,1
+3910,Normal,Normal,Normal,unresolved,1
+3912,Normal,Normal,Normal,unresolved,1
+3914,Normal,Normal,Normal,unresolved,1
+3916,Normal,Normal,Normal,within tolerance,0
+3918,Normal,Normal,Normal,within tolerance,0
+3920,Normal,Normal,Normal,within tolerance,0
+3922,Normal,Normal,Normal,within tolerance,0
+3924,Normal,Normal,Normal,within tolerance,0
+3926,Normal,Normal,Normal,within tolerance,0
+3928,Normal,Normal,Normal,within tolerance,0
+3930,Normal,Normal,Missing screw,unresolved,1
+3932,Normal,Normal,Normal,unresolved,1
+3934,Normal,Normal,Normal,unresolved,1
+3936,Normal,Normal,Normal,within tolerance,0
+3938,Normal,Normal,Normal,within tolerance,0
+3940,Damaged screw,Damaged screw,Damaged screw,compatible,1
+3942,Damaged screw,Damaged screw,Damaged screw,compatible,1
+3944,Damaged screw,Damaged screw,Damaged screw,compatible,1
+3946,Damaged screw,Normal,Normal,unresolved,1
+3948,Damaged screw,Normal,Normal,unresolved,1
+3950,Normal,Damaged screw,Damaged screw,unresolved,1
+3952,Damaged screw,Damaged screw,Missing screw,compatible,1
+3954,Damaged screw,Damaged screw,Damaged screw,unresolved,1
+3956,Normal,Normal,Extra part,unresolved,1
+3958,Damaged screw,Damaged screw,Missing screw,compatible,1
+3960,Damaged screw,Normal,Missing screw,unresolved,1
+3962,Damaged screw,Damaged screw,Extra part,unresolved,1
+3964,Normal,Normal,Extra part,unresolved,1
+3966,Normal,Normal,Normal,unresolved,1
+3968,Normal,Normal,Extra part,unresolved,1
+3970,Normal,Normal,Normal,unresolved,1
+3972,Normal,Normal,Extra part,unresolved,1
+3974,Normal,Normal,Normal,within tolerance,0
+3976,Normal,Normal,Normal,within tolerance,0
+3978,Normal,Normal,Normal,unresolved,1
+3980,Normal,Normal,Extra part,unresolved,1
+3982,Normal,Normal,Normal,within tolerance,0
+3984,Normal,Normal,Normal,unresolved,1
+3986,Normal,Extra part,Normal,unresolved,1
+3988,Normal,Normal,Normal,within tolerance,0
+3990,Normal,Normal,Normal,within tolerance,0
+3992,Normal,Normal,Normal,unresolved,1
+3994,Normal,Normal,Extra part,unresolved,1
+3996,Normal,Normal,Normal,within tolerance,0
+3998,Normal,Normal,Extra part,unresolved,1
+4000,Normal,Normal,Normal,unresolved,1
+4002,Normal,Normal,Normal,unresolved,1
+4004,Normal,Normal,Missing screw,unresolved,1
+4006,Normal,Normal,Normal,unresolved,1
+4008,Normal,Normal,Normal,unresolved,1
+4010,Normal,Normal,Normal,within tolerance,0
+4012,Normal,Normal,Normal,within tolerance,0
+4014,Normal,Normal,Normal,within tolerance,0
+4016,Normal,Normal,Extra part,unresolved,1
+4018,Normal,Normal,Normal,unresolved,1
+4020,Normal,Normal,Normal,within tolerance,0
+4022,Normal,Normal,Normal,unresolved,1
+4024,Normal,Extra part,Damaged screw,unresolved,1
+4026,Normal,Normal,Normal,unresolved,1
+4028,Normal,Normal,Normal,unresolved,1
+4030,Normal,Normal,Damaged screw,unresolved,1
+4032,Normal,Normal,Missing screw,unresolved,1
+4034,Normal,Normal,Damaged screw,unresolved,1
+4036,Normal,Normal,Normal,unresolved,1
+4038,Normal,Normal,Extra part,unresolved,1
+4040,Normal,Normal,Damaged screw,compatible,1
+4042,Normal,Normal,Damaged screw,unresolved,1
+4044,Normal,Normal,Damaged screw,unresolved,1
+4046,Normal,Normal,Normal,unresolved,1
+4048,Normal,Normal,Extra part,unresolved,1
+4050,Normal,Normal,Normal,within tolerance,0
+4052,Normal,Normal,Damaged screw,unresolved,1
+4054,Normal,Normal,Damaged screw,unresolved,1
+4056,Normal,Normal,Missing screw,unresolved,1
+4058,Normal,Normal,Damaged screw,unresolved,1
+4060,Normal,Normal,Missing screw,unresolved,1
+4062,Missing screw,Missing screw,Missing screw,compatible,1
+4064,Missing screw,Missing screw,Missing screw,compatible,1
+4066,Normal,Normal,Extra part,unresolved,1
+4068,Normal,Normal,Extra part,unresolved,1
+4070,Normal,Normal,Extra part,unresolved,1
+4072,Normal,Normal,Normal,unresolved,1
+4074,Normal,Normal,Normal,unresolved,1
+4076,Normal,Normal,Normal,within tolerance,0
+4078,Normal,Normal,Normal,within tolerance,0
+4080,Normal,Normal,Normal,within tolerance,0
+4082,Normal,Extra part,Extra part,unresolved,1
+4084,Normal,Normal,Normal,within tolerance,0
+4086,Normal,Normal,Normal,within tolerance,0
+4088,Normal,Normal,Extra part,unresolved,1
+4090,Normal,Normal,Normal,unresolved,1
+4092,Normal,Normal,Extra part,unresolved,1
+4094,Normal,Normal,Normal,within tolerance,0

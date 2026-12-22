@@ -41,6 +41,13 @@ def main():
             np.array([LABELS[0]] * 3 + [LABELS[1], "Damaged thread"]),
         )
     ) == ["keep", "duplicate", "conflict", "conflict", "singleton"]
+    contact = read("contact.csv")
+    assert [(r["episode"], r["truth"]) for r in contact] == [
+        (r["episode"], r["truth"]) for r in predictions
+    ]
+    summary = json.loads((ROOT / "contact.json").read_text())
+    for name in ("contact", "aligned_alibi"):
+        assert score(truth, np.array([r[name] for r in contact])) == summary[name]
     print("Verified", len(predictions), "held-out predictions")
 
 
