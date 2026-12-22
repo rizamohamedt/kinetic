@@ -28,6 +28,12 @@ python kinetic-temporal/run.py
 
 For the offline kit, unzip it and run `python run.py` with NumPy installed. Pass a 100 Hz recording with `python run.py cycle.npy`. Temporal identified **47/49 missing screws**, 13/23 extra parts and 3/34 damaged screws. It raised seven alarms on 270 normal cycles. The experimental model misses most damaged screws.
 
+### Knot · a neural detector for screw damage
+
+[Try Knot on Hugging Face](https://huggingface.co/rizamohamed/kinetic-knot) · [Download the CPU kit](https://huggingface.co/rizamohamed/kinetic-knot/resolve/main/kinetic-knot.zip?download=true) · [Compare diagnoses](diagnosis/aursad/README.md)
+
+Knot correctly diagnosed **62/106 faults with five false alarms** on the same cycles. Only 3/34 damaged screws cleared the damage threshold. The first bundled example shows a missed diagnosis.
+
 ## Diagnose a missed pickup
 
 [Replay the failure](https://rizamohamed.com/kinetic/#diagnosis) · [Run locally and inspect the benchmarks](diagnosis/README.md)

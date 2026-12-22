@@ -86,6 +86,7 @@ def main():
         ("kernel", "cutoffs", decide),
         ("envelope", "cutoffs", envelope.decide),
         ("transfer", "cutoffs", transfer.decide),
+        ("knot", "cutoffs", transfer.decide),
         ("temporal", "cutoffs", transfer.decide),
         ("fusion", "cutoffs", transfer.decide),
     ]:
@@ -99,16 +100,28 @@ def main():
             [[float(row[k]) for k in [*FAULTS, LABELS[0]]] for row in votes]
         )
         assert np.allclose(inputs.sum(1), 1) and (inputs >= 0).all()
-        if stem in ("envelope", "transfer", "fusion", "temporal"):
+        if stem in ("envelope", "transfer", "fusion", "temporal", "knot"):
             checks = np.array(
                 [[float(row["check_" + k]) for k in FAULTS] for row in votes]
             )
+            if stem == "knot":
+                weights = np.exp(np.column_stack([checks, np.zeros(len(checks))]))
+                np.testing.assert_array_equal(
+                    inputs, np.round(weights / weights.sum(1, keepdims=True), 10)
+                )
             if stem == "temporal":
                 assert np.array_equal(inputs[:, :3], checks)
             decisions = classifier(inputs, checks, margins)
             caps, bound = alarm_bound(truth, inputs, checks)
             if stem == "envelope":
                 assert caps == [[7, 9, 22, 24], [12, 12, 12, 15], [14, 37, 49, 49]]
+                assert bound == 71
+            if stem == "knot":
+                proposed = np.array(FAULTS)[candidates(inputs)]
+                assert [
+                    int(np.sum((proposed == label) & (truth == label)))
+                    for label in FAULTS
+                ] == [32, 13, 49]
                 assert bound == 71
             if stem == "fusion":
                 assert bound == 66

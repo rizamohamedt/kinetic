@@ -1,5 +1,39 @@
 # Physical fault diagnosis on a UR3e
 
+## Knot · separate neural branches for damage and parts
+
+**Knot correctly diagnosed 62 of 106 faults with five false alarms on 270 normal cycles.** Temporal diagnosed one more fault and raised two more alarms. The goal of 92 diagnoses with at most three alarms remains open.
+
+[Download the NumPy kit](https://huggingface.co/rizamohamed/kinetic-knot/resolve/main/kinetic-knot.zip?download=true) · [Hugging Face](https://huggingface.co/rizamohamed/kinetic-knot) · [Predictions](knot.csv) · [Confusion matrices](knot.json) · [Model](knot_model.py)
+
+| Actual fault | Ranked first among faults | Correct after threshold | Normal cycles given this diagnosis |
+|---|---:|---:|---:|
+| Damaged screw | 32/34 | 3/34 | 0 |
+| Extra part | 13/23 | 11/23 | 3 |
+| Missing screw | 49/49 | 48/49 | 2 |
+
+The first column of counts ignores the normal class. On 29 damaged screws, damage ranked ahead of both other faults but the model returned normal. Overall, 30 damaged screws were called normal and one was called missing. With the same rankings and evidence scores, adjusting only the cutoffs could give at most 71 correct diagnoses at three alarms on these cycles. [The audit](verify.py) calculates that retrospective bound without choosing new thresholds.
+
+### How Knot works
+
+[Training code](knot.py) fits two branches on the same 1,103 training cycles and 14-channel input windows. The damage branch sees 46 measurements of relative timing, threshold crossings and peak loads. The second branch sees 74 measurements including local torque, axial force and wrist moment around engagement, tightening and release. Each branch expands measurements over 12 piecewise linear intervals defined by training quantiles. We average the logits from three 64-unit networks per branch. The damage branch trains for 10 epochs and the other for 36.
+
+Each fault gets a score relative to normal from its branch. We rank the three fault candidates with the existing Phase multipliers and require the winner to clear its own cutoff. Five stratified folds guided architecture selection and cutoff calibration. The final rule named 195/300 training faults with 9/803 false alarms out of fold. We froze it before scoring the same 376 evaluation cycles used in earlier experiments. This repeated benchmark cannot establish generalization to another robot.
+
+### Run Knot separately
+
+From this directory with Python 3.12 and the source shards cached by the benchmark below, run
+
+```sh
+python3.12 -m venv /tmp/kinetic-knot
+/tmp/kinetic-knot/bin/python -m pip install -r requirements-knot.txt
+/tmp/kinetic-knot/bin/python knot.py /tmp/aur-data
+/tmp/kinetic-knot/bin/python export_knot.py /tmp/aur-data /tmp/knot-kit
+/tmp/kinetic-knot/bin/python /tmp/knot-kit/run.py
+```
+
+The [exporter](export_knot.py) checks every held-out score and label against the CSV. The first training example in the kit shows a damaged screw that Knot misses.
+
 ## Temporal forecast errors
 
 **Temporal named 63 of 106 faults and raised seven false alarms on 270 normal cycles.** It flagged 64 faulty cycles, including one damaged screw classified as missing. Kernel named 88 faults with nine alarms. No evaluated model reached 92 correct diagnoses at three alarms or fewer.
@@ -255,7 +289,7 @@ From this directory with Python 3.12, allow about 3 GB for the input cache. The 
 
 ```sh
 python3.12 -m venv /tmp/kinetic-aur
-/tmp/kinetic-aur/bin/python -m pip install -r requirements.txt
+/tmp/kinetic-aur/bin/python -m pip install -r requirements-knot.txt
 /tmp/kinetic-aur/bin/python benchmark.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python contact.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python seating.py /tmp/aur-data
@@ -269,6 +303,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /tmp/kinetic-aur/bin/python dictionary.
 /tmp/kinetic-aur/bin/python temporal.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python export_temporal.py /tmp/aur-data /tmp/kinetic-temporal
 /tmp/kinetic-aur/bin/python /tmp/kinetic-temporal/run.py
+/tmp/kinetic-aur/bin/python knot.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python verify.py
 /tmp/kinetic-aur/bin/python check_blind.py /tmp/aur-data
 ```

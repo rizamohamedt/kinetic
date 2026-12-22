@@ -10,6 +10,7 @@ import contact
 import envelope
 import fusion
 import kernel
+import knot
 import phase
 import seating
 import temporal
@@ -65,6 +66,7 @@ def check(folder):
             ]
 
     for model, name in [
+        (knot, "knot.csv"),
         (temporal, "temporal.csv"),
         (fusion, "fusion.csv"),
         (transfer, "transfer.csv"),
