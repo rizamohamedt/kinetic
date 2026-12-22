@@ -8,7 +8,7 @@
   <a href="https://huggingface.co/spaces/rizamohamed/kinetic">studio</a> ·
   <a href="https://rizamohamed-kinetic.static.hf.space/results.html">results</a> ·
   <a href="https://huggingface.co/datasets/rizamohamed/kinetic-episodes">episodes</a> ·
-  <a href="https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6">models</a>
+  <a href="https://rizamohamed.com/kinetic/docs/#models">models</a>
 </p>
 
 Each recipe selects the actual implementation used in its evaluation. The build places the files in a flat directory, then tests the folder in isolation. No checkpoint, dataset or sibling repository is required to run a demo.

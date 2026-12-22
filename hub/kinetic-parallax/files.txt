@@ -1,7 +1,10 @@
+benchmark/parallax_v2/parallax_v2.py
 benchmark/research/real3.py
 benchmark/fastsyn.py
 benchmark/fastsyn.cpp
 benchmark/workers.h
-benchmark/research/scores/summary.csv
-benchmark/research/scores/clips.csv
-benchmark/research/scores/outputs.csv
+benchmark/parallax_v2/scores/summary.json
+benchmark/parallax_v2/scores/clips.csv
+benchmark/parallax_v2/scores/outputs.csv
+benchmark/parallax_v2/scores/controls.csv
+benchmark/parallax_v2/preview.png

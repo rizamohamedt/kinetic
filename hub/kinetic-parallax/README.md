@@ -1,86 +1,85 @@
 ---
 language: en
 license: mit
+pipeline_tag: image-to-video
 tags:
-- image-to-video
 - novel-view-synthesis
 - robotics
+- computer-vision
 - geometry
 - cpu
+- opencv
+- numpy
 datasets:
 - tonyc54/MemoBench
 ---
 
 <p align="center">
-  <a href="https://rizamohamed.com/kinetic/"><img src="../../web/kinetic.png" width="94" alt="Kinetic"></a>
+  <a href="https://rizamohamed.com/kinetic/#parallax"><img src="../../web/kinetic.png" width="82" alt="Kinetic"></a>
 </p>
-<h1 align="center">kinetic parallax</h1>
-<p align="center">Render a camera sweep from one image and a supplied camera path on a CPU.</p>
+<h1 align="center">Kinetic Parallax v2</h1>
+<p align="center">Turn one image and a camera path into 81 views on a CPU.</p>
 <p align="center">
-  <a href="https://rizamohamed.com/kinetic/">website</a> ·
-  <a href="https://huggingface.co/spaces/rizamohamed/kinetic">studio</a> ·
-  <a href="https://rizamohamed.com/kinetic/docs/">docs</a> ·
-  <a href="https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6">models</a> ·
-  <a href="https://github.com/rizamohamedt/kinetic-research">github</a>
+  <a href="https://rizamohamed.com/kinetic/#parallax">Play the demo</a> ·
+  <a href="https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-parallax-v2.zip?download=true">Download ZIP</a> ·
+  <a href="https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_v2">Source and tests</a> ·
+  <a href="https://rizamohamed.com/kinetic/#comparison">Inspect all 164 real clips</a>
 </p>
 
-Parallax uses two geometric renderers. Real3 smooths handheld camera motion and blends projections across five depth planes. FastSyn uses a ground plane and distant surfaces for synthetic scenes with a vertical Z axis. Both fill unseen regions using colors from the first view. There are no learned weights or training steps.
+[![Calibration target and the predicted view at frame 20](../../benchmark/parallax_v2/preview.png)](https://rizamohamed.com/kinetic/#parallax)
 
-## Try a sweep
+The left image is the starting view. The right shows the prediction after the camera turns. Drag the [replay slider](https://rizamohamed.com/kinetic/#parallax) to see where detail softens and what happens on the way back.
 
-The [Files tab](https://huggingface.co/rizamohamed/kinetic-parallax/tree/main) includes the predictor source, [demo script](run.py) and [dependencies](requirements.txt).
+## Try it locally
 
-Use Python 3.12 in a writable copy of this folder. The first synthetic run compiles FastSyn with a C++17 compiler that supports Clang or GCC vector types. The handheld renderer uses NumPy and OpenCV.
+Download and extract the ZIP above, or fetch the individual files with the Hugging Face CLI.
 
 ```sh
+hf download rizamohamed/kinetic-parallax --exclude "*.zip" --local-dir kinetic-parallax
+cd kinetic-parallax
 python -m pip install -r requirements.txt
-python run.py --demo synthetic --output sweep.npy
-python run.py --demo handheld --output handheld.npy
+python run.py --demo wide --output wide.mp4
 ```
 
-The demo turns away from a generated calibration pattern and returns to it. To save a contact sheet of the synthetic sweep, run the following in Python.
+Use Python 3.12. The handheld demos need NumPy and OpenCV. They run offline with no GPU, training or checkpoint. Use `--output wide.npy` for exact pixels. The MP4 preview plays at 20 fps and uses lossy compression. The separate `--demo synthetic` route builds FastSyn with a C++17 compiler on its first run.
 
-```python
-import cv2
-import numpy as np
-
-frames = np.load("sweep.npy", allow_pickle=False)
-assert frames.shape == (81, 128, 128, 3)
-cv2.imwrite("sweep.png", np.hstack(frames[::20]))
-```
-
-## Supply your own camera path
+## Supply a camera path
 
 ```sh
-python run.py --input scene.npz --output predicted.npy
+python run.py --input scene.npz --scene handheld --output predicted.npy
 ```
 
-| NPZ key | Shape | Meaning |
+Save the input with `np.savez("scene.npz", first=first, cam=cam, K=K)`.
+
+| Key | Shape | Meaning |
 | --- | --- | --- |
-| `first` | 128 × 128 × 3 | Initial uint8 image in OpenCV BGR order |
-| `cam` | T × 4 × 4 | Camera-to-world matrices with X right, Y down and Z forward in camera coordinates |
-| `K` | T × 3 × 3 | Pinhole intrinsics in pixels of the 128 × 128 image |
+| `first` | H × W × 3 | OpenCV BGR uint8, 128 × 128 or 640 × 360 pixels (width × height) |
+| `cam` | T × 4 × 4 | OpenCV camera-to-world poses, X right, Y down, Z forward, translation in approximate metres |
+| `K` | T × 3 × 3 | Pinhole intrinsics in pixels at the supplied image size |
 
-The output is a uint8 BGR array of shape T × 128 × 128 × 3, including the initial image. T can range from 1 to 2048. Use `np.savez("scene.npz", first=first, cam=cam, K=K)` to prepare an archive. When resizing images, scale the first and second rows of the intrinsic matrices by the corresponding width and height ratios.
+The output has shape T × H × W × 3 and includes the opening image. T ranges from 1 to 2048. When you resize, scale the first and second rows of K by the width and height ratios. For long sequences, iterate over `parallax_v2.predict(first, cam, K)` to keep only one output at a time.
 
-The default route follows the camera conventions of [MemoBench](https://huggingface.co/datasets/tonyc54/MemoBench). If each entry of the first pose is within 0.1 of identity, the clip uses Real3. Other poses use FastSyn. For a different convention, select `--scene handheld` or `--scene outdoor` explicitly. The handheld path assumes translations approximately in meters. FastSyn expects world Z to point up. Its optional `--workers` flag accepts 1 to 6 CPU threads.
+The default `--scene auto` follows MemoBench camera conventions. It selects handheld if every element of the first pose lies within 0.1 of identity. Other poses select `--scene outdoor`, which expects a Z-up world and a 128 × 128 input. For 640 × 360 use `--scene handheld`.
 
-## Evaluation
+## Real-video results
 
-The local evaluation resampled each clip to 81 frames and resized to 128 × 128 before scoring. Each clip contributes equally. SSIM uses grayscale and PSNR uses all three channels. The score includes the supplied image, which receives 1.0 SSIM and 99 dB for an exact match. Revisit PSNR uses separately sampled references for the annotated real return phase.
+Each run uses the same 164 real MemoBench clips and 81 frames per clip. Both inputs and references come from the original videos at the stated size. Each clip has equal weight.
 
-| Group | Clips | SSIM | PSNR (dB) | Revisit PSNR (dB) |
-| --- | ---: | ---: | ---: | ---: |
-| All | 360 | 0.55335 | 18.871 | |
-| All excluding frame zero | 360 | 0.54777 | 17.869 | |
-| All excluding every initial pose and lens match | 360 | 0.50603 | 16.667 | |
-| Real | 164 | 0.64611 | 20.103 | 18.963 |
-| Real outside development | 152 | 0.63875 | 19.907 | 18.736 |
-| Synthetic | 196 | 0.47574 | 17.840 | |
-| Repeat the initial image on all clips | 360 | 0.42679 | 17.087 | |
+| Size | Method | SSIM ↑ | PSNR (dB) ↑ |
+| --- | --- | ---: | ---: |
+| 128 × 128 | Parallax v1 | 0.64611 | 20.103 |
+| 128 × 128 | **Parallax v2** | **0.64769** | **20.228** |
+| 640 × 360 | Repeat first frame | 0.58637 | 17.099 |
+| 640 × 360 | Kinetic Pose | 0.68162 | 17.931 |
+| 640 × 360 | Parallax v1 enlarged from 128 × 128 | 0.72095 | 18.512 |
+| 640 × 360 | **Parallax v2** | **0.73432** | **19.655** |
 
-Design choices drew on 12 real and 12 synthetic clips. Earlier methods had already been evaluated across the release. See [aggregate metrics](../../benchmark/research/scores/summary.csv), [per-clip scores](../../benchmark/research/scores/clips.csv) and [pixel hashes and development flags](../../benchmark/research/scores/outputs.csv). In these files the method name `real3` covers the combination of Real3 and FastSyn. The synthetic branch gave identical output hashes to Sprint on all 196 synthetic clips.
+At 128 × 128, the average SSIM gain over v1 was small. Its paired 95% interval includes zero. Return-view PSNR rose from 18.963 to 19.215 dB. At 640 × 360, v2 improved SSIM on 158 of 164 clips against Pose. Compare rows at the same resolution. The SSIM window covers a different part of the image at each size.
 
-## Limits
+The score includes frame zero. Removing it gives 0.64328 SSIM at 128 × 128 and 0.73100 at 640 × 360. Twelve real clips guided development. Earlier experiments used the full release. The remaining 152 clips scored 0.63993 and 0.72973 respectively. See [scores](../../benchmark/parallax_v2/scores/clips.csv), [summary](../../benchmark/parallax_v2/scores/summary.json), [controls](../../benchmark/parallax_v2/scores/controls.csv) and [output hashes](../../benchmark/parallax_v2/scores/outputs.csv).
 
-The complete camera trajectory must be available before rendering. Estimated trajectories can carry information from later frames. The method cannot predict an object's independent motion or recover hidden details. Depth uncertainty can cause double edges and blur. The handheld filter can suppress genuine forward movement. Repeated camera poses can inflate pixel similarity, and the scores depend on image size and sampling. These measurements cover only the pixel metrics in the [MemoBench study](https://arxiv.org/abs/2606.27537). They do not establish object permanence, physical accuracy or robot control performance.
+## Where it fails
+
+The full camera path must be available in advance. The renderer projects the opening image across five depths. The wide mode adds detail from the original image where the projection is reliable. A small colorful object at the top edge can fade even if it belongs there. Disocclusions may look blurred. The model cannot reconstruct unseen surfaces or infer an independent action. Image similarity does not measure grasp success or policy learning.
+
+[Robot simulation in Kinetic Studio](https://huggingface.co/spaces/rizamohamed/kinetic) · [Robot recordings](https://huggingface.co/datasets/rizamohamed/kinetic-episodes) · [Kinetic documentation](https://rizamohamed.com/kinetic/docs/#models)

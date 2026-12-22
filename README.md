@@ -8,12 +8,18 @@
   <a href="https://huggingface.co/spaces/rizamohamed/kinetic">studio</a> ·
   <a href="#benchmarks">benchmarks</a> ·
   <a href="https://rizamohamed.com/kinetic/docs/">docs</a> ·
-  <a href="https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6">models</a>
+  <a href="https://rizamohamed.com/kinetic/docs/#models">models</a>
 </p>
 
 <p align="center">
   <a href="https://rizamohamed.com/kinetic/"><img src="web/replay.png" width="850" alt="Open the interactive replay of a Panda arm lifting a red mug over a bowl"></a>
 </p>
+
+## Parallax v2
+
+Predict a camera sweep from one image and a supplied path. On 164 real MemoBench clips, the new widescreen mode scored **0.73432 SSIM at 640 × 360**, compared with 0.68162 for Kinetic Pose. At 128 × 128 the change was smaller, from 0.64611 to 0.64769.
+
+[**Play the demo**](https://rizamohamed.com/kinetic/#parallax) · [**Hugging Face**](https://huggingface.co/rizamohamed/kinetic-parallax) · [**Download ZIP**](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-parallax-v2.zip?download=true) · [Code and per-clip evidence](benchmark/parallax_v2/README.md)
 
 ## One motion, two outcomes
 
@@ -82,11 +88,11 @@ Seven paired browser and native trials matched on all success checks. The larges
 
 ## Models
 
-[**Hugging Face collection**](https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6) · [Build all five locally](hub/README.md) · [Python and HTTP](docs/api.md) · [OpenAPI 3.1](web/openapi.json)
+[**Model downloads**](https://rizamohamed.com/kinetic/docs/#models) · [Build all five locally](hub/README.md) · [Python and HTTP](docs/api.md) · [OpenAPI 3.1](web/openapi.json)
 
 | Model | Additional input beyond the first image | Prediction | Evaluation |
 |---|---|---|---|
-| [Parallax](https://huggingface.co/rizamohamed/kinetic-parallax) | Camera poses and intrinsics | Five depth hypotheses for handheld paths, ground and background for synthetic paths | [360 clips](benchmark/research/README.md) |
+| [Parallax](https://huggingface.co/rizamohamed/kinetic-parallax) | Camera poses and intrinsics | Five depth hypotheses for handheld paths, ground and background for synthetic paths | [v2 results](benchmark/parallax_v2/README.md) |
 | [Sprint](https://huggingface.co/rizamohamed/kinetic-sprint) | Camera poses and intrinsics | Multithreaded C++ view synthesis | [Timing and scores](benchmark/README.md) |
 | [Workstation](https://huggingface.co/rizamohamed/kinetic-workstation) | Gravity-aligned odometry, intrinsics and times | Desk, raised work area and uncertain foreground | [30 EMG-1 recordings](benchmark/pilots/emg_v2/README.md) |
 | [LiDAR](https://huggingface.co/rizamohamed/kinetic-lidar) | Registered initial depth, poses, intrinsics and times | Depth-tested RGB-D reprojection | [10 iPhone sessions](benchmark/pilots/phone/README.md) |
@@ -95,14 +101,20 @@ Seven paired browser and native trials matched on all success checks. The larges
 These are executable analytic models. Each ships with source, configuration, a synthetic demo, numerical evidence and a SHA-256 manifest. There is no checkpoint to load or inference service to call. Run any of them independently, for example
 
 ```sh
-uvx --from huggingface_hub hf download rizamohamed/kinetic-parallax --local-dir .derived/parallax
+uvx --from huggingface_hub hf download rizamohamed/kinetic-parallax --exclude "*.zip" --local-dir .derived/parallax
 cd .derived/parallax
-uv run --python 3.12 --with-requirements requirements.txt run.py --demo --output frames.npy
+uv run --python 3.12 --with-requirements requirements.txt run.py --demo wide --output wide.mp4
 ```
 
 ## Benchmarks
 
-**Parallax reached 0.55335 SSIM and 18.871 dB at 128 × 128 over all 360 MemoBench clips.** Both averages exceed the external targets of 0.544 and 15.24 dB. On the real split our SSIM was **0.64611**, below 0.668. The reference specifies 128 × 128 for speed. Its accuracy resolution, exact conditioning and per-clip outputs are unavailable here. A comparison of published averages cannot establish who won an individual clip.
+The [v2 evaluation](benchmark/parallax_v2/README.md) combines the new handheld renderer with the unchanged synthetic branch. Across 360 clips at 128 × 128, the mean was **0.55407 SSIM and 18.928 dB**. On the 164 real clips, v2 improved square SSIM on 95 clips and return PSNR on 97. The 95% interval for the square SSIM change includes zero.
+
+[Syntheta reports](https://www.synthetaai.com/benchmarks.html) 0.668 real SSIM. Its static baseline is 0.605. Kinetic scored 0.47186 for the static baseline at 128 × 128 and 0.58637 at 640 × 360. The published speed test specifies a resolution, but the accuracy comparison lacks the input details needed for a direct ranking.
+
+### Parallax v1 archive
+
+**Parallax v1 reached 0.55335 SSIM and 18.871 dB at 128 × 128 over all 360 MemoBench clips.** Both averages exceed the external targets of 0.544 and 15.24 dB. On the real split our SSIM was **0.64611**, below 0.668. The reference specifies 128 × 128 for speed. Its accuracy resolution, exact conditioning and per-clip outputs are unavailable here. A comparison of published averages cannot establish who won an individual clip.
 
 [Every frame](benchmark/research/scores/frame_metrics.csv) · [Every clip](benchmark/research/scores/clips.csv) · [Split reductions](benchmark/research/scores/summary.csv) · [Pixel hashes](benchmark/research/scores/outputs.csv) · [Paired analysis](benchmark/research/scores/paired.json)
 
@@ -112,7 +124,7 @@ Each point is one video. Points above the diagonal improved on repeating frame z
 
 ### Does the new geometry help?
 
-[Explore the paired deltas](https://rizamohamed.com/kinetic/#vision) · [Audit code](tools/paired_audit.py) · [Bootstrap intervals](https://rizamohamedt.github.io/kinetic-research/data/paired.json)
+[Explore the paired deltas](https://rizamohamed.com/kinetic/#vision) · [Audit code](tools/paired_audit.py) · [Bootstrap intervals](https://rizamohamed.com/kinetic/data/paired.json)
 
 Five planes led the eleven earlier controls by mean SSIM and PSNR on this benchmark. Against it, Parallax improved both measures on 76 clips, tied both on 196, lost both on 52 and split the metrics on 36. The fixed control was selected using all 360 paths. The table uses 20,000 paired resamples of whole clips. Distinct paths can share a scene.
 
@@ -131,7 +143,8 @@ The rank columns show the original eleven-way comparison, with the external refe
 
 | Method | SSIM ↑ | PSNR ↑ dB | Published SSIM rank | Published PSNR rank |
 |---|---:|---:|---:|---:|
-| **Kinetic Parallax** | **0.55335** | **18.871** | — | — |
+| **Kinetic Parallax v2** | **0.55407** | **18.928** | — | — |
+| **Kinetic Parallax v1** | **0.55335** | **18.871** | — | — |
 | Kinetic Sprint | 0.55220 | 18.862 | — | — |
 | External reference | 0.544 | 15.24 | 1 | 2 |
 | Stable Virtual Camera | 0.523 | 15.36 | 2 | 1 |
@@ -154,15 +167,15 @@ The middle column transcribes the **control → method** measurement from the pu
 | Stera-10M household PSNR | 12.37 → 16.60 | **Unmeasured** | [Access and split limits](benchmark/pilots/stera/README.md). The 4.23 dB gap implies a 2.65× error ratio under pooled scoring. |
 | EMG-1 workstation PSNR | 14.16 → 17.51 | 14.312 → **17.750** | [30 clips, 2,400 future frames](benchmark/pilots/emg_v2/README.md). Mean frame PSNR. Pooled scores are 12.804 → 16.203. |
 | Phone with depth PSNR | 13.82 → 15.88 | 13.47 → **17.06** | [10 recordings, 800 future frames](benchmark/pilots/phone/README.md). Pooled PSNR. A fixed plane already gives 16.89. |
-| Real MemoBench SSIM | 0.605 → 0.668 | 0.47186 → **0.64611** | [164 real clips](benchmark/research/scores/summary.csv), square scoring. The static scores differ substantially. |
-| Real MemoBench return PSNR | 15.59 → 16.27 | 15.923 → **18.963** | [3,777 return targets](benchmark/revisit.py), separately sampled over annotated phases and scored against the prediction suffix. |
+| Real MemoBench SSIM | 0.605 → 0.668 | 0.47186 → **0.64769** | [164 real clips, v2](benchmark/parallax_v2/scores/summary.json), square scoring. The static scores differ substantially. |
+| Real MemoBench return PSNR | 15.59 → 16.27 | 15.923 → **19.215** | [3,777 return targets](benchmark/revisit.py), separately sampled over annotated phases and scored against the prediction suffix. |
 | Real robot PSNR, six runs | 18.54 → 20.46 | 15.023 → **20.893** | [SO-101 development episodes 0–5](benchmark/pilots/robot_v2/README.md). The 34 later episodes gave 15.083 → 20.067. |
 | Robot edge agreement | 0.451 → 0.517 | 0.6626 → **0.7199** | Local Canny F1 with one-pixel tolerance on the six development episodes. The other 34 gave 0.6535 → 0.6884. The published edge rule is unspecified. |
 | Simulated camera return | 21.8 → 29.2, 5.5× | 17.80 → **26.29**, 7.07× | [96 paired views from 24 scenes](memory_lab/README.md). Whole-frame pooled MSE, with the object moved in half the trials. |
 
 **What transferred?** For the workstation revision, 24 reserved clips scored 14.157 → 17.603 by mean frame PSNR and 12.842 → 16.077 by pooled PSNR. On all 40 SO-101 recordings, the new model improved PSNR over every prior control in every episode, reaching 20.191 dB over 12,800 future frames. Edge F1 averaged 0.6931, below the earlier cube projection at 0.6988. The real recordings informed design checks and evaluation. No real or simulated frames entered a training run. The external reference describes a predictor trained on simulation only.
 
-### Where the average comes from
+### Where the Parallax v1 average comes from
 
 | Parallax scope | Clips | SSIM | PSNR | Return PSNR |
 |---|---:|---:|---:|---:|
