@@ -14,6 +14,12 @@
 
 **Six seconds to park.** The rover has to pass two markers, clear the column and turn back. On this route the learned policy parks in **4.10 s**. The original script runs out of time. [Switch to the tuned script](https://rizamohamed.com/kinetic/#rl) and it parks in 4.40 s.
 
+## Diagnose a missed pickup
+
+[Replay the failure](https://rizamohamed.com/kinetic/#diagnosis) · [Run locally and inspect the benchmarks](diagnosis/README.md)
+
+A 600 ms delay in joint 2 makes the Panda miss its pickup. Compare 16 explanations, then replay the corrected commands with the delay still active. Across 192 simulated delays, Kinetic and Alibi each identified all 192 from the same candidate traces. Kinetic’s compensation recovered 26 failed placements on the original layouts and 22 on a second set.
+
 ## First run
 
 Already have [uv](https://docs.astral.sh/uv/) and a checkout? Run the example from the repository root with one command.

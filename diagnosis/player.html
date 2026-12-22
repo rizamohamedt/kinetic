@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetic · Failure replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#161616;font:14px/1.5 ui-monospace,Menlo,monospace}
+main{max-width:880px;margin:auto;padding:18px;border:1px solid #ddd;border-radius:14px;background:#fafafa}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:14px}
+select,button{border:1px solid #ccc;background:white;color:inherit;padding:7px 9px;border-radius:6px;font:inherit;max-width:100%;cursor:pointer}button:hover{background:#eee}
+canvas{display:block;width:100%;height:216px;margin:10px 0;background:white;border-radius:6px;cursor:crosshair}
+input[type=range]{min-width:40px;flex:1;accent-color:#222}input[type=checkbox]{accent-color:#222}
+small,.label{font-size:12px;color:#595959}#legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;font-size:12px}
+#status{color:#535353}#fix{padding-top:10px;border-top:1px solid #ddd;margin-top:12px}summary{cursor:pointer;padding-top:10px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:6px 2px;text-align:right;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}
+@media(max-width:520px){main{padding:12px}body,button,select{font-size:12px}#legend{gap:6px}canvas{height:178px}}
+</style>
+<main>
+<header><strong>Failure replay</strong><span id="status"></span></header>
+<div class="row"><select id="axis" aria-label="Telemetry channel"></select><select id="branch" aria-label="Candidate replay"></select></div>
+<div id="legend"><span>━ Reference</span><span style="color:#b54414">━ Measured</span><span style="color:#3653bc">┄ Selected</span></div>
+<canvas id="plot" aria-label="Traces over time. Use the slider to inspect values."></canvas>
+<div class="row"><button id="play">Play</button><input type="range" min="0" id="tick" aria-label="Sample"><output id="time"></output></div>
+<div id="values" style="margin:10px 0"></div>
+<div class="row"><label><input type="checkbox" id="overlay" checked> Overlay candidates</label><label><input type="checkbox" id="passed"> Passing only</label></div>
+<div id="fix" hidden></div>
+<details><summary>Candidate errors</summary><small>Normalized RMS over the fit window and the remaining samples. Lower is better.</small><table><thead><tr><th>Candidate</th><th>Fit</th><th>Tail</th><th>Pass</th></tr></thead><tbody id="rows"></tbody></table></details>
+</main>
+<script type="application/json" id="data">__TRACE__</script>
+<script>
+const el=id=>document.getElementById(id),d=JSON.parse(el('data').textContent),r=d.report,
+axis=el('axis'),branch=el('branch'),tick=el('tick'),plot=el('plot'),n=d.t.length;
+d.names.forEach((name,i)=>axis.add(new Option(name,i)));
+axis.value=r.channel??0;tick.max=n-1;tick.value=Math.max(0,d.t.indexOf(r.seconds));
+el('status').textContent=r.status+(r.seconds===null?'':' · onset '+r.seconds.toFixed(3)+' s');
+const fmt=x=>x.toFixed(4);
+function choices(){
+ const key=branch.value;
+ branch.replaceChildren();el('rows').replaceChildren();
+ for(const b of r.branches){
+ if(el('passed').checked&&!b.passed)continue;
+ branch.add(new Option(b.name,b.name));
+ const tr=el('rows').insertRow();
+ for(const v of [b.name,fmt(b.fit),fmt(b.tail),b.passed?'Yes':'No'])tr.insertCell().textContent=v;
+ }
+ if(d.grid.Compensated)branch.add(new Option('Compensated','Compensated'));
+ if(!branch.length)branch.add(new Option('Reference',''));
+ if([...branch.options].some(o=>o.value===key))branch.value=key;
+ draw();
+}
+if('repaired' in r){
+ const result=x=>x?'pass':'fail';
+ el('fix').hidden=false;
+ el('fix').textContent='Advance '+r.winner+' · '+r.seed+' '+result(r.original)+' → '+result(r.repaired)+' · '+r.verify_seed+' '+result(r.verify_before)+' → '+result(r.verify_after);
+}
+function draw(){
+ const i=+tick.value,a=+axis.value,u=d.ref[a],v=d.obs[a],s=(d.grid[branch.value]||d.ref)[a];
+ el('time').textContent=d.t[i].toFixed(3)+' s';
+ el('values').textContent='Reference '+fmt(u[i])+' · measured '+fmt(v[i])+' · selected '+fmt(s[i]);
+ const w=plot.clientWidth,h=plot.clientHeight,ratio=window.devicePixelRatio||1;
+ plot.width=w*ratio;plot.height=h*ratio;
+ const c=plot.getContext('2d');c.scale(ratio,ratio);
+ const series=Array.from(branch.options).filter(o=>o.value).map(o=>d.grid[o.value][a]);
+ let lo=Infinity,hi=-Infinity;
+ for(const arr of [u,v,...series]){lo=Math.min(lo,...arr);hi=Math.max(hi,...arr)}
+ const X=t=>50+(w-60)*(t-d.t[0])/(d.t[n-1]-d.t[0]),Y=y=>h-16-(h-42)*(y-lo)/(hi-lo||1);
+ c.font='11px monospace';c.fillStyle='#555';c.strokeStyle='#eee';
+ for(let k=0;k<=3;k++){const z=lo+(hi-lo)*k/3;c.fillText(z.toPrecision(3),3,Y(z)+4);c.fillRect(50,Y(z),w-60,.3)}
+ if(r.seconds!==null){
+ const x=X(r.seconds);c.fillStyle='#f7eee8';c.fillRect(x,19,w-10-x,h-28);
+ c.fillStyle='#87421a';c.fillText('onset',Math.min(x,w-41),13);
+ if(r.split!==null){
+ const exact=X(d.splitTime??d.t[r.split]??d.t[n-1]);c.fillStyle='#eeeef9';c.fillRect(exact,19,w-10-exact,h-28);
+ if(exact-x>42){c.fillStyle='#474777';c.fillText('tail',Math.min(exact,w-34),13)}}
+ }
+ function line(arr,color,size){c.beginPath();arr.forEach((val,j)=>c.lineTo(X(d.t[j]),Y(val)));c.lineWidth=size;c.strokeStyle=color;c.stroke()}
+ if(el('overlay').checked)for(const arr of series)line(arr,'#7776',.9);
+ line(u,'#222',2);line(v,'#bc4a16',2.5);c.setLineDash([5,4]);line(s,'#3653bc',2);c.setLineDash([]);
+ c.fillStyle='#222';c.fillRect(X(d.t[i]),16,1,h-25);
+}
+for(const id of ['axis','branch','tick','overlay'])el(id).oninput=draw;
+el('passed').onchange=choices;
+plot.onclick=e=>{const f=Math.min(1,Math.max(0,(e.offsetX-50)/(plot.clientWidth-60)));tick.value=d.t.findIndex(t=>t>=d.t[0]+f*(d.t[n-1]-d.t[0])-1e-10);draw()};
+let clock;
+el('play').onclick=()=>{
+ if(clock){clearInterval(clock);clock=null;el('play').textContent='Play';return}
+ if(+tick.value===n-1)tick.value=0;
+ const start=performance.now(),origin=d.t[+tick.value];el('play').textContent='Pause';
+ clock=setInterval(()=>{const t=origin+(performance.now()-start)/1000;while(+tick.value<n-1&&d.t[+tick.value+1]<=t)tick.stepUp();draw();if(+tick.value===n-1)el('play').click()},40)
+};
+choices();new ResizeObserver(draw).observe(plot);
+</script></html>

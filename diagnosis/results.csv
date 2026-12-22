@@ -1,0 +1,217 @@
+seed,verify_seed,case,nominal,original,onset,status,kinetic,alibi_onset,alibi_status,alibi,repaired,verify_nominal,verify_before,verify_after
+750001,760001,J1 150 ms,True,True,3,compatible,J1 150 ms,3,compatible,J1 150 ms,True,True,True,True
+750001,760001,J1 300 ms,True,True,4,compatible,J1 300 ms,4,compatible,J1 300 ms,True,True,True,True
+750001,760001,J1 450 ms,True,True,4,compatible,J1 450 ms,4,compatible,J1 450 ms,True,True,True,True
+750001,760001,J1 600 ms,True,True,4,compatible,J1 600 ms,4,compatible,J1 600 ms,True,True,True,True
+750001,760001,J2 150 ms,True,True,3,compatible,J2 150 ms,3,compatible,J2 150 ms,True,True,True,True
+750001,760001,J2 300 ms,True,True,3,compatible,J2 300 ms,3,compatible,J2 300 ms,True,True,False,True
+750001,760001,J2 450 ms,True,True,3,compatible,J2 450 ms,3,compatible,J2 450 ms,True,True,False,True
+750001,760001,J2 600 ms,True,False,3,compatible,J2 600 ms,3,compatible,J2 600 ms,True,True,False,True
+750001,760001,J4 150 ms,True,True,4,compatible,J4 150 ms,4,compatible,J4 150 ms,True,True,True,True
+750001,760001,J4 300 ms,True,True,4,compatible,J4 300 ms,4,compatible,J4 300 ms,True,True,True,True
+750001,760001,J4 450 ms,True,True,4,compatible,J4 450 ms,4,compatible,J4 450 ms,True,True,True,True
+750001,760001,J4 600 ms,True,True,4,compatible,J4 600 ms,4,compatible,J4 600 ms,True,True,True,True
+750001,760001,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750001,760001,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750001,760001,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750001,760001,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750001,760001,clean,True,True,,clean,,,within tolerance,,,True,,
+750001,760001,off grid,True,True,4,unresolved,,4,unresolved,,,True,,
+750002,760002,J1 150 ms,True,True,4,compatible,J1 150 ms,4,compatible,J1 150 ms,True,True,True,True
+750002,760002,J1 300 ms,True,True,3,compatible,J1 300 ms,3,compatible,J1 300 ms,True,True,True,True
+750002,760002,J1 450 ms,True,True,4,compatible,J1 450 ms,4,compatible,J1 450 ms,True,True,True,True
+750002,760002,J1 600 ms,True,True,3,compatible,J1 600 ms,3,compatible,J1 600 ms,True,True,True,True
+750002,760002,J2 150 ms,True,True,4,compatible,J2 150 ms,4,compatible,J2 150 ms,True,True,True,True
+750002,760002,J2 300 ms,True,False,4,compatible,J2 300 ms,4,compatible,J2 300 ms,True,True,True,True
+750002,760002,J2 450 ms,True,False,4,compatible,J2 450 ms,4,compatible,J2 450 ms,True,True,False,True
+750002,760002,J2 600 ms,True,False,4,compatible,J2 600 ms,4,compatible,J2 600 ms,True,True,True,True
+750002,760002,J4 150 ms,True,True,5,compatible,J4 150 ms,5,compatible,J4 150 ms,True,True,True,True
+750002,760002,J4 300 ms,True,True,5,compatible,J4 300 ms,5,compatible,J4 300 ms,True,True,True,True
+750002,760002,J4 450 ms,True,True,5,compatible,J4 450 ms,5,compatible,J4 450 ms,True,True,True,True
+750002,760002,J4 600 ms,True,True,4,compatible,J4 600 ms,4,compatible,J4 600 ms,True,True,True,True
+750002,760002,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750002,760002,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750002,760002,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750002,760002,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750002,760002,clean,True,True,,clean,,,within tolerance,,,True,,
+750002,760002,off grid,True,True,4,unresolved,,4,unresolved,,,True,,
+750003,760003,J1 150 ms,True,True,3,compatible,J1 150 ms,3,compatible,J1 150 ms,True,True,True,True
+750003,760003,J1 300 ms,True,True,3,compatible,J1 300 ms,3,compatible,J1 300 ms,True,True,True,True
+750003,760003,J1 450 ms,True,True,4,compatible,J1 450 ms,4,compatible,J1 450 ms,True,True,False,True
+750003,760003,J1 600 ms,True,True,4,compatible,J1 600 ms,4,compatible,J1 600 ms,True,True,False,True
+750003,760003,J2 150 ms,True,True,3,compatible,J2 150 ms,3,compatible,J2 150 ms,True,True,True,True
+750003,760003,J2 300 ms,True,True,3,compatible,J2 300 ms,3,compatible,J2 300 ms,True,True,True,True
+750003,760003,J2 450 ms,True,True,3,compatible,J2 450 ms,3,compatible,J2 450 ms,True,True,True,True
+750003,760003,J2 600 ms,True,False,3,compatible,J2 600 ms,3,compatible,J2 600 ms,True,True,False,True
+750003,760003,J4 150 ms,True,True,4,compatible,J4 150 ms,4,compatible,J4 150 ms,True,True,True,True
+750003,760003,J4 300 ms,True,True,4,compatible,J4 300 ms,4,compatible,J4 300 ms,True,True,True,True
+750003,760003,J4 450 ms,True,True,4,compatible,J4 450 ms,4,compatible,J4 450 ms,True,True,True,True
+750003,760003,J4 600 ms,True,True,4,compatible,J4 600 ms,4,compatible,J4 600 ms,True,True,True,True
+750003,760003,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750003,760003,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750003,760003,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750003,760003,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750003,760003,clean,True,True,,clean,,,within tolerance,,,True,,
+750003,760003,off grid,True,True,3,unresolved,,3,unresolved,,,True,,
+750004,760004,J1 150 ms,True,True,3,compatible,J1 150 ms,3,compatible,J1 150 ms,True,True,True,True
+750004,760004,J1 300 ms,True,True,3,compatible,J1 300 ms,3,compatible,J1 300 ms,True,True,True,True
+750004,760004,J1 450 ms,True,False,3,compatible,J1 450 ms,3,compatible,J1 450 ms,True,True,True,True
+750004,760004,J1 600 ms,True,False,3,compatible,J1 600 ms,3,compatible,J1 600 ms,True,True,True,True
+750004,760004,J2 150 ms,True,True,3,compatible,J2 150 ms,3,compatible,J2 150 ms,True,True,True,True
+750004,760004,J2 300 ms,True,True,3,compatible,J2 300 ms,3,compatible,J2 300 ms,True,True,False,True
+750004,760004,J2 450 ms,True,True,4,compatible,J2 450 ms,4,compatible,J2 450 ms,True,True,False,True
+750004,760004,J2 600 ms,True,False,4,compatible,J2 600 ms,4,compatible,J2 600 ms,True,True,False,True
+750004,760004,J4 150 ms,True,True,7,compatible,J4 150 ms,7,compatible,J4 150 ms,True,True,True,True
+750004,760004,J4 300 ms,True,True,7,compatible,J4 300 ms,7,compatible,J4 300 ms,True,True,True,True
+750004,760004,J4 450 ms,True,True,7,compatible,J4 450 ms,7,compatible,J4 450 ms,True,True,True,True
+750004,760004,J4 600 ms,True,True,7,compatible,J4 600 ms,7,compatible,J4 600 ms,True,True,True,True
+750004,760004,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750004,760004,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750004,760004,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750004,760004,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750004,760004,clean,True,True,,clean,,,within tolerance,,,True,,
+750004,760004,off grid,True,True,3,unresolved,,3,unresolved,,,True,,
+750005,760005,J1 150 ms,True,True,3,compatible,J1 150 ms,3,compatible,J1 150 ms,True,True,True,True
+750005,760005,J1 300 ms,True,True,4,compatible,J1 300 ms,4,compatible,J1 300 ms,True,True,True,True
+750005,760005,J1 450 ms,True,True,3,compatible,J1 450 ms,3,compatible,J1 450 ms,True,True,True,True
+750005,760005,J1 600 ms,True,True,3,compatible,J1 600 ms,3,compatible,J1 600 ms,True,True,True,True
+750005,760005,J2 150 ms,True,True,4,compatible,J2 150 ms,4,compatible,J2 150 ms,True,True,True,True
+750005,760005,J2 300 ms,True,False,4,compatible,J2 300 ms,4,compatible,J2 300 ms,True,True,True,True
+750005,760005,J2 450 ms,True,False,4,compatible,J2 450 ms,4,compatible,J2 450 ms,True,True,True,True
+750005,760005,J2 600 ms,True,False,4,compatible,J2 600 ms,4,compatible,J2 600 ms,True,True,False,True
+750005,760005,J4 150 ms,True,True,4,compatible,J4 150 ms,4,compatible,J4 150 ms,True,True,True,True
+750005,760005,J4 300 ms,True,True,4,compatible,J4 300 ms,4,compatible,J4 300 ms,True,True,True,True
+750005,760005,J4 450 ms,True,True,4,compatible,J4 450 ms,4,compatible,J4 450 ms,True,True,True,True
+750005,760005,J4 600 ms,True,True,4,compatible,J4 600 ms,4,compatible,J4 600 ms,True,True,True,True
+750005,760005,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750005,760005,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750005,760005,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750005,760005,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750005,760005,clean,True,True,,clean,,,within tolerance,,,True,,
+750005,760005,off grid,True,True,3,unresolved,,3,unresolved,,,True,,
+750006,760006,J1 150 ms,True,True,3,compatible,J1 150 ms,3,compatible,J1 150 ms,True,True,True,True
+750006,760006,J1 300 ms,True,True,3,compatible,J1 300 ms,3,compatible,J1 300 ms,True,True,True,True
+750006,760006,J1 450 ms,True,True,3,compatible,J1 450 ms,3,compatible,J1 450 ms,True,True,True,True
+750006,760006,J1 600 ms,True,True,3,compatible,J1 600 ms,3,compatible,J1 600 ms,True,True,True,True
+750006,760006,J2 150 ms,True,True,3,compatible,J2 150 ms,3,compatible,J2 150 ms,True,True,True,True
+750006,760006,J2 300 ms,True,True,3,compatible,J2 300 ms,3,compatible,J2 300 ms,True,True,True,True
+750006,760006,J2 450 ms,True,False,3,compatible,J2 450 ms,3,compatible,J2 450 ms,True,True,True,True
+750006,760006,J2 600 ms,True,False,3,compatible,J2 600 ms,3,compatible,J2 600 ms,True,True,False,True
+750006,760006,J4 150 ms,True,True,6,compatible,J4 150 ms,6,compatible,J4 150 ms,True,True,True,True
+750006,760006,J4 300 ms,True,True,6,compatible,J4 300 ms,6,compatible,J4 300 ms,True,True,True,True
+750006,760006,J4 450 ms,True,True,6,compatible,J4 450 ms,6,compatible,J4 450 ms,True,True,True,True
+750006,760006,J4 600 ms,True,True,6,compatible,J4 600 ms,6,compatible,J4 600 ms,True,True,True,True
+750006,760006,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750006,760006,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750006,760006,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750006,760006,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750006,760006,clean,True,True,,clean,,,within tolerance,,,True,,
+750006,760006,off grid,True,True,3,unresolved,,3,unresolved,,,True,,
+750007,760007,J1 150 ms,True,True,4,compatible,J1 150 ms,4,compatible,J1 150 ms,True,True,True,True
+750007,760007,J1 300 ms,True,True,4,compatible,J1 300 ms,4,compatible,J1 300 ms,True,True,True,True
+750007,760007,J1 450 ms,True,True,4,compatible,J1 450 ms,4,compatible,J1 450 ms,True,True,True,True
+750007,760007,J1 600 ms,True,True,4,compatible,J1 600 ms,4,compatible,J1 600 ms,True,True,True,True
+750007,760007,J2 150 ms,True,True,3,compatible,J2 150 ms,3,compatible,J2 150 ms,True,True,True,True
+750007,760007,J2 300 ms,True,True,3,compatible,J2 300 ms,3,compatible,J2 300 ms,True,True,False,True
+750007,760007,J2 450 ms,True,True,3,compatible,J2 450 ms,3,compatible,J2 450 ms,True,True,False,True
+750007,760007,J2 600 ms,True,False,3,compatible,J2 600 ms,3,compatible,J2 600 ms,True,True,False,True
+750007,760007,J4 150 ms,True,True,4,compatible,J4 150 ms,4,compatible,J4 150 ms,True,True,True,True
+750007,760007,J4 300 ms,True,True,4,compatible,J4 300 ms,4,compatible,J4 300 ms,True,True,True,True
+750007,760007,J4 450 ms,True,True,4,compatible,J4 450 ms,4,compatible,J4 450 ms,True,True,True,True
+750007,760007,J4 600 ms,True,True,4,compatible,J4 600 ms,4,compatible,J4 600 ms,True,True,True,True
+750007,760007,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750007,760007,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750007,760007,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750007,760007,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750007,760007,clean,True,True,,clean,,,within tolerance,,,True,,
+750007,760007,off grid,True,True,4,unresolved,,4,unresolved,,,True,,
+750008,760008,J1 150 ms,True,True,4,compatible,J1 150 ms,4,compatible,J1 150 ms,True,True,True,True
+750008,760008,J1 300 ms,True,True,4,compatible,J1 300 ms,4,compatible,J1 300 ms,True,True,True,True
+750008,760008,J1 450 ms,True,True,3,compatible,J1 450 ms,3,compatible,J1 450 ms,True,True,True,True
+750008,760008,J1 600 ms,True,True,4,compatible,J1 600 ms,4,compatible,J1 600 ms,True,True,True,True
+750008,760008,J2 150 ms,True,True,3,compatible,J2 150 ms,3,compatible,J2 150 ms,True,True,True,True
+750008,760008,J2 300 ms,True,False,3,compatible,J2 300 ms,3,compatible,J2 300 ms,True,True,True,True
+750008,760008,J2 450 ms,True,False,3,compatible,J2 450 ms,3,compatible,J2 450 ms,True,True,True,True
+750008,760008,J2 600 ms,True,False,3,compatible,J2 600 ms,3,compatible,J2 600 ms,True,True,False,True
+750008,760008,J4 150 ms,True,True,5,compatible,J4 150 ms,5,compatible,J4 150 ms,True,True,True,True
+750008,760008,J4 300 ms,True,True,5,compatible,J4 300 ms,5,compatible,J4 300 ms,True,True,True,True
+750008,760008,J4 450 ms,True,True,5,compatible,J4 450 ms,5,compatible,J4 450 ms,True,True,True,True
+750008,760008,J4 600 ms,True,True,5,compatible,J4 600 ms,5,compatible,J4 600 ms,True,True,True,True
+750008,760008,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750008,760008,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750008,760008,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750008,760008,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750008,760008,clean,True,True,,clean,,,within tolerance,,,True,,
+750008,760008,off grid,True,True,4,unresolved,,4,unresolved,,,True,,
+750009,760009,J1 150 ms,True,True,3,compatible,J1 150 ms,3,compatible,J1 150 ms,True,True,True,True
+750009,760009,J1 300 ms,True,True,3,compatible,J1 300 ms,3,compatible,J1 300 ms,True,True,True,True
+750009,760009,J1 450 ms,True,True,3,compatible,J1 450 ms,3,compatible,J1 450 ms,True,True,True,True
+750009,760009,J1 600 ms,True,True,3,compatible,J1 600 ms,3,compatible,J1 600 ms,True,True,True,True
+750009,760009,J2 150 ms,True,True,3,compatible,J2 150 ms,3,compatible,J2 150 ms,True,True,True,True
+750009,760009,J2 300 ms,True,True,3,compatible,J2 300 ms,3,compatible,J2 300 ms,True,True,True,True
+750009,760009,J2 450 ms,True,True,3,compatible,J2 450 ms,3,compatible,J2 450 ms,True,True,True,True
+750009,760009,J2 600 ms,True,False,3,compatible,J2 600 ms,3,compatible,J2 600 ms,True,True,False,True
+750009,760009,J4 150 ms,True,True,5,compatible,J4 150 ms,5,compatible,J4 150 ms,True,True,True,True
+750009,760009,J4 300 ms,True,True,5,compatible,J4 300 ms,5,compatible,J4 300 ms,True,True,True,True
+750009,760009,J4 450 ms,True,True,5,compatible,J4 450 ms,5,compatible,J4 450 ms,True,True,True,True
+750009,760009,J4 600 ms,True,True,5,compatible,J4 600 ms,5,compatible,J4 600 ms,True,True,True,True
+750009,760009,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750009,760009,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750009,760009,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750009,760009,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750009,760009,clean,True,True,,clean,,,within tolerance,,,True,,
+750009,760009,off grid,True,True,3,unresolved,,3,unresolved,,,True,,
+750010,760010,J1 150 ms,True,True,3,compatible,J1 150 ms,3,compatible,J1 150 ms,True,True,True,True
+750010,760010,J1 300 ms,True,True,3,compatible,J1 300 ms,3,compatible,J1 300 ms,True,True,True,True
+750010,760010,J1 450 ms,True,False,3,compatible,J1 450 ms,3,compatible,J1 450 ms,True,True,True,True
+750010,760010,J1 600 ms,True,False,3,compatible,J1 600 ms,3,compatible,J1 600 ms,True,True,True,True
+750010,760010,J2 150 ms,True,True,3,compatible,J2 150 ms,3,compatible,J2 150 ms,True,True,True,True
+750010,760010,J2 300 ms,True,True,3,compatible,J2 300 ms,3,compatible,J2 300 ms,True,True,False,True
+750010,760010,J2 450 ms,True,True,3,compatible,J2 450 ms,3,compatible,J2 450 ms,True,True,False,True
+750010,760010,J2 600 ms,True,False,3,compatible,J2 600 ms,3,compatible,J2 600 ms,True,True,False,True
+750010,760010,J4 150 ms,True,True,5,compatible,J4 150 ms,5,compatible,J4 150 ms,True,True,True,True
+750010,760010,J4 300 ms,True,True,5,compatible,J4 300 ms,5,compatible,J4 300 ms,True,True,True,True
+750010,760010,J4 450 ms,True,True,4,compatible,J4 450 ms,4,compatible,J4 450 ms,True,True,True,True
+750010,760010,J4 600 ms,True,True,5,compatible,J4 600 ms,5,compatible,J4 600 ms,True,True,True,True
+750010,760010,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750010,760010,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750010,760010,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750010,760010,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750010,760010,clean,True,True,,clean,,,within tolerance,,,True,,
+750010,760010,off grid,True,True,3,unresolved,,3,unresolved,,,True,,
+750011,760011,J1 150 ms,True,True,3,compatible,J1 150 ms,3,compatible,J1 150 ms,True,True,True,True
+750011,760011,J1 300 ms,True,True,3,compatible,J1 300 ms,3,compatible,J1 300 ms,True,True,True,True
+750011,760011,J1 450 ms,True,True,3,compatible,J1 450 ms,3,compatible,J1 450 ms,True,True,False,True
+750011,760011,J1 600 ms,True,True,3,compatible,J1 600 ms,3,compatible,J1 600 ms,True,True,True,True
+750011,760011,J2 150 ms,True,True,4,compatible,J2 150 ms,4,compatible,J2 150 ms,True,True,True,True
+750011,760011,J2 300 ms,True,False,4,compatible,J2 300 ms,4,compatible,J2 300 ms,True,True,True,True
+750011,760011,J2 450 ms,True,False,4,compatible,J2 450 ms,4,compatible,J2 450 ms,True,True,True,True
+750011,760011,J2 600 ms,True,False,4,compatible,J2 600 ms,4,compatible,J2 600 ms,True,True,True,True
+750011,760011,J4 150 ms,True,True,4,compatible,J4 150 ms,4,compatible,J4 150 ms,True,True,True,True
+750011,760011,J4 300 ms,True,True,4,compatible,J4 300 ms,4,compatible,J4 300 ms,True,True,True,True
+750011,760011,J4 450 ms,True,True,4,compatible,J4 450 ms,4,compatible,J4 450 ms,True,True,True,True
+750011,760011,J4 600 ms,True,True,4,compatible,J4 600 ms,4,compatible,J4 600 ms,True,True,True,True
+750011,760011,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750011,760011,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750011,760011,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750011,760011,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750011,760011,clean,True,True,,clean,,,within tolerance,,,True,,
+750011,760011,off grid,True,True,3,unresolved,,3,unresolved,,,True,,
+750012,760012,J1 150 ms,True,True,4,compatible,J1 150 ms,4,compatible,J1 150 ms,True,True,True,True
+750012,760012,J1 300 ms,True,True,4,compatible,J1 300 ms,4,compatible,J1 300 ms,True,True,True,True
+750012,760012,J1 450 ms,True,True,4,compatible,J1 450 ms,4,compatible,J1 450 ms,True,True,True,True
+750012,760012,J1 600 ms,True,True,4,compatible,J1 600 ms,4,compatible,J1 600 ms,True,True,True,True
+750012,760012,J2 150 ms,True,True,4,compatible,J2 150 ms,4,compatible,J2 150 ms,True,True,True,True
+750012,760012,J2 300 ms,True,True,4,compatible,J2 300 ms,4,compatible,J2 300 ms,True,True,True,True
+750012,760012,J2 450 ms,True,False,4,compatible,J2 450 ms,4,compatible,J2 450 ms,True,True,True,True
+750012,760012,J2 600 ms,True,False,4,compatible,J2 600 ms,4,compatible,J2 600 ms,True,True,False,True
+750012,760012,J4 150 ms,True,True,5,compatible,J4 150 ms,5,compatible,J4 150 ms,True,True,True,True
+750012,760012,J4 300 ms,True,True,4,compatible,J4 300 ms,4,compatible,J4 300 ms,True,True,True,True
+750012,760012,J4 450 ms,True,True,4,compatible,J4 450 ms,4,compatible,J4 450 ms,True,True,True,True
+750012,760012,J4 600 ms,True,True,4,compatible,J4 600 ms,4,compatible,J4 600 ms,True,True,True,True
+750012,760012,Jaws 150 ms,True,True,42,compatible,Jaws 150 ms,42,compatible,Jaws 150 ms,True,True,True,True
+750012,760012,Jaws 300 ms,True,True,42,compatible,Jaws 300 ms,42,compatible,Jaws 300 ms,True,True,True,True
+750012,760012,Jaws 450 ms,True,True,42,compatible,Jaws 450 ms,42,compatible,Jaws 450 ms,True,True,True,True
+750012,760012,Jaws 600 ms,True,True,42,compatible,Jaws 600 ms,42,compatible,Jaws 600 ms,True,True,True,True
+750012,760012,clean,True,True,,clean,,,within tolerance,,,True,,
+750012,760012,off grid,True,True,4,unresolved,,4,unresolved,,,True,,

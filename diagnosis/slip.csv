@@ -1,0 +1,97 @@
+seed,friction,nominal,original,status,estimate,compatible_values,firm,verification_seed,before,after
+770001,0.1,True,False,ambiguous,,0.1 0.15 0.2,True,780001,False,True
+770001,0.15,True,False,ambiguous,,0.15 0.1 0.2,True,780001,False,True
+770001,0.2,True,False,ambiguous,,0.2 0.15 0.1,True,780001,False,True
+770001,0.25,True,True,clean,,,,780001,,
+770001,0.3,True,True,clean,,,,780001,,
+770001,0.4,True,True,clean,,,,780001,,
+770001,0.5,True,True,clean,,,,780001,,
+770001,0.65,True,True,clean,,,,780001,,
+770002,0.1,True,False,compatible,0.1,0.1,True,780002,False,True
+770002,0.15,True,False,ambiguous,,0.15 0.2,True,780002,False,True
+770002,0.2,True,False,ambiguous,,0.2 0.15,True,780002,False,True
+770002,0.25,True,True,clean,,,,780002,,
+770002,0.3,True,True,clean,,,,780002,,
+770002,0.4,True,True,clean,,,,780002,,
+770002,0.5,True,True,clean,,,,780002,,
+770002,0.65,True,True,clean,,,,780002,,
+770003,0.1,True,False,ambiguous,,0.1 0.15 0.2,True,780003,False,True
+770003,0.15,True,False,ambiguous,,0.15 0.1 0.2,True,780003,False,True
+770003,0.2,True,False,ambiguous,,0.2 0.15 0.1,True,780003,False,True
+770003,0.25,True,True,ambiguous,,0.25 0.3 0.5,,780003,,
+770003,0.3,True,True,ambiguous,,0.3 0.25 0.5,,780003,,
+770003,0.4,True,True,clean,,,,780003,,
+770003,0.5,True,True,clean,,,,780003,,
+770003,0.65,True,True,clean,,,,780003,,
+770004,0.1,True,False,ambiguous,,0.1 0.2 0.15,True,780004,False,True
+770004,0.15,True,False,ambiguous,,0.15 0.2 0.1,True,780004,False,True
+770004,0.2,True,False,ambiguous,,0.2 0.15 0.1,True,780004,False,True
+770004,0.25,True,True,clean,,,,780004,,
+770004,0.3,True,True,clean,,,,780004,,
+770004,0.4,True,True,clean,,,,780004,,
+770004,0.5,True,True,clean,,,,780004,,
+770004,0.65,True,True,clean,,,,780004,,
+770005,0.1,True,False,ambiguous,,0.1 0.15,True,780005,False,True
+770005,0.15,True,False,ambiguous,,0.15 0.1 0.2,True,780005,False,True
+770005,0.2,True,False,compatible,0.2,0.2,True,780005,False,True
+770005,0.25,True,True,clean,,,,780005,,
+770005,0.3,True,True,clean,,,,780005,,
+770005,0.4,True,True,clean,,,,780005,,
+770005,0.5,True,True,clean,,,,780005,,
+770005,0.65,True,True,clean,,,,780005,,
+770006,0.1,True,False,ambiguous,,0.1 0.15 0.2,True,780006,False,True
+770006,0.15,True,False,ambiguous,,0.15 0.1 0.2,True,780006,False,True
+770006,0.2,True,False,ambiguous,,0.2 0.15 0.1,True,780006,False,True
+770006,0.25,True,True,clean,,,,780006,,
+770006,0.3,True,True,clean,,,,780006,,
+770006,0.4,True,True,clean,,,,780006,,
+770006,0.5,True,True,clean,,,,780006,,
+770006,0.65,True,True,clean,,,,780006,,
+770007,0.1,True,False,ambiguous,,0.1 0.15,True,780007,False,True
+770007,0.15,True,False,ambiguous,,0.15 0.1 0.2,True,780007,False,True
+770007,0.2,True,False,ambiguous,,0.2 0.15,True,780007,False,True
+770007,0.25,True,True,clean,,,,780007,,
+770007,0.3,True,True,clean,,,,780007,,
+770007,0.4,True,True,clean,,,,780007,,
+770007,0.5,True,True,clean,,,,780007,,
+770007,0.65,True,True,clean,,,,780007,,
+770008,0.1,True,False,ambiguous,,0.1 0.2 0.15,True,780008,False,True
+770008,0.15,True,False,ambiguous,,0.15 0.1 0.2,True,780008,False,True
+770008,0.2,True,False,ambiguous,,0.2 0.1 0.15,True,780008,False,True
+770008,0.25,True,True,clean,,,,780008,,
+770008,0.3,True,True,clean,,,,780008,,
+770008,0.4,True,True,clean,,,,780008,,
+770008,0.5,True,True,clean,,,,780008,,
+770008,0.65,True,True,clean,,,,780008,,
+770009,0.1,True,False,ambiguous,,0.1 0.15,True,780009,False,True
+770009,0.15,True,False,ambiguous,,0.15 0.2 0.1,True,780009,False,True
+770009,0.2,True,False,ambiguous,,0.2 0.15,True,780009,False,True
+770009,0.25,True,True,clean,,,,780009,,
+770009,0.3,True,True,clean,,,,780009,,
+770009,0.4,True,True,clean,,,,780009,,
+770009,0.5,True,True,clean,,,,780009,,
+770009,0.65,True,True,clean,,,,780009,,
+770010,0.1,True,False,ambiguous,,0.1 0.2 0.15,True,780010,False,True
+770010,0.15,True,False,ambiguous,,0.15 0.1,True,780010,False,True
+770010,0.2,True,False,ambiguous,,0.2 0.1,True,780010,False,True
+770010,0.25,True,True,clean,,,,780010,,
+770010,0.3,True,True,clean,,,,780010,,
+770010,0.4,True,True,clean,,,,780010,,
+770010,0.5,True,True,clean,,,,780010,,
+770010,0.65,True,True,clean,,,,780010,,
+770011,0.1,True,False,ambiguous,,0.1 0.15,True,780011,False,True
+770011,0.15,True,False,ambiguous,,0.15 0.2 0.1,True,780011,False,True
+770011,0.2,True,False,ambiguous,,0.2 0.15,True,780011,False,True
+770011,0.25,True,True,clean,,,,780011,,
+770011,0.3,True,True,clean,,,,780011,,
+770011,0.4,True,True,clean,,,,780011,,
+770011,0.5,True,True,clean,,,,780011,,
+770011,0.65,True,True,clean,,,,780011,,
+770012,0.1,True,False,ambiguous,,0.1 0.15 0.2,True,780012,False,True
+770012,0.15,True,False,ambiguous,,0.15 0.1,True,780012,False,True
+770012,0.2,True,False,compatible,0.2,0.2,True,780012,False,True
+770012,0.25,True,True,clean,,,,780012,,
+770012,0.3,True,True,ambiguous,,0.3 0.25 0.5 0.4,,780012,,
+770012,0.4,True,True,clean,,,,780012,,
+770012,0.5,True,True,clean,,,,780012,,
+770012,0.65,True,True,clean,,,,780012,,
