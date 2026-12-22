@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kinetic RL · Six seconds to park</title>
+  <meta name="description" content="Change the route, run Kinetic’s learned rover in your browser and compare it with two scripted controllers.">
+  <link rel="icon" href="../kinetic.png">
+  <link rel="stylesheet" href="drive.css">
+  <script type="module" src="drive.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html"><img src="../kinetic.png" width="36" height="36" alt="">kinetic <small>RL</small></a>
+  <nav><a href="https://huggingface.co/rizamohamed/kinetic-rl" target="_blank" rel="noopener">Model ↗</a>
+  <a href="https://github.com/rizamohamedt/kinetic" target="_blank" rel="noopener">☆ GitHub</a></nav>
+</header>
+<main>
+  <h1>Six seconds to park</h1>
+  <p>Pass both markers, clear the column and stop at the green dock. Change the course and see which controller gets there first.</p>
+  <form id="setup">
+    <fieldset>
+      <label>Route
+        <select id="route"><option value="hairpin">Hairpin</option><option value="cross_lane">Cross lane</option><option value="backwards">Facing away</option><option value="standard">Standard</option></select>
+      </label>
+      <label>Start angle <output id="angle" for="yaw">0°</output><input id="yaw" type="range" min="-180" max="180" step="5" value="0"></label>
+      <label>Dock offset <output id="shift" for="dock">0 cm</output><input id="dock" type="range" min="-20" max="20" value="0"></label>
+      <button id="run" type="submit">Run simulation</button>
+    </fieldset>
+  </form>
+  <div class="meta"><span id="state" role="status">Run loads the trained policy from Hugging Face and starts MuJoCo locally.</span><button id="reset">Reset</button></div>
+  <div class="lanes">
+    <article>
+      <div class="head"><h2>Learned</h2><output id="left-result"></output></div>
+      <canvas id="left" width="960" height="706" aria-label="Learned rover path"></canvas>
+      <div class="metrics" id="left-stats"></div>
+    </article>
+    <article>
+      <div class="head"><select id="compare" aria-label="Scripted controller"><option value="stock">Original</option><option value="tuned">Tuned</option></select><output id="right-result"></output></div>
+      <canvas id="right" width="960" height="706" aria-label="Scripted rover path"></canvas>
+      <div class="metrics" id="right-stats"></div>
+    </article>
+  </div>
+  <div class="time">
+    <button id="play" disabled>Play</button>
+    <input id="frame" type="range" min="0" max="120" step="1" value="0" aria-label="Simulation time" disabled>
+    <output id="clock" for="frame">0.00 / 6.00 s</output>
+  </div>
+  <div class="bottom">
+    <strong id="seed"></strong>
+    <button id="save" disabled>Save paths ↓</button>
+  </div>
+  <details><summary>How does a run pass?</summary>
+    <p>Both markers must come within 9 cm of the rover center, in order. The rover must keep 3 cm clearance using a 20.5 cm radius, trigger the brake within 1.5 cm of the dock, finish within 4 cm and stay below 3 cm/s for the final six samples.</p>
+    <p>All three controllers use the same simulated state, waypoints and braking rule. The learned policy maps heading error, distance and velocity to wheel speeds 20 times per second. MuJoCo integrates physics at 500 Hz. Switch the right lane to Tuned to compare with the strongest script.</p>
+    <p>Changing either slider makes a custom trial outside the reported benchmark. The camera shows a top view of the simulated paths. Everything runs in the browser.</p>
+  </details>
+  <footer><a href="https://rizamohamed.com/kinetic/#rl" target="_blank" rel="noopener">All 300 routes ↗</a><a href="https://huggingface.co/rizamohamed/kinetic-rl" target="_blank" rel="noopener">Get the policies ↗</a><a href="../index.html">Panda Studio</a></footer>
+</main>
+</body>
+</html>

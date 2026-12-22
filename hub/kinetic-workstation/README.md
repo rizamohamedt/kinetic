@@ -1,40 +1,44 @@
 ---
 language: en
 license: mit
+pipeline_tag: image-to-video
 tags:
-- robotics
-- image-to-video
-- view-synthesis
-- cpu
-- geometry
+- novel-view-synthesis
 - egocentric
+- first-person-vision
+- camera-pose
+- robotics
+- cpu
 ---
 
-<p align="center">
-  <a href="https://rizamohamed.com/kinetic/"><img src="../../web/kinetic.png" width="94" alt="Kinetic"></a>
-</p>
-<h1 align="center">kinetic workstation</h1>
-<p align="center">Predict how a desk looks as a head-mounted camera moves.</p>
-<p align="center">
-  <a href="https://rizamohamed.com/kinetic/">website</a> ·
-  <a href="https://huggingface.co/spaces/rizamohamed/kinetic">studio</a> ·
-  <a href="https://rizamohamed.com/kinetic/docs/">docs</a> ·
-  <a href="https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6">models</a> ·
-  <a href="https://github.com/rizamohamedt/kinetic-research">github</a>
-</p>
+# Kinetic Workstation
 
-The [renderer](../../benchmark/pilots/emg_v2/workstation.py) projects pixels onto horizontal surfaces around 50 cm below the initial camera. A raised foreground layer approximates hands and objects near the lower center of the view. It runs on a CPU with no learned weights or depth sensor.
+Preview how a work surface moves through a head-mounted camera’s field of view using one image and gravity-aligned poses. Across 30 EMG-1 clips, Workstation reached **17.750 dB mean frame PSNR** against 17.123 dB for five depth planes. Six clips informed the design.
 
-## Run locally
+![A downward-facing camera moves across a synthetic tabletop with an orange disc](./demo.gif)
 
-The [Files tab](https://huggingface.co/rizamohamed/kinetic-workstation/tree/main) includes the predictor source, [demo script](run.py) and [dependencies](requirements.txt).
+The synthetic desk demo uses the camera’s orientation to place the work surface. It needs no depth sensor.
 
-Use Python 3.12 in the downloaded folder. The demo creates a grid and a moving camera.
+[Source and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/pilots/emg_v2) · [Kinetic collection](https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6) · [Kinetic Studio](https://huggingface.co/spaces/rizamohamed/kinetic)
+
+## Run on CPU
+
+Use Python 3.12 in a fresh virtual environment. The demo runs offline once the files and dependencies are installed.
 
 ```sh
+python -m pip install -U huggingface_hub
+hf download rizamohamed/kinetic-workstation --exclude "*.zip" --exclude "*.gif" --local-dir kinetic-workstation
+cd kinetic-workstation
 python -m pip install -r requirements.txt
 python run.py --demo --output sweep.npy
+python -c "import cv2, numpy as np; cv2.imwrite('strip.png', np.hstack(np.load('sweep.npy')[::20])[:, :, ::-1])"
 ```
+
+Open `strip.png` to compare five frames. The full sequence is in `sweep.npy`.
+
+## Supply a camera path
+
+The [renderer](../../benchmark/pilots/emg_v2/workstation.py) projects pixels onto horizontal surfaces around 50 cm below the initial camera. A raised foreground layer approximates hands and objects near the lower center of the view. It runs on a CPU with no learned weights or depth sensor.
 
 For your own sequence, run `python run.py --input clip.npz --output predicted.npy`. The NumPy archive takes four arrays.
 

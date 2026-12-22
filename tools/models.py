@@ -30,7 +30,7 @@ def check_card(content, folder):
 
 def build(name):
     recipe = ROOT / "hub" / name
-    sources = [recipe / rel for rel in ("README.md", "config.json", "run.py", "requirements.txt")]
+    sources = [recipe / rel for rel in ("README.md", "config.json", "run.py", "requirements.txt", "demo.gif")]
     sources += [ROOT / "LICENSE", ROOT / "web" / "kinetic.png"]
     sources += [ROOT / line.strip() for line in (recipe / "files.txt").read_text().splitlines()
                 if line.strip() and not line.startswith("#")]
@@ -43,7 +43,7 @@ def build(name):
         folder.mkdir()
         for src in sources:
             assert src.resolve().is_relative_to(ROOT) and (src.name == "LICENSE" or src.suffix in {
-                ".cpp", ".py", ".h", ".md", ".json", ".csv", ".txt", ".png"})
+                ".cpp", ".py", ".h", ".md", ".json", ".csv", ".txt", ".png", ".gif"})
             shutil.copyfile(src, folder / src.name)
         card = folder / "README.md"
         content = card.read_text().replace('src="../../web/kinetic.png"', 'src="kinetic.png"')

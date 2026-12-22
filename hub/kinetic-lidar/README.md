@@ -1,43 +1,45 @@
 ---
 language: en
 license: mit
+pipeline_tag: image-to-video
 tags:
-- robotics
-- image-to-video
-- view-synthesis
-- cpu
-- geometry
+- novel-view-synthesis
 - rgbd
 - lidar
-datasets:
-- CaryxAI/everyday-manipulation-3d-raw
+- point-cloud
+- camera-pose
+- robotics
+- cpu
 ---
 
-<p align="center">
-  <a href="https://rizamohamed.com/kinetic/"><img src="../../web/kinetic.png" width="94" alt="Kinetic"></a>
-</p>
-<h1 align="center">kinetic lidar</h1>
-<p align="center">Project a phone photo and its depth map into new camera views.</p>
-<p align="center">
-  <a href="https://rizamohamed.com/kinetic/">website</a> ·
-  <a href="https://huggingface.co/spaces/rizamohamed/kinetic">studio</a> ·
-  <a href="https://rizamohamed.com/kinetic/docs/">docs</a> ·
-  <a href="https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6">models</a> ·
-  <a href="https://github.com/rizamohamedt/kinetic-research">github</a>
-</p>
+# Kinetic LiDAR
 
-The [CPU renderer](../../benchmark/pilots/phone/project.py) reconstructs a point cloud from the first frame. Each point contributes color to four nearby pixels in each target image. Closer points carry more weight. A soft coverage mask fills gaps with colors from the original image. There are no learned weights.
+Reproject a phone photo along a recorded camera path using its aligned depth map. On 800 future frames from ten iPhone sessions, measured depth reached **17.059 dB pooled PSNR**, just 0.174 dB above a fixed plane. Both approaches used the recorded poses.
 
-## Run locally
+![On a synthetic checkerboard, a nearby orange disc shifts farther than the background](./demo.gif)
 
-The [Files tab](https://huggingface.co/rizamohamed/kinetic-lidar/tree/main) includes the predictor source, [demo script](run.py) and [dependencies](requirements.txt).
+The demo moves the camera sideways. The orange disc is 42 cm from the camera and the grid is 85 cm away.
 
-Use Python 3.12 in the downloaded folder. The demo moves a camera past a raised tile on a grid. The tile shifts farther than the background because it is closer to the lens.
+[Source and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/pilots/phone) · [Kinetic collection](https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6) · [Kinetic Studio](https://huggingface.co/spaces/rizamohamed/kinetic)
+
+## Run on CPU
+
+Use Python 3.12 in a fresh virtual environment. The demo runs offline once the files and dependencies are installed.
 
 ```sh
+python -m pip install -U huggingface_hub
+hf download rizamohamed/kinetic-lidar --exclude "*.zip" --exclude "*.gif" --local-dir kinetic-lidar
+cd kinetic-lidar
 python -m pip install -r requirements.txt
 python run.py --demo --output sweep.npy
+python -c "import cv2, numpy as np; cv2.imwrite('strip.png', np.hstack(np.load('sweep.npy')[::20])[:, :, ::-1])"
 ```
+
+Open `strip.png` to compare five frames. The full sequence is in `sweep.npy`.
+
+## Supply a camera path
+
+The [CPU renderer](../../benchmark/pilots/phone/project.py) reconstructs a point cloud from the first frame. Each point contributes color to four nearby pixels in each target image. Closer points carry more weight. A soft coverage mask fills gaps with colors from the original image. There are no learned weights.
 
 For your own sequence, run `python run.py --input clip.npz --output predicted.npy`. The NumPy archive takes five arrays.
 

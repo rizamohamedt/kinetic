@@ -15,20 +15,51 @@ ROOT = Path(__file__).resolve().parents[1]
 TASKS = {**rover.TEST, **grip.TESTS}
 
 
-def run(task, seed, trace=None):
+def load_config(path):
+    """Validate both vectors from a downloaded Kinetic policy bundle."""
+    config = json.loads(Path(path).read_text())
+    if config.get("name") != "kinetic-rl" or config.get("control_hz") != 20:
+        raise ValueError("Expected a 20 Hz Kinetic RL configuration")
+    for key, size in (("rover", 8), ("gripper", 4)):
+        row = config.get(key)
+        if not isinstance(row, dict) or type(row.get("seed")) is not int:
+            raise ValueError(f"Missing {key} policy seed")
+        w = np.asarray(row.get("weights"))
+        if (
+            w.shape != (size,)
+            or w.dtype.kind not in "fiu"
+            or not np.all(np.isfinite(w))
+        ):
+            raise ValueError(f"Expected {size} finite {key} coefficients")
+    return config
+
+
+def run(task, seed, trace=None, config=None):
+    if config is None and (ROOT / "config.json").is_file():
+        config = ROOT / "config.json"
+    bundle = load_config(config) if config is not None else None
     if task in rover.TEST:
-        policies, label = benchmark.load(benchmark.HERE / "results")
+        if bundle:
+            label = "ars" + str(bundle["rover"]["seed"])
+            weights = bundle["rover"]["weights"]
+        else:
+            policies, label = benchmark.load(benchmark.HERE / "results")
+            weights = policies[label]
         model, meta = rover.scene(seed, task)
-        data = rover.rollout(model, meta, policies[label])
+        data = rover.rollout(model, meta, weights)
         result = mobile.evaluate(data)
         arrays = {
             key: data[key]
             for key in ("achieved", "target", "action", "speed", "phase", "clearance")
         }
     else:
-        checkpoint = json.loads(
-            (ROOT / "control_lab/grip_rl/results/policy.json").read_text()
-        )["selected"]
+        checkpoint = (
+            bundle["gripper"]
+            if bundle
+            else json.loads(
+                (ROOT / "control_lab/grip_rl/results/policy.json").read_text()
+            )["selected"]
+        )
         label = "grip" + str(checkpoint["seed"])
         env = grip.setup(task, seed, "rl")
         result, trajectory, arrays = grip.rollout(
@@ -48,6 +79,15 @@ if __name__ == "__main__":
         "--seed", type=int, help="Defaults to the first evaluation seed for this task."
     )
     parser.add_argument("--trace", type=Path, help="Write a new 20 Hz NPZ recording.")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        help="Load both policies from a local Kinetic RL config.json.",
+    )
     args = parser.parse_args()
     seed = TASKS[args.task] if args.seed is None else args.seed
-    print(json.dumps(run(args.task, seed, args.trace), indent=2, allow_nan=False))
+    print(
+        json.dumps(
+            run(args.task, seed, args.trace, args.config), indent=2, allow_nan=False
+        )
+    )

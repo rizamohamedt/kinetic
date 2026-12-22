@@ -448,14 +448,16 @@ configs:
   <a href="https://rizamohamed.com/kinetic/"><img src="kinetic.png" width="94" alt="Kinetic"></a>
 </p>
 <h1 align="center">kinetic episodes</h1>
-<p align="center">Inspect twelve simulated runs across four robots.</p>
+<p align="center">Compare a successful grasp with a failed one, sample by sample.</p>
 <p align="center">
   <a href="https://rizamohamed.com/kinetic/">website</a> ·
   <a href="https://huggingface.co/spaces/rizamohamed/kinetic">studio</a> ·
   <a href="https://rizamohamed.com/kinetic/docs/">docs</a> ·
   <a href="https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6">models</a> ·
-  <a href="https://github.com/rizamohamedt/kinetic-research">github</a>
+  <a href="https://github.com/rizamohamedt/kinetic">github</a>
 </p>
+
+[**Read two episodes**](#read-the-matched-pair) · [Replay the grasp](https://rizamohamed.com/kinetic/) · [Run the trained gripper](https://huggingface.co/rizamohamed/kinetic-rl)
 
 The first two recordings start from the same physical state and use identical arm commands. In episode 00 the Panda lifts the red mug {1000 * success["max_lift"]:.0f} mm. In episode 01 the gripper holds each jaw target 39 mm from the centerline, leaving a 78 mm opening. The fingers register no contact and the mug stays {1000 * negative["goal_error"]:.0f} mm from the bowl center.
 
@@ -475,9 +477,10 @@ The Hub preview indexes [one CSV row per episode](summary.csv) in the `examples`
 
 ## Read the matched pair
 
-With Python 3.12 and the Hugging Face CLI, download the two files and their index. All other episodes can be read independently.
+With Python 3.12, download just two HDF5 files, the loader and the index. All other episodes can be read independently.
 
 ```sh
+python -m pip install -U huggingface_hub
 hf download rizamohamed/kinetic-episodes \\
   load.py summary.csv data/00-panda-standard-0.h5 data/01-panda-open-0.h5 \\
   --repo-type dataset --local-dir episodes

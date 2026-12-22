@@ -2,7 +2,7 @@
   <a href="https://rizamohamed.com/kinetic/"><img src="../web/kinetic.png" width="94" alt="Kinetic"></a>
 </p>
 <h1 align="center">kinetic models</h1>
-<p align="center">Run five geometric predictors on a CPU.</p>
+<p align="center">Run two learned policies and five geometric predictors on a CPU.</p>
 <p align="center">
   <a href="https://rizamohamed.com/kinetic/">website</a> ·
   <a href="https://huggingface.co/spaces/rizamohamed/kinetic">studio</a> ·
@@ -10,6 +10,10 @@
   <a href="https://huggingface.co/datasets/rizamohamed/kinetic-episodes">episodes</a> ·
   <a href="https://rizamohamed.com/kinetic/docs/#models">models</a>
 </p>
+
+For reinforcement learning, [run the rover](https://rizamohamed-kinetic.static.hf.space/rl/index.html), [download the trained policies](https://huggingface.co/rizamohamed/kinetic-rl) or [open the notebook](https://colab.research.google.com/github/rizamohamedt/kinetic/blob/main/rl/try_kinetic.ipynb).
+
+## Camera predictors
 
 Each recipe selects the actual implementation used in its evaluation. The build places the files in a flat directory, then tests the folder in isolation. No checkpoint, dataset or sibling repository is required to run a demo.
 

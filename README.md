@@ -2,34 +2,39 @@
   <a href="https://rizamohamed.com/kinetic/"><img src="web/kinetic.png" width="94" alt="Kinetic"></a>
 </p>
 <h1 align="center">kinetic</h1>
-<p align="center">Simulate robot motion and predict camera views on a CPU.</p>
+<p align="center">Run robot policies in MuJoCo and predict camera views on a CPU.</p>
 <p align="center">
   <a href="https://rizamohamed.com/kinetic/">website</a> ·
   <a href="https://huggingface.co/spaces/rizamohamed/kinetic">studio</a> ·
-  <a href="https://rizamohamed.com/kinetic/#rl">RL replay</a> ·
+  <a href="https://rizamohamed-kinetic.static.hf.space/rl/index.html">live rover</a> ·
   <a href="#benchmarks">benchmarks</a> ·
   <a href="https://rizamohamed.com/kinetic/docs/">docs</a> ·
   <a href="https://rizamohamed.com/kinetic/docs/#models">models</a>
 </p>
 
 <p align="center">
-  <a href="https://rizamohamed.com/kinetic/#rl"><img src="rl/hairpin.gif" width="820" alt="Rover hairpin replay. The learned policy parks in 4.10 seconds. The original script misses the deadline."></a>
+  <a href="https://rizamohamed-kinetic.static.hf.space/rl/index.html"><img src="rl/hairpin.gif" width="820" alt="Rover hairpin replay. The learned policy parks in 4.10 seconds. The original script misses the deadline."></a>
 </p>
 
 ## Kinetic RL
 
-[**Download the 794 KB CPU bundle**](https://huggingface.co/rizamohamed/kinetic-rl/resolve/main/kinetic-rl.zip?download=true) · [**Replay in browser**](https://rizamohamed.com/kinetic/#rl) · [**All eight projects on Hugging Face**](https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6)
+[**Run the rover in your browser**](https://rizamohamed-kinetic.static.hf.space/rl/index.html) · [**Open in Colab**](https://colab.research.google.com/github/rizamohamedt/kinetic/blob/main/rl/try_kinetic.ipynb) · [**Hugging Face**](https://huggingface.co/rizamohamed/kinetic-rl) · [All models](https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6)
 
-The selected policies passed **300/300 routes** and **300/300 transfers** in simulation. Tuned feedback matched the rover’s success rate. The learned rover parked 0.21 s sooner on average with higher peak speed. The learned gripper used 20.2% less mean pad force than a load-aware rule that also passed all 300 transfers.
+Move the dock or change the starting angle. Three controllers get the same six seconds to park. In the [300 held-out routes](robots_lab/rover_rl/README.md), learned and tuned control both passed every trial. The learned rover parked 0.21 s sooner on average at a higher peak speed.
 
-[**Run on CPU**](rl/README.md) · [**Hugging Face**](https://huggingface.co/rizamohamed/kinetic-rl) · [Rover results](robots_lab/rover_rl/README.md) · [Gripper results](control_lab/grip_rl/README.md)
+The selected [gripper policy](control_lab/grip_rl/README.md) completed all 300 new transfers. It used **20.2% less mean pad force** than a load-aware rule with the same success rate. Both experiments use simulator state.
 
-To rerun this hairpin, unzip the bundle and run these commands from its root in a fresh Python 3.12 environment.
+To run the hairpin above, start in a fresh Python 3.12 environment.
 
 ```sh
+python -m pip install -U huggingface_hub
+hf download rizamohamed/kinetic-rl --exclude "*.zip" --exclude "*.gif" --exclude "*.ipynb" --local-dir kinetic-rl
+cd kinetic-rl
 python -m pip install -r rl/requirements.txt
 python -m rl.run --task hairpin --seed 820000
 ```
+
+[All eight task options](rl/README.md) · [Offline CPU bundle](https://huggingface.co/rizamohamed/kinetic-rl/resolve/main/kinetic-rl.zip?download=true) · [Interactive results](https://rizamohamed.com/kinetic/#rl)
 
 ## Parallax v2
 

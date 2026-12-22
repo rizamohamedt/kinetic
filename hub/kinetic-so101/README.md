@@ -1,45 +1,47 @@
 ---
 language: en
 license: mit
+pipeline_tag: image-to-video
 tags:
-- robotics
-- image-to-video
 - video-prediction
-- lerobot
+- action-conditioned
+- robot-manipulation
+- robotics
 - so-101
 - cpu
 - geometry
-datasets:
-- mohsinarf/so101_pick_blue_cube_into_tray
 ---
 
-<p align="center">
-  <a href="https://rizamohamed.com/kinetic/"><img src="../../web/kinetic.png" width="94" alt="Kinetic"></a>
-</p>
-<h1 align="center">kinetic so-101</h1>
-<p align="center">Predict a fixed-camera view of a robot arm from one image and its joint targets.</p>
-<p align="center">
-  <a href="https://rizamohamed.com/kinetic/">website</a> ·
-  <a href="https://huggingface.co/spaces/rizamohamed/kinetic">studio</a> ·
-  <a href="https://rizamohamed.com/kinetic/docs/">docs</a> ·
-  <a href="https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6">models</a> ·
-  <a href="https://github.com/rizamohamedt/kinetic-research">github</a>
-</p>
+# Kinetic SO-101
 
-This CPU model projects a black SO-101 arm over a light tabletop and estimates when a blue cube moves. It uses explicit geometry and image warps. There are no learned weights, checkpoint downloads or remote inference calls.
+Preview a recorded SO-101 joint sequence from one fixed-camera image. Across 34 later cube-placement episodes, the forecast averaged **20.067 dB PSNR** against 15.083 dB for repeating the first image. All recordings used the same camera and tabletop.
 
-## Run locally
+![A synthetic black arm moves over a light table with a blue cube and tray](./demo.gif)
 
-The [Files tab](https://huggingface.co/rizamohamed/kinetic-so101/tree/main) includes the predictor source, [demo script](run.py) and [dependencies](requirements.txt).
+The demo feeds 120 example commands to the arm projector. The right panel starts with the first predicted frame. The model takes commands as input and cannot choose actions.
 
-From the model folder, use Python 3.12 with the two pinned dependencies.
+[Source and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/pilots/robot_v2) · [Kinetic collection](https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6) · [Kinetic Studio](https://huggingface.co/spaces/rizamohamed/kinetic)
+
+## Run on CPU
+
+Use Python 3.12 in a fresh virtual environment. The demo runs offline once the files and dependencies are installed.
 
 ```sh
+python -m pip install -U huggingface_hub
+hf download rizamohamed/kinetic-so101 --exclude "*.zip" --exclude "*.gif" --local-dir kinetic-so101
+cd kinetic-so101
 python -m pip install -r requirements.txt
 python run.py --demo --output demo.npy
+python -c "import cv2, numpy as np; cv2.imwrite('strip.png', np.hstack(np.load('demo.npy')[::24])[:, :, ::-1])"
 ```
 
-The demo uses synthetic shapes and 120 example commands. To make a sample request and inspect the predicted array, run the following Python code in the same folder.
+Open `strip.png` to compare five frames. The full sequence is in `demo.npy`.
+
+## Supply joint targets
+
+This CPU model uses explicit geometry and image warps to project a black SO-101 arm and estimate when a blue cube moves. It has no learned weights.
+
+Run this example from the same folder to create an input archive and inspect its forecast.
 
 ```python
 import numpy as np

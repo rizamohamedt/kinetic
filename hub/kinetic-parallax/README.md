@@ -4,44 +4,37 @@ license: mit
 pipeline_tag: image-to-video
 tags:
 - novel-view-synthesis
-- robotics
+- camera-pose
 - computer-vision
 - geometry
+- robotics
 - cpu
 - opencv
-- numpy
-datasets:
-- tonyc54/MemoBench
 ---
 
-<p align="center">
-  <a href="https://rizamohamed.com/kinetic/#parallax"><img src="../../web/kinetic.png" width="82" alt="Kinetic"></a>
-</p>
-<h1 align="center">Kinetic Parallax v2</h1>
-<p align="center">Turn one image and a camera path into 81 views on a CPU.</p>
-<p align="center">
-  <a href="https://rizamohamed.com/kinetic/#parallax">Play the demo</a> ·
-  <a href="https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-parallax-v2.zip?download=true">Download ZIP</a> ·
-  <a href="https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_v2">Source and tests</a> ·
-  <a href="https://rizamohamed.com/kinetic/#comparison">Inspect all 164 real clips</a>
-</p>
+# Kinetic Parallax v2
 
-[![Calibration target and the predicted view at frame 20](../../benchmark/parallax_v2/preview.png)](https://rizamohamed.com/kinetic/#parallax)
+Render a handheld camera move from one image and a known path. On 164 real MemoBench clips at 640 × 360, Parallax reached **0.73100 SSIM** across the 80 frames after the input. Twelve clips guided development.
 
-The left image is the starting view. The right shows the prediction after the camera turns. Drag the [replay slider](https://rizamohamed.com/kinetic/#parallax) to see where detail softens and what happens on the way back.
+![A wide calibration chart stays fixed on the left as the camera turns and returns on the right](./demo.gif)
 
-## Try it locally
+The wide demo uses a synthetic calibration chart. Watch the small lettering soften during the turn or [scrub through the frames](https://rizamohamed.com/kinetic/#parallax).
 
-Download and extract the ZIP above, or fetch the individual files with the Hugging Face CLI.
+[Inspect the 164 clips](https://rizamohamed.com/kinetic/#comparison) · [Source and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_v2) · [Kinetic collection](https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6)
+
+## Run on CPU
+
+Use Python 3.12. If you already extracted the [offline ZIP](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-parallax-v2.zip?download=true), start at the requirements step inside that folder.
 
 ```sh
-hf download rizamohamed/kinetic-parallax --exclude "*.zip" --local-dir kinetic-parallax
+python -m pip install -U huggingface_hub
+hf download rizamohamed/kinetic-parallax --exclude "*.zip" --exclude "*.gif" --local-dir kinetic-parallax
 cd kinetic-parallax
 python -m pip install -r requirements.txt
 python run.py --demo wide --output wide.mp4
 ```
 
-Use Python 3.12. The handheld demos need NumPy and OpenCV. They run offline with no GPU, training or checkpoint. Use `--output wide.npy` for exact pixels. The MP4 preview plays at 20 fps and uses lossy compression. The separate `--demo synthetic` route builds FastSyn with a C++17 compiler on its first run.
+Open `wide.mp4` for the 81-frame turn at 20 fps. For exact BGR pixels, use `--output wide.npy` to skip lossy compression. The handheld and wide demos run offline using NumPy and OpenCV, with no learned weights. The separate `--demo synthetic` route builds FastSyn with a C++17 compiler on its first run.
 
 ## Supply a camera path
 
@@ -63,7 +56,7 @@ The default `--scene auto` follows MemoBench camera conventions. It selects hand
 
 ## Real-video results
 
-Each run uses the same 164 real MemoBench clips and 81 frames per clip. Both inputs and references come from the original videos at the stated size. Each clip has equal weight.
+Each run uses the same 164 real [MemoBench](https://huggingface.co/datasets/tonyc54/MemoBench) clips and 81 frames per clip. Both inputs and references come from the original videos at the stated size. Each clip has equal weight.
 
 | Size | Method | SSIM ↑ | PSNR (dB) ↑ |
 | --- | --- | ---: | ---: |

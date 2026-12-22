@@ -47,7 +47,11 @@ def assemble():
                  "studio.js", "results.css", "doc-revisit.png", "guide.css", "guide.js", "openapi.json"):
         shutil.copyfile(WEB / name, OUT / name)
     index = (WEB / "index.html").read_text().replace("<body>", '<body data-mode="browser">')
+    index = index.replace("<span>Studio</span>", '<a href="rl/index.html" style="font-size:14px;color:#145ed1">Rover RL ↗</a>', 1)
     (OUT / "index.html").write_text(index.replace("Local CPU", "Benchmarks"))
+    (OUT / "rl").mkdir()
+    for name in ("index.html", "drive.css", "drive.js", "engine.js"):
+        shutil.copyfile(ROOT / "rl/browser" / name, OUT / "rl" / name)
     (OUT / "results.js").write_text((WEB / "results.js").read_text().replace(
         '"/api/v1/benchmarks"', '"/benchmarks.json"'))
     for page in ("dynamics.html", "geometry.html", "api.html", "results.html"):
