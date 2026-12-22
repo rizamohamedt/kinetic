@@ -1,5 +1,25 @@
 # Physical fault diagnosis on a UR3e
 
+## Temporal forecast errors
+
+**Temporal named 63 of 106 faults and raised seven false alarms on 270 normal cycles.** It flagged 64 faulty cycles, including one damaged screw classified as missing. Kernel named 88 faults with nine alarms. No evaluated model reached 92 correct diagnoses at three alarms or fewer.
+
+[Download the CPU kit](https://huggingface.co/rizamohamed/kinetic-temporal/resolve/main/kinetic-temporal.zip?download=true) · [Hugging Face instructions](https://huggingface.co/rizamohamed/kinetic-temporal) · [Predictions](temporal.csv) · [Confusion matrices](temporal.json)
+
+| Temporal diagnosis | Correct | Normal cycles given this diagnosis |
+|---|---:|---:|
+| Damaged screw | 3/34 | 1 |
+| Extra part | 13/23 | 4 |
+| Missing screw | 47/49 | 2 |
+
+The [forecast model](temporal_model.py) learns normal behavior from 803 healthy training cycles. It uses nine lags of all 14 sensor channels to predict tool effort, axial force, wrist moment and motor current 10, 50 and 170 ms ahead. We summarize the errors around engagement, tightening and release. The [classifier](temporal.py) combines those features with timing and load measurements in a 180-tree forest. This is offline diagnosis of a complete cycle.
+
+We refit both stages inside each of five training folds. We selected the classifier and three thresholds using only the 1,103 training cycles, maximizing correct diagnoses with at most nine false alarms on 803 normal cycles, roughly the requested alarm rate. This gave 184/300 correct diagnoses and nine alarms in training folds. The frozen rule generalized poorly to damaged screws on the same 376 evaluation cycles used for earlier models.
+
+[Verification](verify.py) puts the retrospective ceiling at 73 correct diagnoses with at most three false alarms when only the thresholds can change. This bound applies to these fixed scores on this split. The [NumPy export](export_temporal.py) reproduces every held-out label and vote. The four bundled examples come from training.
+
+## Fusion comparison
+
 **Fusion correctly named 85 of 106 faults and raised nine false alarms on 270 normal cycles.** Combining Phase and Transfer with a larger external torque dictionary missed the goal of at least 92 correct diagnoses and at most three false alarms. Kernel still names three more faults at the same alarm count.
 
 | Fusion diagnosis | Correct | Normal cycles given this diagnosis |
@@ -246,6 +266,9 @@ python3.12 -m venv /tmp/kinetic-aur
 # Optional rebuild of filters.csv from the six external archives
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /tmp/kinetic-aur/bin/python dictionary.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python fusion.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python temporal.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python export_temporal.py /tmp/aur-data /tmp/kinetic-temporal
+/tmp/kinetic-aur/bin/python /tmp/kinetic-temporal/run.py
 /tmp/kinetic-aur/bin/python verify.py
 /tmp/kinetic-aur/bin/python check_blind.py /tmp/aur-data
 ```

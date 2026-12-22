@@ -14,6 +14,12 @@
 
 **Six seconds to park.** The rover has to pass two markers, clear the column and turn back. On this route the learned policy parks in **4.10 s**. The original script runs out of time. [Switch to the tuned script](https://rizamohamed.com/kinetic/#rl) and it parks in 4.40 s.
 
+## Diagnose a screwdriving cycle on your CPU
+
+[Download Kinetic Temporal (624 KiB)](https://huggingface.co/rizamohamed/kinetic-temporal/resolve/main/kinetic-temporal.zip?download=true) · [Hugging Face model card](https://huggingface.co/rizamohamed/kinetic-temporal) · [All 376 predictions](diagnosis/aursad/temporal.csv)
+
+Unzip the kit and run `python run.py` with NumPy installed. Try the four training examples or pass a 100 Hz recording with `python run.py cycle.npy`. Temporal identified **47/49 missing screws**, 13/23 extra parts and 3/34 damaged screws. It raised seven alarms on 270 normal cycles. The experimental model misses most damaged screws.
+
 ## Diagnose a missed pickup
 
 [Replay the failure](https://rizamohamed.com/kinetic/#diagnosis) · [Run locally and inspect the benchmarks](diagnosis/README.md)

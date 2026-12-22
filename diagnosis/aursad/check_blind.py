@@ -12,6 +12,7 @@ import fusion
 import kernel
 import phase
 import seating
+import temporal
 import transfer
 
 
@@ -64,6 +65,7 @@ def check(folder):
             ]
 
     for model, name in [
+        (temporal, "temporal.csv"),
         (fusion, "fusion.csv"),
         (transfer, "transfer.csv"),
         (envelope, "envelope.csv"),

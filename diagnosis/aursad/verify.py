@@ -86,6 +86,7 @@ def main():
         ("kernel", "cutoffs", decide),
         ("envelope", "cutoffs", envelope.decide),
         ("transfer", "cutoffs", transfer.decide),
+        ("temporal", "cutoffs", transfer.decide),
         ("fusion", "cutoffs", transfer.decide),
     ]:
         votes = read(f"{stem}.csv")
@@ -98,10 +99,12 @@ def main():
             [[float(row[k]) for k in [*FAULTS, LABELS[0]]] for row in votes]
         )
         assert np.allclose(inputs.sum(1), 1) and (inputs >= 0).all()
-        if stem in ("envelope", "transfer", "fusion"):
+        if stem in ("envelope", "transfer", "fusion", "temporal"):
             checks = np.array(
                 [[float(row["check_" + k]) for k in FAULTS] for row in votes]
             )
+            if stem == "temporal":
+                assert np.array_equal(inputs[:, :3], checks)
             decisions = classifier(inputs, checks, margins)
             caps, bound = alarm_bound(truth, inputs, checks)
             if stem == "envelope":
