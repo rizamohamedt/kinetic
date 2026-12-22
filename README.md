@@ -13,14 +13,23 @@
 </p>
 
 <p align="center">
-  <a href="https://rizamohamed.com/kinetic/"><img src="web/replay.png" width="850" alt="Open the interactive replay of a Panda arm lifting a red mug over a bowl"></a>
+  <a href="https://rizamohamed.com/kinetic/#rl"><img src="rl/hairpin.gif" width="820" alt="Rover hairpin replay. The learned policy parks in 4.10 seconds. The original script misses the deadline."></a>
 </p>
 
 ## Kinetic RL
 
-[Race the rover against two scripted controllers](https://rizamohamed.com/kinetic/#rl) and compare gripper forces across three new tasks. The selected policies passed **300/300 routes** and **300/300 transfers** in simulation. Tuned feedback matched the rover’s success rate. The learned rover parked 0.21 s sooner on average with higher peak speed. The learned gripper used 20.2% less mean pad force than a load-aware rule that also passed all 300 transfers.
+[**Download the 794 KB CPU bundle**](https://huggingface.co/rizamohamed/kinetic-rl/resolve/main/kinetic-rl.zip?download=true) · [**Replay in browser**](https://rizamohamed.com/kinetic/#rl) · [**All eight projects on Hugging Face**](https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6)
 
-[**Run on CPU**](rl/README.md) · [**Hugging Face**](https://huggingface.co/rizamohamed/kinetic-rl) · [**Download ZIP**](https://huggingface.co/rizamohamed/kinetic-rl/resolve/main/kinetic-rl.zip?download=true) · [Rover results](robots_lab/rover_rl/README.md) · [Gripper results](control_lab/grip_rl/README.md)
+The selected policies passed **300/300 routes** and **300/300 transfers** in simulation. Tuned feedback matched the rover’s success rate. The learned rover parked 0.21 s sooner on average with higher peak speed. The learned gripper used 20.2% less mean pad force than a load-aware rule that also passed all 300 transfers.
+
+[**Run on CPU**](rl/README.md) · [**Hugging Face**](https://huggingface.co/rizamohamed/kinetic-rl) · [Rover results](robots_lab/rover_rl/README.md) · [Gripper results](control_lab/grip_rl/README.md)
+
+To rerun this hairpin, unzip the bundle and run these commands from its root in a fresh Python 3.12 environment.
+
+```sh
+python -m pip install -r rl/requirements.txt
+python -m rl.run --task hairpin --seed 820000
+```
 
 ## Parallax v2
 
@@ -29,6 +38,10 @@ Predict a camera sweep from one image and a supplied path. On 164 real MemoBench
 [**Play the demo**](https://rizamohamed.com/kinetic/#parallax) · [**Hugging Face**](https://huggingface.co/rizamohamed/kinetic-parallax) · [**Download ZIP**](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-parallax-v2.zip?download=true) · [Code and per-clip evidence](benchmark/parallax_v2/README.md)
 
 ## One motion, two outcomes
+
+<p align="center">
+  <a href="https://rizamohamed.com/kinetic/"><img src="web/replay.png" width="850" alt="Open the interactive replay of a Panda arm lifting a red mug over a bowl"></a>
+</p>
 
 [Open the replay](https://rizamohamed.com/kinetic/) and switch from **Grasp** to **Fingers open** at 4.20 seconds. The left fingertip load drops from 7.57 N to zero. The arm follows the same path, but the mug stays on the table.
 
