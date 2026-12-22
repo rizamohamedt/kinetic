@@ -1,5 +1,29 @@
 # Physical fault diagnosis on a UR3e
 
+**Fusion correctly named 85 of 106 faults and raised nine false alarms on 270 normal cycles.** Combining Phase and Transfer with a larger external torque dictionary missed the goal of at least 92 correct diagnoses and at most three false alarms. Kernel still names three more faults at the same alarm count.
+
+| Fusion diagnosis | Correct | Normal cycles given this diagnosis |
+|---|---:|---:|
+| Damaged screw | 20/34 | 3 |
+| Extra part | 16/23 | 4 |
+| Missing screw | 49/49 | 2 |
+
+Fusion flagged 89 faulty cycles and gave four of them the wrong fault name. See the [376 predictions and scores](fusion.csv), [confusion matrices](fusion.json) and [model](fusion.py).
+
+### Where the models agree
+
+Phase and Transfer both raised alarms on the same eight normal cycles. At least one of them gave the correct diagnosis on 93 faulty cycles. Even a perfect selector choosing between their two final labels on each cycle would therefore raise at least eight alarms. Fusion combines scores before making a decision. With its rankings and evidence scores fixed, changing only its three thresholds could give at most 66 correct diagnoses within the three-alarm budget on this split. [Verification code](verify.py) computes these retrospective limits. They do not apply to new scoring models.
+
+### Training and evaluation
+
+We used all six archives from West and Deuse’s [Industrial screw driving dataset collection](https://doi.org/10.5281/zenodo.15393134) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The 34,082 records include the 1,700 runs already used by Transfer. After resampling torque traces and removing repeated window signatures, we used 400,584 windows from 33,382 distinct signatures to learn [16 filters](filters.csv) with minibatch k-means. See the [dictionary builder](dictionary.py) and [archive checksums](industrial.sha256).
+
+We trained a ridge classifier on the filter responses. Phase contributes half the ranking score, Transfer and the new classifier a quarter each. Each fault has a separate confirmation score. We used five-fold predictions on the 1,103 training cycles to choose cutoffs retaining 67 damaged screws, 55 extra parts and 141 missing screws. This gave 263/300 correct diagnoses with 32/803 false alarms in training folds.
+
+We froze the rule before scoring it on the same 376 AURSAD cycles used in earlier comparisons. This is a reused benchmark. [Masking the test labels](check_blind.py) left the predictions unchanged.
+
+## Transfer comparison
+
 **Transfer identified 17 of 23 extra parts, 20 of 34 damaged screws and 49 of 49 missing screws.** The same fixed rule produced 86 correct diagnoses and nine false alarms. Kernel still identifies two more faults at the same alarm count. None of the settings reached 92 correct diagnoses with three or fewer false alarms.
 
 | Same 376 cycles | Transfer | Kernel | Phase |
@@ -219,6 +243,9 @@ python3.12 -m venv /tmp/kinetic-aur
 /tmp/kinetic-aur/bin/python kernel.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python envelope.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python transfer.py /tmp/aur-data
+# Optional rebuild of filters.csv from the six external archives
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /tmp/kinetic-aur/bin/python dictionary.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python fusion.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python verify.py
 /tmp/kinetic-aur/bin/python check_blind.py /tmp/aur-data
 ```

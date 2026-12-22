@@ -86,6 +86,7 @@ def main():
         ("kernel", "cutoffs", decide),
         ("envelope", "cutoffs", envelope.decide),
         ("transfer", "cutoffs", transfer.decide),
+        ("fusion", "cutoffs", transfer.decide),
     ]:
         votes = read(f"{stem}.csv")
         assert [(r["episode"], r["truth"]) for r in votes] == [
@@ -97,7 +98,7 @@ def main():
             [[float(row[k]) for k in [*FAULTS, LABELS[0]]] for row in votes]
         )
         assert np.allclose(inputs.sum(1), 1) and (inputs >= 0).all()
-        if stem in ("envelope", "transfer"):
+        if stem in ("envelope", "transfer", "fusion"):
             checks = np.array(
                 [[float(row["check_" + k]) for k in FAULTS] for row in votes]
             )
@@ -106,11 +107,19 @@ def main():
             if stem == "envelope":
                 assert caps == [[7, 9, 22, 24], [12, 12, 12, 15], [14, 37, 49, 49]]
                 assert bound == 71
+            if stem == "fusion":
+                assert bound == 66
             print(stem, "three-alarm upper bound", bound, caps)
         else:
             decisions = classifier(inputs, margins)
         assert list(decisions) == [row["prediction"] for row in votes]
         assert score(truth, decisions) == report["test"]
+    phase_labels = np.array([r["prediction"] for r in read("phase.csv")])
+    transfer_labels = np.array([r["prediction"] for r in read("transfer.csv")])
+    normal = truth == LABELS[0]
+    either_correct = (phase_labels == truth) | (transfer_labels == truth)
+    assert np.sum(normal & ~either_correct) == 8
+    assert np.sum(~normal & either_correct) == 93
     print("Verified", len(predictions), "held-out predictions")
 
 

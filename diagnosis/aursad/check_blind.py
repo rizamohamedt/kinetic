@@ -1,4 +1,4 @@
-"""Replace held-out labels and require identical predictions from both methods."""
+"""Replace held-out labels and require identical predictions from every model."""
 
 import csv
 import sys
@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import contact
 import envelope
+import fusion
 import kernel
 import phase
 import seating
@@ -63,6 +64,7 @@ def check(folder):
             ]
 
     for model, name in [
+        (fusion, "fusion.csv"),
         (transfer, "transfer.csv"),
         (envelope, "envelope.csv"),
         (phase, "phase.csv"),

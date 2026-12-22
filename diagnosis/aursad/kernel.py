@@ -141,12 +141,12 @@ def decide(p, cuts):
     )
 
 
-def kernel_votes(train, y, test):
+def kernel_votes(train, y, test, *, forests=None):
     a = views(train)
     valid = np.zeros((len(y), 4))
     for u, v in StratifiedKFold(5).split(a[0], y):
         valid[v] = support([x[u] for x in a], y[u], [x[v] for x in a])
-    old_valid, old_test = forest_votes(train, y, test)
+    old_valid, old_test = forest_votes(train, y, test) if forests is None else forests
     mixed = np.round(0.75 * old_valid + 0.25 * valid, 10)
     p = np.round(0.75 * old_test + 0.25 * support(a, y, views(test)), 10)
     return mixed, p

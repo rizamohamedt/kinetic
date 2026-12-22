@@ -128,13 +128,13 @@ def inputs(windows, filters):
     return result
 
 
-def ridge(train, y, test):
+def ridge(train, y, test, *, weights=(2, 2, 1, 1, 1, 1, 1, 1)):
     ks = []
     for x, v in zip(train, test):
         qt = QuantileTransformer(n_quantiles=100)
         a = qt.fit_transform(x)
         ks.append(rbf_kernel(np.vstack([a, qt.transform(v)]), a, gamma=4 / x.shape[1]))
-    k = np.average(ks, axis=0, weights=[2, 2, 1, 1, 1, 1, 1, 1])
+    k = np.average(ks, axis=0, weights=weights)
     n = len(y)
     targets = (y[:, None] == np.array([*FAULTS, NORMAL])).astype(float)
     weights = solve(k[:n] + 0.1 * np.eye(n), targets, assume_a="pos")
