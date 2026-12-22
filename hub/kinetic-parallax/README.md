@@ -30,6 +30,14 @@ On all 164 real MemoBench clips, Detail reached **0.73532 SSIM** and **19.693 dB
 
 Extract the Detail archive, install NumPy and OpenCV, then run `python demo.py` to generate a camera sweep. The v2 command below still runs the original model.
 
+## Parallax Align at 128 × 128
+
+[Download Align and the CPU demo](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-align.zip?download=true) · [Training, scores and cross-validation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_align)
+
+Align learns to correct camera drift from 19,833 frame pairs. On 84 real MemoBench clips outside fitting, SSIM improved from 0.65081 for Motion to **0.66049**. Align improved 61 of those clips. The full mean of **0.67172 includes 80 training clips**. Excluding the input frame gives 0.66761 across all 164 clips. These figures describe an experiment within MemoBench.
+
+Extract the ZIP, install NumPy and OpenCV and run `python demo.py` to render align.mp4. The model takes a single 128 × 128 BGR image, the full camera path and intrinsics.
+
 ## Experimental Parallax Motion at 128 × 128
 
 [Download Motion and the CPU demo](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-motion.zip?download=true) · [Training and clip scores](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_motion)
