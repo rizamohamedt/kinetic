@@ -82,6 +82,8 @@ Run `make check-policies` with uv and Make to rerun the policy, contact and risk
 
 [Run the G1 standing test](robots_lab/g1/README.md) or [export articulated furniture](studio_engine/catalogue/README.md). The furniture generator makes 2,880 sizes across four designs.
 
+[Parallax Motion at 128 × 128](benchmark/parallax_motion/README.md) scored 0.64905 SSIM across 164 real clips including 44 used for fitting. On the other 120 clips the difference from Adaptive was inconclusive.
+
 ## Cloth and real recordings
 
 [Rotate the sheet and switch paths](https://rizamohamed.com/kinetic/#cloth) to see where the near edge lands. With the rear corners fixed and both front corners already held, the longer path passed [50 of 50 simulated settings](cloth_lab/README.md). The shorter path passed five.
