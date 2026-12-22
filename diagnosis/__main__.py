@@ -68,6 +68,10 @@ def export(out, t, ref, obs, names, grid, report, stamps=None):
         "obs": series(obs),
         "grid": {k: series(a) for k, a in grid.items()},
     }
+    for label in report.get("tail_rmse", {}):
+        n = int((preview < report["split"]).sum())
+        for channel in data["grid"][label]:
+            channel[:n] = [None] * n
     payload = json.dumps(data, separators=(",", ":"), allow_nan=False).replace(
         "<", "\\u003c"
     )
@@ -93,37 +97,46 @@ def main():
     p.add_argument("--observed", default="observation.state")
     p.add_argument("--scale", nargs="+", type=float)
     mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--single", choices=["pick", "cube"])
     mode.add_argument("--calibrate", choices=["pick", "cube"])
     p.add_argument("--cache", type=Path, default=Path(".derived/robotlogs"))
     mode.add_argument("--model", type=Path)
     mode.add_argument("--video", type=Path)
     a = p.parse_args()
-    if a.calibrate:
-        from .calibration import predict
+    if a.calibrate or a.single:
+        from .calibration import predict as prior
         from .real import episodes
+        from .servo import predict
 
+        dataset = a.single or a.calibrate
         if a.episode is None or a.episode < 10 or a.source != "benchmark":
-            p.error("Use benchmark --calibrate pick|cube with --episode >= 10")
+            p.error(
+                "Use benchmark --single or --calibrate pick|cube with --episode >= 10"
+            )
         a.cache.mkdir(parents=True, exist_ok=True)
         train = []
-        for i, t, x, y in episodes(a.cache, a.calibrate):
+        for i, t, x, y in episodes(
+            a.cache, dataset, only=a.episode if a.single else None
+        ):
             if i < 10:
                 train.append((x, y))
             if i != a.episode:
                 continue
-            prediction = predict(train, x)
             r, grid = tracking(t, x, y, 2.0)
             cut = r["split"]
             if cut is None:
                 p.error("No scoring window")
-            r.update(
-                calibration=a.calibrate,
-                episode=i,
-                calibrated_rmse=float(
-                    np.sqrt(np.mean((prediction[cut:] - y[cut:]) ** 2))
-                ),
-            )
-            grid["Calibrated"] = prediction
+            predictions = {"Single episode": predict(x, y[:cut], r["start"])}
+            if a.calibrate:
+                grid["Calibrated"] = prior(train, x)
+                predictions["Combined"] = predict(
+                    x, y[:cut], r["start"], calibration=train
+                )
+            r.update(dataset=dataset, episode=i, tail_rmse={})
+            for label, values in predictions.items():
+                r["tail_rmse"][label] = float(np.sqrt(np.mean((values - y[cut:]) ** 2)))
+                # Show the forecast only over the scored interval.
+                grid[label] = np.vstack([np.zeros_like(y[:cut]), values])
             export(a.out, t, x, y, [f"Axis {j}" for j in range(x.shape[1])], grid, r)
             return
         p.error("Unknown episode")

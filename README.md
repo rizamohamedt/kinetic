@@ -22,7 +22,7 @@ A 600 ms delay in joint 2 makes the Panda miss its pickup. Compare 16 explanatio
 
 [Robot log benchmark](diagnosis/README.md#real-robot-recordings) · [Results on the site](https://rizamohamed.com/kinetic/#robot-logs)
 
-Kinetic’s residual check identified 32/32 synthetic first-order lags. On real robot recordings, the default tracking engines tied. After calibration on ten prior episodes per dataset, Kinetic predicted joint positions with lower error than Alibi’s default tracker on 69 of 70 separate episodes.
+Kinetic Servo predicted joint positions with lower error than Alibi 0.3.1 on **70/70 real robot recordings**. It did so using just the fit window of each episode and again with prior calibration. Both modes were tested on the same two datasets as the previous release. [Compare every episode](diagnosis/servo.csv).
 
 ## First run
 

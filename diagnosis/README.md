@@ -71,6 +71,42 @@ We used seeds 46500–46599 for development and 46600–46699 for confirmation. 
 
 ## Real robot recordings
 
+[Scores for all 70 episodes](servo.csv) · [Interactive comparison](https://rizamohamed.com/kinetic/#robot-logs) · [Predictor](servo.py) · [Benchmark](servo_bench.py)
+
+Kinetic Servo had lower joint prediction error than Alibi 0.3.1 on **70 of 70 episodes** in both modes. Single episode uses no prior recordings at inference. Combined also uses the first ten recordings from the same dataset. The comparison uses Alibi’s default tracking screen.
+
+| Median episode RMSE ↓ | Alibi | Single episode | Combined | Episodes |
+|---|---:|---:|---:|---:|
+| [Pick and place](https://huggingface.co/datasets/lerobot/svla_so101_pickplace/tree/f641879e22172be7e8161d5e6c1503c2d2feb657) | 1.316 | 0.539 | 0.438 | 40 |
+| [Blue cube](https://huggingface.co/datasets/mohsinarf/so101_pick_blue_cube_into_tray/tree/1ba30676bf22502233f2ab6be8a6730de8e3ae24) | 2.879 | 0.831 | 0.508 | 30 |
+
+Blue cube episode 17 was the earlier model’s only loss. On the same 89 scored samples, Alibi scored 1.855, the earlier calibrated model 2.210, single episode 0.946 and combined 0.499.
+
+### What each predictor sees
+
+We used episodes 0–9 from each dataset to develop the method and choose settings, including position bandwidths. Episodes 10–49 and 10–39 are the same evaluation episodes used in the previous study. We knew the previous scores before this experiment. These results describe two familiar recording pipelines.
+
+Both tools receive the same six channels at 30 Hz. Alibi detects the first sustained mismatch and ranks candidate responses on the next 60% of samples after onset. Servo uses the identical interval to estimate a common delay from five arm joints. It estimates the tracking error near each requested pose, blends three nearby delays and treats a stalled gripper as a possible contact until the commands reopen it. Command history before onset is available. Single episode does not load calibration states. Combined adds a bounded correction from the earlier calibrated model.
+
+We withhold the last 40% of measured states after onset. Each prediction uses commands through that sample only. We compute the root mean square error across all six axes and scored samples per episode and report the median separately in each dataset’s units. Alibi is scored on its best fit even when it abstains from diagnosis. The evaluation covers **6,426 timestamps**. Neither dataset provides ground truth for physical fault attribution.
+
+[Verification](verify_servo.py) reloads the raw data by frame index, blanks observations before onset, truncates future commands halfway through the forecast and checks the resulting predictions and scores. The harness checks all splits and Alibi scores against the previous release.
+
+### Run Servo
+
+Use the dependencies in the reproduction section below. The first command fetches only the requested Parquet shard and selects one episode. Open index.html and choose Single episode or Combined to see the predictions in the scored window.
+
+```sh
+python -m diagnosis benchmark --single cube --episode 17 --out single-replay
+python -m diagnosis benchmark --calibrate cube --episode 17 --out combined-replay
+python -m diagnosis.servo_bench .derived/robotlogs servo-check.csv
+python -m diagnosis.verify_servo .derived/robotlogs
+```
+
+For a compatible recording, pass a command matrix and the observed prefix to `diagnosis.servo.predict(commands, fit_states, start=onset)`. Use the same channel order, units and frame rate. The function returns predictions only for the rows after the supplied prefix. The CLI’s generic tracking and the Panda intervention gate are unchanged.
+
+### Previous tracking comparison
+
 [Episode scores](real.csv) · [Evaluation code](real.py) · [Calibration model](calibration.py) · [Source hashes](parquet.sha256)
 
 We used two 30 Hz datasets from [Alibi’s alignment study](https://github.com/isabella-sciences/alibi/blob/main/docs/study.md). For each dataset, episodes 0–9 supplied calibration and development data. We scored all remaining episodes. The metric is median episode RMSE across the six recorded joint channels in each dataset’s logged units, lower is better.
@@ -84,7 +120,7 @@ We used two 30 Hz datasets from [Alibi’s alignment study](https://github.com/i
 
 **With calibration** Kinetic had 10 extra prior episodes per recording pipeline. It estimates a common shift from zero to eight samples on those episodes. For each joint it looks up the 32 most similar command histories and averages their tracking errors using inverse squared distance with a 0.25 stabilizer. Predictions use only command history and calibration recordings. The delay-plus-offset baseline uses the same calibration set with a fixed per-axis correction. Kinetic had lower error than Alibi on 69 of 70 episodes. On cube episode 17, Alibi scored 1.855 and calibrated Kinetic scored 2.210. Scores use 3,380 pick-and-place and 3,046 cube tail samples. Recordings within each pipeline are related. Avoid pooling units across datasets.
 
-Run from the repository root after installing the dependencies below. The real-log command downloads only pinned Parquet files and checks their hashes. Select Calibrated in the replay to inspect the exception.
+Run from the repository root after installing the dependencies below. The real-log command downloads only pinned Parquet files and checks their hashes. Select Prior only in the replay to inspect the exception.
 
 ```sh
 python -m diagnosis.lag lag-check.csv

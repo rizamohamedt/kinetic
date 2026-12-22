@@ -178,3 +178,35 @@ class TrackingTests(unittest.TestCase):
         np.testing.assert_allclose(predict(pairs, x)[:60], a[:60])
         with self.assertRaises(ValueError):
             predict([], x)
+
+
+class ServoTests(unittest.TestCase):
+    def test_prefix(self):
+        from .servo import predict
+
+        rng = np.random.default_rng(1234)
+        commands = rng.normal(size=(150, 6)).cumsum(0)
+        states = commands[np.maximum(0, np.arange(90) - 4)]
+        altered = states.copy()
+        altered[:10] = 100
+        for calibration in [None, [(commands[:90], states)]]:
+            pred = predict(commands, states, 10, calibration=calibration)
+            self.assertEqual(pred.shape, (60, 6))
+            np.testing.assert_allclose(
+                pred[:20], predict(commands[:110], altered, 10, calibration=calibration)
+            )
+
+    def test_invalid(self):
+        from .servo import predict
+
+        with self.assertRaises(ValueError):
+            predict(np.zeros((16, 5)), np.zeros((12, 5)))
+        with self.assertRaises(ValueError):
+            predict(np.zeros((16, 6)), np.zeros((16, 6)))
+
+    def test_contact_release(self):
+        from .servo import _jaw
+
+        x = np.array([1.0, 1.0, 1.0, 1.0, 1.0, 12.0, 12.0, 1.0])
+        y = np.full(4, 6.0)
+        np.testing.assert_allclose(_jaw(x, y)[4:], [6, 10, 12, 8])

@@ -26,7 +26,7 @@ SETS = {
 }
 
 
-def episodes(folder, name):
+def episodes(folder, name, *, only=None):
     repo, rev, ends = SETS[name]
     hashes = dict(
         line.split()[::-1]
@@ -34,6 +34,9 @@ def episodes(folder, name):
     )
     start = 0
     for part, last in enumerate(ends):
+        if only is not None and not start <= only <= last:
+            start = last + 1
+            continue
         filename = (name if len(ends) == 1 else name + str(part)) + ".parquet"
         p = folder / filename
         if not p.exists():
@@ -46,6 +49,8 @@ def episodes(folder, name):
         if hashlib.sha256(p.read_bytes()).hexdigest() != hashes[filename]:
             raise ValueError(filename)
         for episode in range(start, last + 1):
+            if only is not None and episode != only:
+                continue
             t, x, y, _ = load(p, episode=episode)
             yield episode, t - t[0], x, y
         start = last + 1
