@@ -29,7 +29,7 @@ Kinetic and [Alibi 0.3.1](https://github.com/isabella-sciences/alibi/releases/ta
 - Both engines require three consecutive samples above four scales on any channel. Kinetic bisects a cumulative record of sustained excursions. Starting at onset, the first 60% ranks predictions by normalized RMS. Fit and remaining-window RMS must each be at most two, and fit must be below 80% of nominal. Kinetic abstains on ties, multiple passing explanations, short tails or a failed top fit.
 - The input is a known offline trajectory. Advancing the affected commands by the estimated delay recovered **26 of 26** missed placements. All 166 previously successful transfers still passed. The same chosen correction on layouts 760001–760012 recovered **22 of 22** misses with 170 retained successes. Each layout hosts several injections, so these are repeated trials on 12 layouts per group. The injected delay is constant and remains active during verification.
 
-### Recording-only comparison
+### Original recording-only comparison
 
 [The signal benchmark](signals.py) gives both default tracking screens the same synthetic two-channel sinusoids at 100 Hz, scales of 0.01 and Gaussian noise of standard deviation 0.002. Each of 32 seeds contributes one example per row. A match requires a unique compatible family.
 
@@ -49,6 +49,48 @@ Alibi’s default tracking screen tests shifts and first-order response. Kinetic
 [The grip sweep](slip.py) tests 350 g objects on 12 layouts (770001–770012) with eight friction coefficients from 0.10 to 0.65 against a nominal coefficient of 1.0. Standard grip failed 36 of 96 placements. Just three failures had one compatible friction value. The other 33 admitted several. Three successful trials also had ambiguous deviations.
 
 After inspecting the ambiguity, we added a rule that tries [Firm grip](../control_lab) on every compatible coefficient and proceeds only if all pass. It recovered **36 of 36** failed placements and **36 of 36** corresponding failures on layouts 780001–780012. It left successful trials alone. This is a development experiment. Firm grip changes both preload and timing, and adds 2.8 simulated seconds. The demo does not infer a unique friction value from a successful correction.
+
+## Lag detection
+
+[Per-trace decisions](lag.csv) · [Tracking code](tracking.py) · [Benchmark](lag.py)
+
+Kinetic identified the **40 ms lag in 32/32** original synthetic trials using a residual check. Both engines ranked lag first 32 times. The original absolute error criteria still admit several candidates in ten trials, leaving **22/32 unique matches for both**. We used the original cases for development.
+
+The difference is visible in the errors left after prediction. An incorrect time constant can follow the overall motion while leaving a series of errors in the same direction. Kinetic refines the best first-order time constant within one grid step on the fit window only. It then checks the scaled residuals on each window separately. For each originally passing candidate, it divides twice the sum of adjacent residual products by the sum of both adjacent residual energies. A candidate survives if the absolute ratio is below 0.5 and normalized RMS stays at most two in each window. Each window needs at least 30 samples. Only the original fit leader can be selected, and it must be the sole survivor. This assumes approximately independent sensor noise. Real servo errors may be correlated.
+
+The CLI and MCP tool preserve the original status and winner. The extra result appears as `screened`. A separate `preferred` field reports an ambiguous fit leader whose RMS is less than half every alternative’s in both windows. Neither field triggers automatic correction. The CSV's kinetic_choice column combines the strict winner and this preference. Use the screened column for the numbers below.
+
+| Synthetic set | Kinetic residual screen | Alibi 0.3.1 unique match | Both ranked correct family first |
+|---|---:|---:|---:|
+| Original 40 ms lag | 32/32 | 22/32 | 32/32 |
+| Development, varying lag | 100/100 | 32/100 | 100/100 |
+| Confirmation, varying lag | 100/100 | 23/100 | 100/100 |
+| Confirmation, pure delay | 100/100 | 88/100 | 100/100 |
+
+We used seeds 46500–46599 for development and 46600–46699 for confirmation. Each seed produced a two-frequency command, a first-order lag uniformly sampled from 22–74 ms, a separate integer delay and a clean control at 100 Hz. Gaussian noise had standard deviation 0.003. Neither tool flagged any of the 100 confirmation controls. Median absolute error in Kinetic’s fitted lag was **0.024 ms** on those 100 lag trials. These generated traces match the first-order model by construction. The table compares decision rules, including abstentions. Alibi also ranked the correct family first on every confirmation delay and lag.
+
+## Real robot recordings
+
+[Episode scores](real.csv) · [Evaluation code](real.py) · [Calibration model](calibration.py) · [Source hashes](parquet.sha256)
+
+We used two 30 Hz datasets from [Alibi’s alignment study](https://github.com/isabella-sciences/alibi/blob/main/docs/study.md). For each dataset, episodes 0–9 supplied calibration and development data. We scored all remaining episodes. The metric is median episode RMSE across the six recorded joint channels in each dataset’s logged units, lower is better.
+
+| Dataset | Scored episodes | Alibi | Kinetic default | Delay + offset | Kinetic calibrated | Lower than Alibi |
+|---|---:|---:|---:|---:|---:|---:|
+| [Pick and place](https://huggingface.co/datasets/lerobot/svla_so101_pickplace/tree/f641879e22172be7e8161d5e6c1503c2d2feb657) | 10–49 | 1.316 | 1.316 | 1.118 | **0.482** | 40/40 |
+| [Blue cube](https://huggingface.co/datasets/mohsinarf/so101_pick_blue_cube_into_tray/tree/1ba30676bf22502233f2ab6be8a6730de8e3ae24) | 10–39 | 2.879 | 2.879 | 2.689 | **0.592** | 29/30 |
+
+**Without calibration the two engines tied** to within 0.0000001 on every episode. Alibi and Kinetic used identical data, scale two on each axis and the same onset and split. We scored the fit leader on the last 40% after onset even when the diagnosis was ambiguous or unresolved. All 40 pick-and-place cases were ambiguous and all 30 cube cases unresolved under the original rules. The logs lack verified physical fault labels. Prediction error cannot establish transport latency, cause or success on hardware.
+
+**With calibration** Kinetic had 10 extra prior episodes per recording pipeline. It estimates a common shift from zero to eight samples on those episodes. For each joint it looks up the 32 most similar command histories and averages their tracking errors using inverse squared distance with a 0.25 stabilizer. Predictions use only command history and calibration recordings. The delay-plus-offset baseline uses the same calibration set with a fixed per-axis correction. Kinetic had lower error than Alibi on 69 of 70 episodes. On cube episode 17, Alibi scored 1.855 and calibrated Kinetic scored 2.210. Scores use 3,380 pick-and-place and 3,046 cube tail samples. Recordings within each pipeline are related. Avoid pooling units across datasets.
+
+Run from the repository root after installing the dependencies below. The real-log command downloads only pinned Parquet files and checks their hashes. Select Calibrated in the replay to inspect the exception.
+
+```sh
+python -m diagnosis.lag lag-check.csv
+python -m diagnosis.real .derived/robotlogs real-check.csv
+python -m diagnosis benchmark --calibrate cube --episode 17 --out cube-replay
+```
 
 ## Inspect your own data
 
@@ -78,4 +120,4 @@ python -m diagnosis.signals signals-check.csv
 python -m diagnosis.slip slip-check.csv
 ```
 
-All results here come from simulation or generated signals. The tail check uses the same recording. Only the intervention trials add a second layout. Model mismatch, varying delay and simultaneous faults can invalidate a proposed explanation. No hardware recovery or general advantage over Alibi has been established.
+The Panda and friction trials are simulations. The lag tests use generated signals. Real-log tests score prediction only. The tail check uses the same recording. Only the intervention trials add a second layout. Model mismatch, varying delay and simultaneous faults can invalidate a proposed explanation. No hardware recovery or general advantage over Alibi has been established.

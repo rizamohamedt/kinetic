@@ -6,8 +6,9 @@ from pathlib import Path
 
 import numpy as np
 
-from .core import alternatives, check, diagnose
+from .core import check
 from .recordings import load, marker, paired_video
+from .tracking import tracking
 
 
 def demo(seed, fault, verify_seed):
@@ -72,7 +73,11 @@ def export(out, t, ref, obs, names, grid, report, stamps=None):
     )
     template = Path(__file__).with_name("player.html").read_text()
     (out / "index.html").write_text(template.replace("__TRACE__", payload))
-    print(out / "index.html", report["status"], report["winner"])
+    print(
+        out / "index.html",
+        report["status"],
+        report["winner"] or report.get("preferred"),
+    )
 
 
 def main():
@@ -88,9 +93,40 @@ def main():
     p.add_argument("--observed", default="observation.state")
     p.add_argument("--scale", nargs="+", type=float)
     mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--calibrate", choices=["pick", "cube"])
+    p.add_argument("--cache", type=Path, default=Path(".derived/robotlogs"))
     mode.add_argument("--model", type=Path)
     mode.add_argument("--video", type=Path)
     a = p.parse_args()
+    if a.calibrate:
+        from .calibration import predict
+        from .real import episodes
+
+        if a.episode is None or a.episode < 10 or a.source != "benchmark":
+            p.error("Use benchmark --calibrate pick|cube with --episode >= 10")
+        a.cache.mkdir(parents=True, exist_ok=True)
+        train = []
+        for i, t, x, y in episodes(a.cache, a.calibrate):
+            if i < 10:
+                train.append((x, y))
+            if i != a.episode:
+                continue
+            prediction = predict(train, x)
+            r, grid = tracking(t, x, y, 2.0)
+            cut = r["split"]
+            if cut is None:
+                p.error("No scoring window")
+            r.update(
+                calibration=a.calibrate,
+                episode=i,
+                calibrated_rmse=float(
+                    np.sqrt(np.mean((prediction[cut:] - y[cut:]) ** 2))
+                ),
+            )
+            grid["Calibrated"] = prediction
+            export(a.out, t, x, y, [f"Axis {j}" for j in range(x.shape[1])], grid, r)
+            return
+        p.error("Unknown episode")
     if a.source == "demo":
         export(a.out, *demo(a.seed, a.fault, a.verify_seed))
         return
@@ -108,8 +144,7 @@ def main():
         t, x, y, _ = check(t, x, y, a.scale)
     else:
         t, x, y, _ = check(t, x, y, a.scale)
-        grid = dict(alternatives(t, x, a.scale))
-        r = diagnose(t, x, y, a.scale, grid)
+        r, grid = tracking(t, x, y, a.scale)
     names = [f"Axis {i}" for i in range(x.shape[1])]
     if Path(a.source).suffix.lower() in {".h5", ".hdf5"} and not a.model:
         from .panda import NAMES

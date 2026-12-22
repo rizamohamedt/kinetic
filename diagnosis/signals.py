@@ -8,9 +8,7 @@ import numpy as np
 from .core import alternatives, diagnose
 
 
-def cases():
-    from alibi_robotics.engine import Trace, tracking
-
+def waveforms():
     t = np.arange(160) / 100
     for seed in range(32):
         rng = np.random.default_rng(39000 + seed)
@@ -28,29 +26,33 @@ def cases():
             ("gain", ref * 0.85),
             ("drift", ref + t[:, None] * 0.25),
         ]:
-            obs = y + noise
-            r = diagnose(t, ref, obs, 0.01, dict(alternatives(t, ref, 0.01)))
-            a, _ = tracking(Trace(t, ref, obs, "synthetic"), [0.01, 0.01])
+            yield 39000 + seed, name, t, ref, y + noise
 
-            def family(status, best):
-                if status == "within tolerance":
-                    return "clean"
-                if status != "compatible":
-                    return status
-                return {"Time shift": "delay", "First order": "lag"}.get(
-                    best, best.split()[0]
-                )
 
-            yield [
-                39000 + seed,
-                name,
-                family(r["status"], r["winner"]),
-                family(
-                    a["status"], a["branches"][0]["family"] if a["branches"] else None
-                ),
-                r["start"],
-                a["index"],
-            ]
+def cases():
+    from alibi_robotics.engine import Trace, tracking
+
+    for seed, name, t, ref, obs in waveforms():
+        r = diagnose(t, ref, obs, 0.01, dict(alternatives(t, ref, 0.01)))
+        a, _ = tracking(Trace(t, ref, obs, "synthetic"), [0.01, 0.01])
+
+        def family(status, best):
+            if status == "within tolerance":
+                return "clean"
+            if status != "compatible":
+                return status
+            return {"Time shift": "delay", "First order": "lag"}.get(
+                best, best.split()[0]
+            )
+
+        yield [
+            seed,
+            name,
+            family(r["status"], r["winner"]),
+            family(a["status"], a["branches"][0]["family"] if a["branches"] else None),
+            r["start"],
+            a["index"],
+        ]
 
 
 if __name__ == "__main__":

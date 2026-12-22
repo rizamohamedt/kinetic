@@ -1,0 +1,793 @@
+seed,case,true_ms,kinetic_gate,kinetic_choice,screened,kinetic_grid,kinetic_rank1,kinetic_ms,alibi_gate,alibi_rank1,alibi_choice,alibi_grid
+39000,clean,,clean,,,,,,within tolerance,,,
+39000,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39000,lag,40,compatible,lag,lag,lag 0.04s,lag,39.96947176172709,compatible,lag,lag,40.00 ms
+39000,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39000,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39000,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39001,clean,,clean,,,,,,within tolerance,,,
+39001,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39001,lag,40,ambiguous,lag,lag,lag 0.04s,lag,39.97940990415713,ambiguous,lag,,40.00 ms
+39001,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39001,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39001,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39002,clean,,clean,,,,,,within tolerance,,,
+39002,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39002,lag,40,compatible,lag,lag,lag 0.04s,lag,40.01214531790032,compatible,lag,lag,40.00 ms
+39002,bias,,ambiguous,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39002,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39002,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39003,clean,,clean,,,,,,within tolerance,,,
+39003,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39003,lag,40,compatible,lag,lag,lag 0.04s,lag,39.92620714233831,compatible,lag,lag,40.00 ms
+39003,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39003,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39003,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39004,clean,,clean,,,,,,within tolerance,,,
+39004,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39004,lag,40,compatible,lag,lag,lag 0.04s,lag,40.00500888583619,compatible,lag,lag,40.00 ms
+39004,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39004,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39004,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39005,clean,,clean,,,,,,within tolerance,,,
+39005,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39005,lag,40,compatible,lag,lag,lag 0.04s,lag,39.961489530307205,compatible,lag,lag,40.00 ms
+39005,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39005,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39005,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39006,clean,,clean,,,,,,within tolerance,,,
+39006,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39006,lag,40,ambiguous,lag,lag,lag 0.04s,lag,40.11728544640808,ambiguous,lag,,40.00 ms
+39006,bias,,ambiguous,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39006,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39006,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39007,clean,,clean,,,,,,within tolerance,,,
+39007,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39007,lag,40,ambiguous,lag,lag,lag 0.04s,lag,40.00500888583619,ambiguous,lag,,40.00 ms
+39007,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39007,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39007,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39008,clean,,clean,,,,,,within tolerance,,,
+39008,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39008,lag,40,compatible,lag,lag,lag 0.04s,lag,40.01214531790032,compatible,lag,lag,40.00 ms
+39008,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39008,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39008,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39009,clean,,clean,,,,,,within tolerance,,,
+39009,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39009,lag,40,ambiguous,lag,lag,lag 0.04s,lag,40.10015800945417,ambiguous,lag,,40.00 ms
+39009,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39009,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39009,drift,,unresolved,,,,bias,,unresolved,delay,,30.00 ms
+39010,clean,,clean,,,,,,within tolerance,,,
+39010,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39010,lag,40,compatible,lag,lag,lag 0.04s,lag,39.99123787952269,compatible,lag,lag,40.00 ms
+39010,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39010,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39010,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39011,clean,,clean,,,,,,within tolerance,,,
+39011,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39011,lag,40,ambiguous,lag,lag,lag 0.04s,lag,40.03052823827291,ambiguous,lag,,40.00 ms
+39011,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39011,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39011,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39012,clean,,clean,,,,,,within tolerance,,,
+39012,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39012,lag,40,compatible,lag,lag,lag 0.04s,lag,39.95155138787716,compatible,lag,lag,40.00 ms
+39012,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39012,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39012,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39013,clean,,clean,,,,,,within tolerance,,,
+39013,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39013,lag,40,compatible,lag,lag,lag 0.04s,lag,39.99929974018489,compatible,lag,lag,40.00 ms
+39013,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39013,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39013,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39014,clean,,clean,,,,,,within tolerance,,,
+39014,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39014,lag,40,ambiguous,lag,lag,lag 0.04s,lag,39.9557803846559,ambiguous,lag,,40.00 ms
+39014,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39014,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39014,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39015,clean,,clean,,,,,,within tolerance,,,
+39015,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39015,lag,40,compatible,lag,lag,lag 0.04s,lag,40.05056311051221,compatible,lag,lag,40.00 ms
+39015,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39015,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39015,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39016,clean,,clean,,,,,,within tolerance,,,
+39016,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39016,lag,40,compatible,lag,lag,lag 0.04s,lag,40.008762120477314,compatible,lag,lag,40.00 ms
+39016,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39016,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39016,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39017,clean,,clean,,,,,,within tolerance,,,
+39017,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39017,lag,40,compatible,lag,lag,lag 0.04s,lag,39.97200915979433,compatible,lag,lag,40.00 ms
+39017,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39017,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39017,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39018,clean,,clean,,,,,,within tolerance,,,
+39018,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39018,lag,40,compatible,lag,lag,lag 0.04s,lag,39.941590118120985,compatible,lag,lag,40.00 ms
+39018,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39018,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39018,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39019,clean,,clean,,,,,,within tolerance,,,
+39019,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39019,lag,40,ambiguous,lag,lag,lag 0.04s,lag,39.99039208016693,ambiguous,lag,,40.00 ms
+39019,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39019,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39019,drift,,unresolved,,,,bias,,unresolved,lag,,15.00 ms
+39020,clean,,clean,,,,,,within tolerance,,,
+39020,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39020,lag,40,compatible,lag,lag,lag 0.04s,lag,39.99676234211765,compatible,lag,lag,40.00 ms
+39020,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39020,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39020,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39021,clean,,clean,,,,,,within tolerance,,,
+39021,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39021,lag,40,compatible,lag,lag,lag 0.04s,lag,40.014471266128616,compatible,lag,lag,40.00 ms
+39021,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39021,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39021,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39022,clean,,clean,,,,,,within tolerance,,,
+39022,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39022,lag,40,compatible,lag,lag,lag 0.04s,lag,39.9477452907763,compatible,lag,lag,40.00 ms
+39022,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39022,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39022,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39023,clean,,clean,,,,,,within tolerance,,,
+39023,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39023,lag,40,compatible,lag,lag,lag 0.04s,lag,39.941590118120985,compatible,lag,lag,40.00 ms
+39023,bias,,ambiguous,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39023,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39023,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39024,clean,,clean,,,,,,within tolerance,,,
+39024,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39024,lag,40,compatible,lag,lag,lag 0.04s,lag,40.05460378477814,compatible,lag,lag,40.00 ms
+39024,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39024,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39024,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39025,clean,,clean,,,,,,within tolerance,,,
+39025,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39025,lag,40,compatible,lag,lag,lag 0.04s,lag,39.975180907378395,compatible,lag,lag,40.00 ms
+39025,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39025,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39025,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39026,clean,,clean,,,,,,within tolerance,,,
+39026,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39026,lag,40,ambiguous,lag,lag,lag 0.04s,lag,40.00622472241007,ambiguous,lag,,40.00 ms
+39026,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39026,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39026,drift,,unresolved,,,,bias,,unresolved,lag,,10.00 ms
+39027,clean,,clean,,,,,,within tolerance,,,
+39027,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39027,lag,40,compatible,lag,lag,lag 0.04s,lag,40.00622472241007,compatible,lag,lag,40.00 ms
+39027,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39027,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39027,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39028,clean,,clean,,,,,,within tolerance,,,
+39028,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39028,lag,40,ambiguous,lag,lag,lag 0.04s,lag,40.05460378477814,ambiguous,lag,,40.00 ms
+39028,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39028,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39028,drift,,unresolved,,,,bias,,unresolved,lag,,10.00 ms
+39029,clean,,clean,,,,,,within tolerance,,,
+39029,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39029,lag,40,compatible,lag,lag,lag 0.04s,lag,40.00960791983307,compatible,lag,lag,40.00 ms
+39029,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39029,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39029,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39030,clean,,clean,,,,,,within tolerance,,,
+39030,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39030,lag,40,compatible,lag,lag,lag 0.04s,lag,40.01214531790032,compatible,lag,lag,40.00 ms
+39030,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39030,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39030,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+39031,clean,,clean,,,,,,within tolerance,,,
+39031,delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+39031,lag,40,ambiguous,lag,lag,lag 0.04s,lag,40.07379285766169,ambiguous,lag,,40.00 ms
+39031,bias,,compatible,bias,bias,bias 8 scales,bias,,unresolved,delay,,10.00 ms
+39031,gain,,compatible,gain,gain,gain 0.85,gain,,unresolved,delay,,10.00 ms
+39031,drift,,unresolved,,,,bias,,unresolved,delay,,10.00 ms
+46500,fresh_lag,35.728684585546155,compatible,lag,lag,lag 0.035s,lag,35.73268470062769,compatible,lag,lag,35.00 ms
+46500,fresh_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46500,fresh_clean,,clean,,,,,,within tolerance,,,
+46501,fresh_lag,26.94422905404184,ambiguous,,lag,,lag,26.95141399710536,ambiguous,lag,,25.00 ms
+46501,fresh_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46501,fresh_clean,,clean,,,,,,within tolerance,,,
+46502,fresh_lag,30.194944639477335,compatible,lag,lag,lag 0.03s,lag,30.20362471072096,compatible,lag,lag,30.00 ms
+46502,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46502,fresh_clean,,clean,,,,,,within tolerance,,,
+46503,fresh_lag,64.83583429824348,compatible,lag,lag,lag 0.065s,lag,64.80560804826199,compatible,lag,lag,65.00 ms
+46503,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46503,fresh_clean,,clean,,,,,,within tolerance,,,
+46504,fresh_lag,45.31808621177102,compatible,lag,lag,lag 0.045s,lag,45.28221136492344,compatible,lag,lag,45.00 ms
+46504,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46504,fresh_clean,,clean,,,,,,within tolerance,,,
+46505,fresh_lag,39.75113896454427,compatible,lag,lag,lag 0.04s,lag,39.7387486003612,compatible,lag,lag,40.00 ms
+46505,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46505,fresh_clean,,clean,,,,,,within tolerance,,,
+46506,fresh_lag,40.76086953119793,ambiguous,lag,lag,lag 0.04s,lag,40.69392825788314,ambiguous,lag,,40.00 ms
+46506,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46506,fresh_clean,,clean,,,,,,within tolerance,,,
+46507,fresh_lag,54.977208430644794,compatible,lag,lag,lag 0.055s,lag,55.04844861212284,compatible,lag,lag,55.00 ms
+46507,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46507,fresh_clean,,clean,,,,,,within tolerance,,,
+46508,fresh_lag,39.55203540235609,compatible,lag,lag,lag 0.04s,lag,39.595856002855854,compatible,lag,lag,40.00 ms
+46508,fresh_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46508,fresh_clean,,clean,,,,,,within tolerance,,,
+46509,fresh_lag,49.166815875585286,ambiguous,lag,lag,lag 0.05s,lag,49.09230214977092,ambiguous,lag,,50.00 ms
+46509,fresh_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46509,fresh_clean,,clean,,,,,,within tolerance,,,
+46510,fresh_lag,24.383052634775865,ambiguous,lag,lag,lag 0.025s,lag,24.425825036837427,ambiguous,lag,,25.00 ms
+46510,fresh_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46510,fresh_clean,,clean,,,,,,within tolerance,,,
+46511,fresh_lag,29.79786533887807,compatible,lag,lag,lag 0.03s,lag,29.774780974477583,compatible,lag,lag,30.00 ms
+46511,fresh_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46511,fresh_clean,,clean,,,,,,within tolerance,,,
+46512,fresh_lag,71.493824939358,ambiguous,lag,lag,lag 0.07s,lag,71.42585795197837,ambiguous,lag,,70.00 ms
+46512,fresh_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46512,fresh_clean,,clean,,,,,,within tolerance,,,
+46513,fresh_lag,62.34936811283261,ambiguous,,lag,,lag,62.377363797607515,ambiguous,lag,,60.00 ms
+46513,fresh_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46513,fresh_clean,,clean,,,,,,within tolerance,,,
+46514,fresh_lag,41.5656583161032,ambiguous,lag,lag,lag 0.04s,lag,41.519146151818525,ambiguous,lag,,40.00 ms
+46514,fresh_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46514,fresh_clean,,clean,,,,,,within tolerance,,,
+46515,fresh_lag,52.73468929252279,ambiguous,,lag,,lag,52.6932009783303,ambiguous,lag,,55.00 ms
+46515,fresh_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46515,fresh_clean,,clean,,,,,,within tolerance,,,
+46516,fresh_lag,24.300216574435815,ambiguous,lag,lag,lag 0.025s,lag,24.28446916755608,ambiguous,lag,,25.00 ms
+46516,fresh_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46516,fresh_clean,,clean,,,,,,within tolerance,,,
+46517,fresh_lag,57.13436861334021,ambiguous,,lag,,lag,57.14340528851069,ambiguous,lag,,55.00 ms
+46517,fresh_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46517,fresh_clean,,clean,,,,,,within tolerance,,,
+46518,fresh_lag,27.55022352058782,ambiguous,,lag,,lag,27.59099802024151,ambiguous,lag,,30.00 ms
+46518,fresh_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46518,fresh_clean,,clean,,,,,,within tolerance,,,
+46519,fresh_lag,38.31030911610113,compatible,lag,lag,lag 0.04s,lag,38.27920426531701,compatible,lag,lag,40.00 ms
+46519,fresh_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46519,fresh_clean,,clean,,,,,,within tolerance,,,
+46520,fresh_lag,40.10985727657158,compatible,lag,lag,lag 0.04s,lag,40.10840455317272,compatible,lag,lag,40.00 ms
+46520,fresh_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46520,fresh_clean,,clean,,,,,,within tolerance,,,
+46521,fresh_lag,72.0653214924686,ambiguous,,lag,,lag,72.0809119493936,ambiguous,lag,,70.00 ms
+46521,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46521,fresh_clean,,clean,,,,,,within tolerance,,,
+46522,fresh_lag,41.554820588829685,ambiguous,lag,lag,lag 0.04s,lag,41.52823849489283,ambiguous,lag,,40.00 ms
+46522,fresh_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46522,fresh_clean,,clean,,,,,,within tolerance,,,
+46523,fresh_lag,55.72524876423587,ambiguous,lag,lag,lag 0.055s,lag,55.739028195795804,ambiguous,lag,,55.00 ms
+46523,fresh_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46523,fresh_clean,,clean,,,,,,within tolerance,,,
+46524,fresh_lag,62.95778367434281,ambiguous,,lag,,lag,62.93621548756035,ambiguous,lag,,65.00 ms
+46524,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46524,fresh_clean,,clean,,,,,,within tolerance,,,
+46525,fresh_lag,29.622439585635124,compatible,lag,lag,lag 0.03s,lag,29.667041912695538,compatible,lag,lag,30.00 ms
+46525,fresh_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46525,fresh_clean,,clean,,,,,,within tolerance,,,
+46526,fresh_lag,26.793344089327515,ambiguous,,lag,,lag,26.780596392257408,ambiguous,lag,,25.00 ms
+46526,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46526,fresh_clean,,clean,,,,,,within tolerance,,,
+46527,fresh_lag,65.43598672782778,ambiguous,lag,lag,lag 0.065s,lag,65.44977255965418,ambiguous,lag,,65.00 ms
+46527,fresh_delay,,compatible,delay,delay,delay 0.03s,delay,,compatible,delay,delay,30.00 ms
+46527,fresh_clean,,clean,,,,,,within tolerance,,,
+46528,fresh_lag,60.43134104399157,compatible,lag,lag,lag 0.06s,lag,60.453578656755035,compatible,lag,lag,60.00 ms
+46528,fresh_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46528,fresh_clean,,clean,,,,,,within tolerance,,,
+46529,fresh_lag,24.493564782721368,ambiguous,lag,lag,lag 0.025s,lag,24.416323009700193,ambiguous,lag,,25.00 ms
+46529,fresh_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46529,fresh_clean,,clean,,,,,,within tolerance,,,
+46530,fresh_lag,57.35785410972322,ambiguous,,lag,,lag,57.3154552494512,ambiguous,lag,,55.00 ms
+46530,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46530,fresh_clean,,clean,,,,,,within tolerance,,,
+46531,fresh_lag,51.03476424664906,ambiguous,lag,lag,lag 0.05s,lag,51.043608886157806,ambiguous,lag,,50.00 ms
+46531,fresh_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46531,fresh_clean,,clean,,,,,,within tolerance,,,
+46532,fresh_lag,52.63220847868157,ambiguous,,lag,,lag,52.57098131947276,ambiguous,lag,,55.00 ms
+46532,fresh_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46532,fresh_clean,,clean,,,,,,within tolerance,,,
+46533,fresh_lag,58.17481234087789,ambiguous,,lag,,lag,58.23546057988689,ambiguous,lag,,60.00 ms
+46533,fresh_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46533,fresh_clean,,clean,,,,,,within tolerance,,,
+46534,fresh_lag,24.944550935523015,ambiguous,lag,lag,lag 0.025s,lag,24.941590118120985,ambiguous,lag,,25.00 ms
+46534,fresh_delay,,ambiguous,delay,delay,delay 0.03s,delay,,ambiguous,delay,,30.00 ms
+46534,fresh_clean,,clean,,,,,,within tolerance,,,
+46535,fresh_lag,57.53365239330904,ambiguous,,lag,,lag,57.54367785901999,ambiguous,lag,,60.00 ms
+46535,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46535,fresh_clean,,clean,,,,,,within tolerance,,,
+46536,fresh_lag,29.4334335823036,compatible,lag,lag,lag 0.03s,lag,29.482874058836885,compatible,lag,lag,30.00 ms
+46536,fresh_delay,,compatible,delay,delay,delay 0.03s,delay,,compatible,delay,delay,30.00 ms
+46536,fresh_clean,,clean,,,,,,within tolerance,,,
+46537,fresh_lag,43.339350510714546,ambiguous,,lag,,lag,43.270191215932314,ambiguous,lag,,45.00 ms
+46537,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46537,fresh_clean,,clean,,,,,,within tolerance,,,
+46538,fresh_lag,30.93395898532376,compatible,lag,lag,lag 0.03s,lag,30.896279558926476,compatible,lag,lag,30.00 ms
+46538,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46538,fresh_clean,,clean,,,,,,within tolerance,,,
+46539,fresh_lag,28.30591426331037,compatible,lag,lag,lag 0.03s,lag,28.303289723533435,compatible,lag,lag,30.00 ms
+46539,fresh_delay,,ambiguous,delay,delay,delay 0.03s,delay,,ambiguous,delay,,30.00 ms
+46539,fresh_clean,,clean,,,,,,within tolerance,,,
+46540,fresh_lag,52.50321073196574,ambiguous,,lag,,lag,52.40043826128153,ambiguous,lag,,50.00 ms
+46540,fresh_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46540,fresh_clean,,clean,,,,,,within tolerance,,,
+46541,fresh_lag,73.66964599739707,ambiguous,lag,lag,lag 0.075s,lag,73.73594887491869,ambiguous,lag,,75.00 ms
+46541,fresh_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46541,fresh_clean,,clean,,,,,,within tolerance,,,
+46542,fresh_lag,55.79295168598718,ambiguous,lag,lag,lag 0.055s,lag,55.74820644036717,ambiguous,lag,,55.00 ms
+46542,fresh_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46542,fresh_clean,,clean,,,,,,within tolerance,,,
+46543,fresh_lag,41.958825861102596,ambiguous,,lag,,lag,42.01716168139986,ambiguous,lag,,40.00 ms
+46543,fresh_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46543,fresh_clean,,clean,,,,,,within tolerance,,,
+46544,fresh_lag,55.60184503946793,compatible,lag,lag,lag 0.055s,lag,55.565082620088276,compatible,lag,lag,55.00 ms
+46544,fresh_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46544,fresh_clean,,clean,,,,,,within tolerance,,,
+46545,fresh_lag,58.45745254471684,ambiguous,lag,lag,lag 0.06s,lag,58.41957634563823,ambiguous,lag,,60.00 ms
+46545,fresh_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46545,fresh_clean,,clean,,,,,,within tolerance,,,
+46546,fresh_lag,63.49091731890405,ambiguous,lag,lag,lag 0.065s,lag,63.55897052207787,ambiguous,lag,,65.00 ms
+46546,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46546,fresh_clean,,clean,,,,,,within tolerance,,,
+46547,fresh_lag,37.62380564577693,ambiguous,,lag,,lag,37.61407248391553,ambiguous,lag,,40.00 ms
+46547,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46547,fresh_clean,,clean,,,,,,within tolerance,,,
+46548,fresh_lag,62.743211972566954,ambiguous,,lag,,lag,62.721059494610266,ambiguous,lag,,65.00 ms
+46548,fresh_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46548,fresh_clean,,clean,,,,,,within tolerance,,,
+46549,fresh_lag,42.80633507280002,ambiguous,,lag,,lag,42.808503088746036,ambiguous,lag,,45.00 ms
+46549,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46549,fresh_clean,,clean,,,,,,within tolerance,,,
+46550,fresh_lag,68.69623640034771,ambiguous,lag,lag,lag 0.07s,lag,68.7648514247784,ambiguous,lag,,70.00 ms
+46550,fresh_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46550,fresh_clean,,clean,,,,,,within tolerance,,,
+46551,fresh_lag,53.70383054318833,ambiguous,lag,lag,lag 0.055s,lag,53.69072689906186,ambiguous,lag,,55.00 ms
+46551,fresh_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46551,fresh_clean,,clean,,,,,,within tolerance,,,
+46552,fresh_lag,72.62141550487303,ambiguous,,lag,,lag,72.6501048580319,ambiguous,lag,,75.00 ms
+46552,fresh_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46552,fresh_clean,,clean,,,,,,within tolerance,,,
+46553,fresh_lag,34.08405180165124,compatible,lag,lag,lag 0.035s,lag,34.0687965266597,compatible,lag,lag,35.00 ms
+46553,fresh_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46553,fresh_clean,,clean,,,,,,within tolerance,,,
+46554,fresh_lag,24.701297022331918,ambiguous,lag,lag,lag 0.025s,lag,24.738748600361195,ambiguous,lag,,25.00 ms
+46554,fresh_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46554,fresh_clean,,clean,,,,,,within tolerance,,,
+46555,fresh_lag,44.94054778406475,ambiguous,lag,lag,lag 0.045s,lag,45.012145317900305,ambiguous,lag,,45.00 ms
+46555,fresh_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46555,fresh_clean,,clean,,,,,,within tolerance,,,
+46556,fresh_lag,62.95346817070439,ambiguous,,lag,,lag,62.85976645907335,ambiguous,lag,,65.00 ms
+46556,fresh_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46556,fresh_clean,,clean,,,,,,within tolerance,,,
+46557,fresh_lag,70.65622112267712,ambiguous,lag,lag,lag 0.07s,lag,70.69724042137587,ambiguous,lag,,70.00 ms
+46557,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46557,fresh_clean,,clean,,,,,,within tolerance,,,
+46558,fresh_lag,45.77993481819091,compatible,lag,lag,lag 0.045s,lag,45.75201253746804,compatible,lag,lag,45.00 ms
+46558,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46558,fresh_clean,,clean,,,,,,within tolerance,,,
+46559,fresh_lag,64.60691091740493,compatible,lag,lag,lag 0.065s,lag,64.56262368715352,compatible,lag,lag,65.00 ms
+46559,fresh_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46559,fresh_clean,,clean,,,,,,within tolerance,,,
+46560,fresh_lag,55.43701952748474,ambiguous,lag,lag,lag 0.055s,lag,55.52743412081131,ambiguous,lag,,55.00 ms
+46560,fresh_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46560,fresh_clean,,clean,,,,,,within tolerance,,,
+46561,fresh_lag,52.89035724861761,ambiguous,,lag,,lag,52.83340130728088,ambiguous,lag,,55.00 ms
+46561,fresh_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46561,fresh_clean,,clean,,,,,,within tolerance,,,
+46562,fresh_lag,65.41610820003676,compatible,lag,lag,lag 0.065s,lag,65.42056605065098,compatible,lag,lag,65.00 ms
+46562,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46562,fresh_clean,,clean,,,,,,within tolerance,,,
+46563,fresh_lag,67.6338793182307,ambiguous,,lag,,lag,67.57436451689574,ambiguous,lag,,70.00 ms
+46563,fresh_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46563,fresh_clean,,clean,,,,,,within tolerance,,,
+46564,fresh_lag,35.80736983540788,compatible,lag,lag,lag 0.035s,lag,35.88081728945421,compatible,lag,lag,35.00 ms
+46564,fresh_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46564,fresh_clean,,clean,,,,,,within tolerance,,,
+46565,fresh_lag,44.14796803045995,compatible,lag,lag,lag 0.045s,lag,44.18775192862863,compatible,lag,lag,45.00 ms
+46565,fresh_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46565,fresh_clean,,clean,,,,,,within tolerance,,,
+46566,fresh_lag,27.23299775388249,ambiguous,,lag,,lag,27.196254532630046,ambiguous,lag,,25.00 ms
+46566,fresh_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46566,fresh_clean,,clean,,,,,,within tolerance,,,
+46567,fresh_lag,28.678564996630595,ambiguous,lag,lag,lag 0.03s,lag,28.69072689906186,ambiguous,lag,,30.00 ms
+46567,fresh_delay,,ambiguous,,delay,,delay,,ambiguous,delay,,20.00 ms
+46567,fresh_clean,,clean,,,,,,within tolerance,,,
+46568,fresh_lag,40.11605738069372,compatible,lag,lag,lag 0.04s,lag,40.08288520073598,compatible,lag,lag,40.00 ms
+46568,fresh_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46568,fresh_clean,,clean,,,,,,within tolerance,,,
+46569,fresh_lag,73.65323833263612,ambiguous,lag,lag,lag 0.075s,lag,73.70309671463967,ambiguous,lag,,75.00 ms
+46569,fresh_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46569,fresh_clean,,clean,,,,,,within tolerance,,,
+46570,fresh_lag,44.17873043844432,compatible,lag,lag,lag 0.045s,lag,44.16084493662388,compatible,lag,lag,45.00 ms
+46570,fresh_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46570,fresh_clean,,clean,,,,,,within tolerance,,,
+46571,fresh_lag,55.74828276112395,compatible,lag,lag,lag 0.055s,lag,55.74820644036717,compatible,lag,lag,55.00 ms
+46571,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46571,fresh_clean,,clean,,,,,,within tolerance,,,
+46572,fresh_lag,56.88966510855016,ambiguous,,lag,,lag,56.80128874133963,ambiguous,lag,,55.00 ms
+46572,fresh_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46572,fresh_clean,,clean,,,,,,within tolerance,,,
+46573,fresh_lag,69.01984331492564,ambiguous,lag,lag,lag 0.07s,lag,69.05991563342434,ambiguous,lag,,70.00 ms
+46573,fresh_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46573,fresh_clean,,clean,,,,,,within tolerance,,,
+46574,fresh_lag,54.58795514153732,compatible,lag,lag,lag 0.055s,lag,54.619881990805084,compatible,lag,lag,55.00 ms
+46574,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46574,fresh_clean,,clean,,,,,,within tolerance,,,
+46575,fresh_lag,66.30534407804636,ambiguous,lag,lag,lag 0.065s,lag,66.30758150222665,ambiguous,lag,,65.00 ms
+46575,fresh_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46575,fresh_clean,,clean,,,,,,within tolerance,,,
+46576,fresh_lag,42.891849724163606,ambiguous,,lag,,lag,42.972133670503936,ambiguous,lag,,45.00 ms
+46576,fresh_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46576,fresh_clean,,clean,,,,,,within tolerance,,,
+46577,fresh_lag,71.66558512618224,ambiguous,,lag,,lag,71.62490741422816,ambiguous,lag,,70.00 ms
+46577,fresh_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46577,fresh_clean,,clean,,,,,,within tolerance,,,
+46578,fresh_lag,42.31206369470123,ambiguous,,lag,,lag,42.268979235633566,ambiguous,lag,,40.00 ms
+46578,fresh_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46578,fresh_clean,,clean,,,,,,within tolerance,,,
+46579,fresh_lag,59.831304891608085,ambiguous,lag,lag,lag 0.06s,lag,59.805608048262,ambiguous,lag,,60.00 ms
+46579,fresh_delay,,ambiguous,delay,delay,delay 0.03s,delay,,ambiguous,delay,,30.00 ms
+46579,fresh_clean,,clean,,,,,,within tolerance,,,
+46580,fresh_lag,29.336016938456975,compatible,lag,lag,lag 0.03s,lag,29.355134712557756,compatible,lag,lag,30.00 ms
+46580,fresh_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46580,fresh_clean,,clean,,,,,,within tolerance,,,
+46581,fresh_lag,22.858175950770228,ambiguous,,lag,,lag,22.87733992303128,ambiguous,lag,,25.00 ms
+46581,fresh_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46581,fresh_clean,,clean,,,,,,within tolerance,,,
+46582,fresh_lag,64.09902636751968,ambiguous,lag,lag,lag 0.065s,lag,64.0718625493243,ambiguous,lag,,65.00 ms
+46582,fresh_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46582,fresh_clean,,clean,,,,,,within tolerance,,,
+46583,fresh_lag,50.71506828132125,compatible,lag,lag,lag 0.05s,lag,50.72060562857841,compatible,lag,lag,50.00 ms
+46583,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46583,fresh_clean,,clean,,,,,,within tolerance,,,
+46584,fresh_lag,39.64687012972807,compatible,lag,lag,lag 0.04s,lag,39.588666708331985,compatible,lag,lag,40.00 ms
+46584,fresh_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46584,fresh_clean,,clean,,,,,,within tolerance,,,
+46585,fresh_lag,41.4343124604776,ambiguous,lag,lag,lag 0.04s,lag,41.45720539060081,ambiguous,lag,,40.00 ms
+46585,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46585,fresh_clean,,clean,,,,,,within tolerance,,,
+46586,fresh_lag,59.755032192088386,ambiguous,lag,lag,lag 0.06s,lag,59.75141576727502,ambiguous,lag,,60.00 ms
+46586,fresh_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46586,fresh_clean,,clean,,,,,,within tolerance,,,
+46587,fresh_lag,44.6333881376359,ambiguous,lag,lag,lag 0.045s,lag,44.660169792930084,ambiguous,lag,,45.00 ms
+46587,fresh_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46587,fresh_clean,,clean,,,,,,within tolerance,,,
+46588,fresh_lag,59.53228169717838,compatible,lag,lag,lag 0.06s,lag,59.61131827232813,compatible,lag,lag,60.00 ms
+46588,fresh_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46588,fresh_clean,,clean,,,,,,within tolerance,,,
+46589,fresh_lag,67.81415693041738,ambiguous,,lag,,lag,67.77155305536769,ambiguous,lag,,70.00 ms
+46589,fresh_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46589,fresh_clean,,clean,,,,,,within tolerance,,,
+46590,fresh_lag,34.49525688179767,ambiguous,lag,lag,lag 0.035s,lag,34.50687361555625,ambiguous,lag,,35.00 ms
+46590,fresh_delay,,ambiguous,delay,delay,delay 0.03s,delay,,ambiguous,delay,,30.00 ms
+46590,fresh_clean,,clean,,,,,,within tolerance,,,
+46591,fresh_lag,53.38508653636948,ambiguous,,lag,,lag,53.381964705537285,ambiguous,lag,,55.00 ms
+46591,fresh_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46591,fresh_clean,,clean,,,,,,within tolerance,,,
+46592,fresh_lag,62.21260313523305,ambiguous,,lag,,lag,62.13685034350364,ambiguous,lag,,60.00 ms
+46592,fresh_delay,,ambiguous,delay,delay,delay 0.03s,delay,,ambiguous,delay,,30.00 ms
+46592,fresh_clean,,clean,,,,,,within tolerance,,,
+46593,fresh_lag,27.47991105741227,ambiguous,,lag,,lag,27.450824445167637,ambiguous,lag,,25.00 ms
+46593,fresh_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46593,fresh_clean,,clean,,,,,,within tolerance,,,
+46594,fresh_lag,65.69479067125141,compatible,lag,lag,lag 0.065s,lag,65.73649079772856,compatible,lag,lag,65.00 ms
+46594,fresh_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46594,fresh_clean,,clean,,,,,,within tolerance,,,
+46595,fresh_lag,47.46186524151314,ambiguous,,lag,,lag,47.493451914464956,ambiguous,lag,,50.00 ms
+46595,fresh_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46595,fresh_clean,,clean,,,,,,within tolerance,,,
+46596,fresh_lag,37.137015603865855,ambiguous,,lag,,lag,37.11103033582719,ambiguous,lag,,35.00 ms
+46596,fresh_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46596,fresh_clean,,clean,,,,,,within tolerance,,,
+46597,fresh_lag,31.302963482725357,compatible,lag,lag,lag 0.03s,lag,31.343924443293965,compatible,lag,lag,30.00 ms
+46597,fresh_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46597,fresh_clean,,clean,,,,,,within tolerance,,,
+46598,fresh_lag,28.372193227161628,ambiguous,,lag,,lag,28.351007127555402,ambiguous,lag,,30.00 ms
+46598,fresh_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46598,fresh_clean,,clean,,,,,,within tolerance,,,
+46599,fresh_lag,70.07421781138873,ambiguous,lag,lag,lag 0.07s,lag,70.09894217288029,ambiguous,lag,,70.00 ms
+46599,fresh_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46599,fresh_clean,,clean,,,,,,within tolerance,,,
+46600,confirm_lag,25.616623085853803,ambiguous,lag,lag,lag 0.025s,lag,25.573329163806825,ambiguous,lag,,25.00 ms
+46600,confirm_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46600,confirm_clean,,clean,,,,,,within tolerance,,,
+46601,confirm_lag,60.86315716952461,ambiguous,lag,lag,lag 0.06s,lag,60.812248071371364,ambiguous,lag,,60.00 ms
+46601,confirm_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46601,confirm_clean,,clean,,,,,,within tolerance,,,
+46602,confirm_lag,58.61324061823477,ambiguous,lag,lag,lag 0.06s,lag,58.64255598262898,ambiguous,lag,,60.00 ms
+46602,confirm_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46602,confirm_clean,,clean,,,,,,within tolerance,,,
+46603,confirm_lag,49.60023556682245,compatible,lag,lag,lag 0.05s,lag,49.597547601567356,compatible,lag,lag,50.00 ms
+46603,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46603,confirm_clean,,clean,,,,,,within tolerance,,,
+46604,confirm_lag,69.62372662110022,ambiguous,lag,lag,lag 0.07s,lag,69.55191903905732,ambiguous,lag,,70.00 ms
+46604,confirm_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46604,confirm_clean,,clean,,,,,,within tolerance,,,
+46605,confirm_lag,47.06678990468849,ambiguous,,lag,,lag,47.04451614586651,ambiguous,lag,,45.00 ms
+46605,confirm_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46605,confirm_clean,,clean,,,,,,within tolerance,,,
+46606,confirm_lag,36.52586970442188,ambiguous,lag,lag,lag 0.035s,lag,36.50376317603586,ambiguous,lag,,35.00 ms
+46606,confirm_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46606,confirm_clean,,clean,,,,,,within tolerance,,,
+46607,confirm_lag,45.521733496082575,compatible,lag,lag,lag 0.045s,lag,45.536936147948545,compatible,lag,lag,45.00 ms
+46607,confirm_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46607,confirm_clean,,clean,,,,,,within tolerance,,,
+46608,confirm_lag,44.74743926073676,compatible,lag,lag,lag 0.045s,lag,44.805608048262,compatible,lag,lag,45.00 ms
+46608,confirm_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46608,confirm_clean,,clean,,,,,,within tolerance,,,
+46609,confirm_lag,51.47234444530424,ambiguous,lag,lag,lag 0.05s,lag,51.441029477922115,ambiguous,lag,,50.00 ms
+46609,confirm_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46609,confirm_clean,,clean,,,,,,within tolerance,,,
+46610,confirm_lag,43.43792885549674,compatible,lag,lag,lag 0.045s,lag,43.43394171907103,compatible,lag,lag,45.00 ms
+46610,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46610,confirm_clean,,clean,,,,,,within tolerance,,,
+46611,confirm_lag,56.872947324181894,ambiguous,,lag,,lag,56.90832118071071,ambiguous,lag,,55.00 ms
+46611,confirm_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46611,confirm_clean,,clean,,,,,,within tolerance,,,
+46612,confirm_lag,52.99937236439894,ambiguous,,lag,,lag,52.98283831860014,ambiguous,lag,,55.00 ms
+46612,confirm_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46612,confirm_clean,,clean,,,,,,within tolerance,,,
+46613,confirm_lag,43.63634905609487,ambiguous,lag,lag,lag 0.045s,lag,43.65982879134717,ambiguous,lag,,45.00 ms
+46613,confirm_delay,,compatible,delay,delay,delay 0.03s,delay,,compatible,delay,delay,30.00 ms
+46613,confirm_clean,,clean,,,,,,within tolerance,,,
+46614,confirm_lag,39.38237670584947,compatible,lag,lag,lag 0.04s,lag,39.35695185961112,compatible,lag,lag,40.00 ms
+46614,confirm_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46614,confirm_clean,,clean,,,,,,within tolerance,,,
+46615,confirm_lag,68.51920842322102,ambiguous,lag,lag,lag 0.07s,lag,68.59733545223004,ambiguous,lag,,70.00 ms
+46615,confirm_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46615,confirm_clean,,clean,,,,,,within tolerance,,,
+46616,confirm_lag,29.041913081096425,ambiguous,lag,lag,lag 0.03s,lag,29.137473121613862,ambiguous,lag,,30.00 ms
+46616,confirm_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46616,confirm_clean,,clean,,,,,,within tolerance,,,
+46617,confirm_lag,71.1629542255463,ambiguous,lag,lag,lag 0.07s,lag,71.14395092046874,ambiguous,lag,,70.00 ms
+46617,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46617,confirm_clean,,clean,,,,,,within tolerance,,,
+46618,confirm_lag,45.60581132242403,ambiguous,lag,lag,lag 0.045s,lag,45.64896873587912,ambiguous,lag,,45.00 ms
+46618,confirm_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46618,confirm_clean,,clean,,,,,,within tolerance,,,
+46619,confirm_lag,32.94260683965918,ambiguous,,lag,,lag,32.93071779174797,ambiguous,lag,,35.00 ms
+46619,confirm_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46619,confirm_clean,,clean,,,,,,within tolerance,,,
+46620,confirm_lag,54.199528909433035,ambiguous,lag,lag,lag 0.055s,lag,54.17490635091321,ambiguous,lag,,55.00 ms
+46620,confirm_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46620,confirm_clean,,clean,,,,,,within tolerance,,,
+46621,confirm_lag,66.3016608896281,ambiguous,lag,lag,lag 0.065s,lag,66.35744401737101,ambiguous,lag,,65.00 ms
+46621,confirm_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46621,confirm_clean,,clean,,,,,,within tolerance,,,
+46622,confirm_lag,33.67629061266292,compatible,lag,lag,lag 0.035s,lag,33.712874411244684,compatible,lag,lag,35.00 ms
+46622,confirm_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46622,confirm_clean,,clean,,,,,,within tolerance,,,
+46623,confirm_lag,60.31764531167953,compatible,lag,lag,lag 0.06s,lag,60.35909857364307,compatible,lag,lag,60.00 ms
+46623,confirm_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46623,confirm_clean,,clean,,,,,,within tolerance,,,
+46624,confirm_lag,24.94163471530518,ambiguous,lag,lag,lag 0.025s,lag,24.96233532966296,ambiguous,lag,,25.00 ms
+46624,confirm_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46624,confirm_clean,,clean,,,,,,within tolerance,,,
+46625,confirm_lag,60.851649156611714,ambiguous,lag,lag,lag 0.06s,lag,60.91671915937311,ambiguous,lag,,60.00 ms
+46625,confirm_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46625,confirm_clean,,clean,,,,,,within tolerance,,,
+46626,confirm_lag,33.112416213288725,ambiguous,,lag,,lag,33.10198699893749,ambiguous,lag,,35.00 ms
+46626,confirm_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46626,confirm_clean,,clean,,,,,,within tolerance,,,
+46627,confirm_lag,60.442889474929586,ambiguous,lag,lag,lag 0.06s,lag,60.37631191209404,ambiguous,lag,,60.00 ms
+46627,confirm_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46627,confirm_clean,,clean,,,,,,within tolerance,,,
+46628,confirm_lag,68.49009058142398,ambiguous,lag,lag,lag 0.07s,lag,68.50066405496688,ambiguous,lag,,70.00 ms
+46628,confirm_delay,,ambiguous,delay,delay,delay 0.03s,delay,,ambiguous,delay,,30.00 ms
+46628,confirm_clean,,clean,,,,,,within tolerance,,,
+46629,confirm_lag,63.91778771169957,ambiguous,lag,lag,lag 0.065s,lag,63.93564590230022,ambiguous,lag,,65.00 ms
+46629,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46629,confirm_clean,,clean,,,,,,within tolerance,,,
+46630,confirm_lag,73.4050438058798,ambiguous,lag,lag,lag 0.075s,lag,73.40123307211044,ambiguous,lag,,75.00 ms
+46630,confirm_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46630,confirm_clean,,clean,,,,,,within tolerance,,,
+46631,confirm_lag,35.40186902669038,compatible,lag,lag,lag 0.035s,lag,35.40245239843265,compatible,lag,lag,35.00 ms
+46631,confirm_delay,,compatible,delay,delay,delay 0.03s,delay,,compatible,delay,delay,30.00 ms
+46631,confirm_clean,,clean,,,,,,within tolerance,,,
+46632,confirm_lag,24.912127260069663,ambiguous,lag,lag,lag 0.025s,lag,24.903595225186965,ambiguous,lag,,25.00 ms
+46632,confirm_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46632,confirm_clean,,clean,,,,,,within tolerance,,,
+46633,confirm_lag,41.465668641676125,compatible,lag,lag,lag 0.04s,lag,41.462490810598304,compatible,lag,lag,40.00 ms
+46633,confirm_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46633,confirm_clean,,clean,,,,,,within tolerance,,,
+46634,confirm_lag,32.773691273220166,ambiguous,,lag,,lag,32.77615208936459,ambiguous,lag,,35.00 ms
+46634,confirm_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46634,confirm_clean,,clean,,,,,,within tolerance,,,
+46635,confirm_lag,32.81334401029844,ambiguous,,lag,,lag,32.81801833149821,ambiguous,lag,,35.00 ms
+46635,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46635,confirm_clean,,clean,,,,,,within tolerance,,,
+46636,confirm_lag,60.11553491468132,ambiguous,lag,lag,lag 0.06s,lag,60.070039623020556,ambiguous,lag,,60.00 ms
+46636,confirm_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46636,confirm_clean,,clean,,,,,,within tolerance,,,
+46637,confirm_lag,59.34467252864472,compatible,lag,lag,lag 0.06s,lag,59.41632300970019,compatible,lag,lag,60.00 ms
+46637,confirm_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46637,confirm_clean,,clean,,,,,,within tolerance,,,
+46638,confirm_lag,25.87766699330445,compatible,lag,lag,lag 0.025s,lag,25.83915506337612,compatible,lag,lag,25.00 ms
+46638,confirm_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46638,confirm_clean,,clean,,,,,,within tolerance,,,
+46639,confirm_lag,62.16202325470657,ambiguous,,lag,,lag,62.13050684833553,ambiguous,lag,,60.00 ms
+46639,confirm_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46639,confirm_clean,,clean,,,,,,within tolerance,,,
+46640,confirm_lag,36.07923940834979,ambiguous,lag,lag,lag 0.035s,lag,36.06689149576702,ambiguous,lag,,35.00 ms
+46640,confirm_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46640,confirm_clean,,clean,,,,,,within tolerance,,,
+46641,confirm_lag,34.406251794630364,ambiguous,lag,lag,lag 0.035s,lag,34.48287405883689,ambiguous,lag,,35.00 ms
+46641,confirm_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46641,confirm_clean,,clean,,,,,,within tolerance,,,
+46642,confirm_lag,55.30367700537786,ambiguous,lag,lag,lag 0.055s,lag,55.29886303973974,ambiguous,lag,,55.00 ms
+46642,confirm_delay,,ambiguous,delay,delay,delay 0.03s,delay,,ambiguous,delay,,30.00 ms
+46642,confirm_clean,,clean,,,,,,within tolerance,,,
+46643,confirm_lag,25.177955873421354,ambiguous,lag,lag,lag 0.025s,lag,25.191008754315007,ambiguous,lag,,25.00 ms
+46643,confirm_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46643,confirm_clean,,clean,,,,,,within tolerance,,,
+46644,confirm_lag,40.347090239702275,compatible,lag,lag,lag 0.04s,lag,40.34152180578142,compatible,lag,lag,40.00 ms
+46644,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46644,confirm_clean,,clean,,,,,,within tolerance,,,
+46645,confirm_lag,57.92874845803957,ambiguous,,lag,,lag,57.953792255421995,ambiguous,lag,,60.00 ms
+46645,confirm_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46645,confirm_clean,,clean,,,,,,within tolerance,,,
+46646,confirm_lag,51.25722739223053,ambiguous,lag,lag,lag 0.05s,lag,51.242959003647336,ambiguous,lag,,50.00 ms
+46646,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46646,confirm_clean,,clean,,,,,,within tolerance,,,
+46647,confirm_lag,28.091474893044467,ambiguous,,lag,,lag,28.156910268625467,ambiguous,lag,,30.00 ms
+46647,confirm_delay,,ambiguous,,delay,,delay,,ambiguous,delay,,20.00 ms
+46647,confirm_clean,,clean,,,,,,within tolerance,,,
+46648,confirm_lag,32.62461285804467,ambiguous,,lag,,lag,32.52762749468317,ambiguous,lag,,35.00 ms
+46648,confirm_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46648,confirm_clean,,clean,,,,,,within tolerance,,,
+46649,confirm_lag,68.79811766261116,ambiguous,lag,lag,lag 0.07s,lag,68.77648116591995,ambiguous,lag,,70.00 ms
+46649,confirm_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46649,confirm_clean,,clean,,,,,,within tolerance,,,
+46650,confirm_lag,73.71276049479229,ambiguous,lag,lag,lag 0.075s,lag,73.642555982629,ambiguous,lag,,75.00 ms
+46650,confirm_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46650,confirm_clean,,clean,,,,,,within tolerance,,,
+46651,confirm_lag,72.4374116870015,ambiguous,,lag,,lag,72.36184205786806,ambiguous,lag,,70.00 ms
+46651,confirm_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46651,confirm_clean,,clean,,,,,,within tolerance,,,
+46652,confirm_lag,26.114860097991,ambiguous,lag,lag,lag 0.025s,lag,26.131581104890923,ambiguous,lag,,25.00 ms
+46652,confirm_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46652,confirm_clean,,clean,,,,,,within tolerance,,,
+46653,confirm_lag,22.943572048018286,ambiguous,,lag,,lag,22.949986158321117,ambiguous,lag,,25.00 ms
+46653,confirm_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46653,confirm_clean,,clean,,,,,,within tolerance,,,
+46654,confirm_lag,55.25287114120926,compatible,lag,lag,lag 0.055s,lag,55.234099918757785,compatible,lag,lag,55.00 ms
+46654,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46654,confirm_clean,,clean,,,,,,within tolerance,,,
+46655,confirm_lag,23.307679522453128,ambiguous,,lag,,lag,23.317351137822765,ambiguous,lag,,25.00 ms
+46655,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46655,confirm_clean,,clean,,,,,,within tolerance,,,
+46656,confirm_lag,26.044590192136006,ambiguous,lag,lag,lag 0.025s,lag,26.04107148809056,ambiguous,lag,,25.00 ms
+46656,confirm_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46656,confirm_clean,,clean,,,,,,within tolerance,,,
+46657,confirm_lag,49.8169687896934,compatible,lag,lag,lag 0.05s,lag,49.81533474085312,compatible,lag,lag,50.00 ms
+46657,confirm_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46657,confirm_clean,,clean,,,,,,within tolerance,,,
+46658,confirm_lag,28.228716646444976,ambiguous,,lag,,lag,28.303289723533435,ambiguous,lag,,30.00 ms
+46658,confirm_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46658,confirm_clean,,clean,,,,,,within tolerance,,,
+46659,confirm_lag,23.25614069750617,compatible,lag,lag,lag 0.025s,lag,23.299906526110444,compatible,lag,lag,25.00 ms
+46659,confirm_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46659,confirm_clean,,clean,,,,,,within tolerance,,,
+46660,confirm_lag,43.94194184175986,ambiguous,lag,lag,lag 0.045s,lag,43.888188629073774,ambiguous,lag,,45.00 ms
+46660,confirm_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46660,confirm_clean,,clean,,,,,,within tolerance,,,
+46661,confirm_lag,23.41394011906171,ambiguous,,lag,,lag,23.344108576560078,ambiguous,lag,,25.00 ms
+46661,confirm_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46661,confirm_clean,,clean,,,,,,within tolerance,,,
+46662,confirm_lag,50.997830677446906,compatible,lag,lag,lag 0.05s,lag,51.007569904233954,compatible,lag,lag,50.00 ms
+46662,confirm_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46662,confirm_clean,,clean,,,,,,within tolerance,,,
+46663,confirm_lag,72.34477812149022,ambiguous,,lag,,lag,72.3211643951025,ambiguous,lag,,70.00 ms
+46663,confirm_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46663,confirm_clean,,clean,,,,,,within tolerance,,,
+46664,confirm_lag,55.10670037529193,compatible,lag,lag,lag 0.055s,lag,55.10015800945417,compatible,lag,lag,55.00 ms
+46664,confirm_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46664,confirm_clean,,clean,,,,,,within tolerance,,,
+46665,confirm_lag,45.15249400103183,compatible,lag,lag,lag 0.045s,lag,45.203624710720966,compatible,lag,lag,45.00 ms
+46665,confirm_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46665,confirm_clean,,clean,,,,,,within tolerance,,,
+46666,confirm_lag,25.14085642708122,ambiguous,lag,lag,lag 0.025s,lag,25.095558975457283,ambiguous,lag,,25.00 ms
+46666,confirm_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46666,confirm_clean,,clean,,,,,,within tolerance,,,
+46667,confirm_lag,52.22758233847861,ambiguous,,lag,,lag,52.189382412864596,ambiguous,lag,,50.00 ms
+46667,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46667,confirm_clean,,clean,,,,,,within tolerance,,,
+46668,confirm_lag,43.13815508963715,ambiguous,,lag,,lag,43.157756067981225,ambiguous,lag,,45.00 ms
+46668,confirm_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46668,confirm_clean,,clean,,,,,,within tolerance,,,
+46669,confirm_lag,40.33894313437677,ambiguous,lag,lag,lag 0.04s,lag,40.35053485516611,ambiguous,lag,,40.00 ms
+46669,confirm_delay,,compatible,delay,delay,delay 0.08s,delay,,compatible,delay,delay,80.00 ms
+46669,confirm_clean,,clean,,,,,,within tolerance,,,
+46670,confirm_lag,27.122931481146395,ambiguous,,lag,,lag,27.090374329686007,ambiguous,lag,,25.00 ms
+46670,confirm_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46670,confirm_clean,,clean,,,,,,within tolerance,,,
+46671,confirm_lag,52.971635401319084,ambiguous,,lag,,lag,52.986644415701,ambiguous,lag,,55.00 ms
+46671,confirm_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46671,confirm_clean,,clean,,,,,,within tolerance,,,
+46672,confirm_lag,50.247501391775074,compatible,lag,lag,lag 0.05s,lag,50.29886303973975,compatible,lag,lag,50.00 ms
+46672,confirm_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46672,confirm_clean,,clean,,,,,,within tolerance,,,
+46673,confirm_lag,58.02694290686857,ambiguous,,lag,,lag,58.092524618645044,ambiguous,lag,,60.00 ms
+46673,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46673,confirm_clean,,clean,,,,,,within tolerance,,,
+46674,confirm_lag,50.9999933989926,ambiguous,lag,lag,lag 0.05s,lag,50.947405817248864,ambiguous,lag,,50.00 ms
+46674,confirm_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46674,confirm_clean,,clean,,,,,,within tolerance,,,
+46675,confirm_lag,72.11747445697613,ambiguous,,lag,,lag,72.18430761673011,ambiguous,lag,,70.00 ms
+46675,confirm_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46675,confirm_clean,,clean,,,,,,within tolerance,,,
+46676,confirm_lag,56.04527767745789,ambiguous,lag,lag,lag 0.055s,lag,56.127987283604924,ambiguous,lag,,55.00 ms
+46676,confirm_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46676,confirm_clean,,clean,,,,,,within tolerance,,,
+46677,confirm_lag,38.829057288767736,ambiguous,lag,lag,lag 0.04s,lag,38.862921199296714,ambiguous,lag,,40.00 ms
+46677,confirm_delay,,compatible,delay,delay,delay 0.13s,delay,,compatible,delay,delay,130.00 ms
+46677,confirm_clean,,clean,,,,,,within tolerance,,,
+46678,confirm_lag,31.38405340518715,ambiguous,lag,lag,lag 0.03s,lag,31.309273100938146,ambiguous,lag,,30.00 ms
+46678,confirm_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46678,confirm_clean,,clean,,,,,,within tolerance,,,
+46679,confirm_lag,28.58621368276804,ambiguous,lag,lag,lag 0.03s,lag,28.60071864965304,ambiguous,lag,,30.00 ms
+46679,confirm_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46679,confirm_clean,,clean,,,,,,within tolerance,,,
+46680,confirm_lag,67.37223160255776,ambiguous,,lag,,lag,67.35877603520346,ambiguous,lag,,65.00 ms
+46680,confirm_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46680,confirm_clean,,clean,,,,,,within tolerance,,,
+46681,confirm_lag,45.76301561248991,compatible,lag,lag,lag 0.045s,lag,45.76240001080582,compatible,lag,lag,45.00 ms
+46681,confirm_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46681,confirm_clean,,clean,,,,,,within tolerance,,,
+46682,confirm_lag,67.1401069114347,ambiguous,,lag,,lag,67.2101036711045,ambiguous,lag,,65.00 ms
+46682,confirm_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46682,confirm_clean,,clean,,,,,,within tolerance,,,
+46683,confirm_lag,55.83406040655663,compatible,lag,lag,lag 0.055s,lag,55.89627955892648,compatible,lag,lag,55.00 ms
+46683,confirm_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46683,confirm_clean,,clean,,,,,,within tolerance,,,
+46684,confirm_lag,42.23816752296016,ambiguous,,lag,,lag,42.24176828448534,ambiguous,lag,,40.00 ms
+46684,confirm_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46684,confirm_clean,,clean,,,,,,within tolerance,,,
+46685,confirm_lag,26.81733685888984,ambiguous,,lag,,lag,26.79513356868434,ambiguous,lag,,25.00 ms
+46685,confirm_delay,,compatible,delay,delay,delay 0.11s,delay,,compatible,delay,delay,110.00 ms
+46685,confirm_clean,,clean,,,,,,within tolerance,,,
+46686,confirm_lag,38.80629726680559,compatible,lag,lag,lag 0.04s,lag,38.79101834234688,compatible,lag,lag,40.00 ms
+46686,confirm_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46686,confirm_clean,,clean,,,,,,within tolerance,,,
+46687,confirm_lag,68.19773628587814,ambiguous,,lag,,lag,68.19871125866037,ambiguous,lag,,70.00 ms
+46687,confirm_delay,,compatible,delay,delay,delay 0.04s,delay,,compatible,delay,delay,40.00 ms
+46687,confirm_clean,,clean,,,,,,within tolerance,,,
+46688,confirm_lag,69.58830792145635,ambiguous,lag,lag,lag 0.07s,lag,69.60061362423195,ambiguous,lag,,70.00 ms
+46688,confirm_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46688,confirm_clean,,clean,,,,,,within tolerance,,,
+46689,confirm_lag,63.42926726536307,ambiguous,,lag,,lag,63.383656304248774,ambiguous,lag,,65.00 ms
+46689,confirm_delay,,ambiguous,delay,delay,delay 0.02s,delay,,ambiguous,delay,,20.00 ms
+46689,confirm_clean,,clean,,,,,,within tolerance,,,
+46690,confirm_lag,35.542912279134804,compatible,lag,lag,lag 0.035s,lag,35.55794618802415,compatible,lag,lag,35.00 ms
+46690,confirm_delay,,compatible,delay,delay,delay 0.06s,delay,,compatible,delay,delay,60.00 ms
+46690,confirm_clean,,clean,,,,,,within tolerance,,,
+46691,confirm_lag,36.917920029671855,ambiguous,,lag,,lag,36.9026120350594,ambiguous,lag,,35.00 ms
+46691,confirm_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46691,confirm_clean,,clean,,,,,,within tolerance,,,
+46692,confirm_lag,72.57183599150737,ambiguous,,lag,,lag,72.56463782430464,ambiguous,lag,,75.00 ms
+46692,confirm_delay,,compatible,delay,delay,delay 0.12s,delay,,compatible,delay,delay,120.00 ms
+46692,confirm_clean,,clean,,,,,,within tolerance,,,
+46693,confirm_lag,55.76281176243954,ambiguous,lag,lag,lag 0.055s,lag,55.83059134489916,ambiguous,lag,,55.00 ms
+46693,confirm_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46693,confirm_clean,,clean,,,,,,within tolerance,,,
+46694,confirm_lag,37.11491087638799,ambiguous,,lag,,lag,37.11927687954574,ambiguous,lag,,35.00 ms
+46694,confirm_delay,,compatible,delay,delay,delay 0.1s,delay,,compatible,delay,delay,100.00 ms
+46694,confirm_clean,,clean,,,,,,within tolerance,,,
+46695,confirm_lag,23.32119759628205,ambiguous,,lag,,lag,23.28470196112937,ambiguous,lag,,25.00 ms
+46695,confirm_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46695,confirm_clean,,clean,,,,,,within tolerance,,,
+46696,confirm_lag,42.0413587538464,ambiguous,,lag,,lag,42.104105353601994,ambiguous,lag,,40.00 ms
+46696,confirm_delay,,compatible,delay,delay,delay 0.07s,delay,,compatible,delay,delay,70.00 ms
+46696,confirm_clean,,clean,,,,,,within tolerance,,,
+46697,confirm_lag,58.60469666303016,ambiguous,lag,lag,lag 0.06s,lag,58.64529161492024,ambiguous,lag,,60.00 ms
+46697,confirm_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46697,confirm_clean,,clean,,,,,,within tolerance,,,
+46698,confirm_lag,67.2710838455407,ambiguous,,lag,,lag,67.33570157152943,ambiguous,lag,,65.00 ms
+46698,confirm_delay,,compatible,delay,delay,delay 0.09s,delay,,compatible,delay,delay,90.00 ms
+46698,confirm_clean,,clean,,,,,,within tolerance,,,
+46699,confirm_lag,48.129089616355394,ambiguous,,lag,,lag,48.1174228371799,ambiguous,lag,,50.00 ms
+46699,confirm_delay,,compatible,delay,delay,delay 0.05s,delay,,compatible,delay,delay,50.00 ms
+46699,confirm_clean,,clean,,,,,,within tolerance,,,

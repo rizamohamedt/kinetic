@@ -30,6 +30,10 @@ axis=el('axis'),branch=el('branch'),tick=el('tick'),plot=el('plot'),n=d.t.length
 d.names.forEach((name,i)=>axis.add(new Option(name,i)));
 axis.value=r.channel??0;tick.max=n-1;tick.value=Math.max(0,d.t.indexOf(r.seconds));
 el('status').textContent=r.status+(r.seconds===null?'':' · onset '+r.seconds.toFixed(3)+' s');
+if(r.preferred)el('status').textContent+=' · preferred '+r.preferred;
+if(r.screened)el("status").textContent+=" · residual screen "+r.screened;
+if(r.lag_seconds!=null)el('status').textContent+=' · fit '+(1000*r.lag_seconds).toFixed(2)+' ms';
+if(r.calibration)el('status').textContent+=' · calibrated tail RMSE '+r.calibrated_rmse.toFixed(3);
 const fmt=x=>x.toFixed(4);
 function choices(){
  const key=branch.value;
@@ -40,6 +44,7 @@ function choices(){
  const tr=el('rows').insertRow();
  for(const v of [b.name,fmt(b.fit),fmt(b.tail),b.passed?'Yes':'No'])tr.insertCell().textContent=v;
  }
+ if(d.grid.Calibrated&&!el('passed').checked)branch.add(new Option('Calibrated','Calibrated'));
  if(d.grid.Compensated)branch.add(new Option('Compensated','Compensated'));
  if(!branch.length)branch.add(new Option('Reference',''));
  if([...branch.options].some(o=>o.value===key))branch.value=key;

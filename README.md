@@ -20,6 +20,10 @@
 
 A 600 ms delay in joint 2 makes the Panda miss its pickup. Compare 16 explanations, then replay the corrected commands with the delay still active. Across 192 simulated delays, Kinetic and Alibi each identified all 192 from the same candidate traces. Kinetic’s compensation recovered 26 failed placements on the original layouts and 22 on a second set.
 
+[Robot log benchmark](diagnosis/README.md#real-robot-recordings) · [Results on the site](https://rizamohamed.com/kinetic/#robot-logs)
+
+Kinetic’s residual check identified 32/32 synthetic first-order lags. On real robot recordings, the default tracking engines tied. After calibration on ten prior episodes per dataset, Kinetic predicted joint positions with lower error than Alibi’s default tracker on 69 of 70 separate episodes.
+
 ## First run
 
 Already have [uv](https://docs.astral.sh/uv/) and a checkout? Run the example from the repository root with one command.

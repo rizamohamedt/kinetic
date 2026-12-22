@@ -2,7 +2,8 @@
 
 from mcp.server.fastmcp import FastMCP
 
-from .core import alternatives, check, diagnose
+from .core import check
+from .tracking import tracking
 
 server = FastMCP("Kinetic")
 
@@ -18,7 +19,7 @@ def inspect_motion(
     t, x, y, s = check(seconds, reference, observed, scale)
     if x.size > 100000:
         raise ValueError("Limit requests to 100000 channel samples")
-    return diagnose(t, x, y, s, dict(alternatives(t, x, s)))
+    return tracking(t, x, y, s)[0]
 
 
 if __name__ == "__main__":

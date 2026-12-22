@@ -134,3 +134,47 @@ class DiagnosisTests(unittest.TestCase):
         self.assertEqual(
             inspect_motion(self.t.tolist(), xs, xs, [1])["status"], "clean"
         )
+
+
+class TrackingTests(unittest.TestCase):
+    def test_lag(self):
+        from .signals import waveforms
+        from .tracking import tracking
+
+        cases = []
+        for seed, label, t, x, y in waveforms():
+            if label != "lag":
+                continue
+            report, _ = tracking(t, x, y, 0.01)
+            cases.append(report)
+            self.assertEqual(report["winner"] or report["preferred"], "lag 0.04s")
+            self.assertEqual(report["screened"], "lag 0.04s")
+            self.assertLess(abs(report["lag_seconds"] - 0.04), 0.001)
+        self.assertEqual(len(cases), 32)
+        self.assertEqual(sum(c["winner"] is not None for c in cases), 22)
+
+    def test_no_tail_fit(self):
+        from .tracking import response, tracking
+
+        t = np.arange(200) * 0.01
+        x = np.sin(t[:, None] * 6)
+        y = response(t, x, 0.038)
+        a, _ = tracking(t, x, y, 0.01)
+        y[a["split"] :] += 2
+        b, _ = tracking(t, x, y, 0.01)
+        self.assertEqual(a["lag_seconds"], b["lag_seconds"])
+        self.assertIsNone(b["preferred"])
+        self.assertIsNone(b["winner"])
+
+    def test_calibration(self):
+        from .calibration import predict
+
+        rng = np.random.default_rng(440)
+        x = rng.normal(size=(100, 2))
+        pairs = [(x.copy(), x + 0.5)]
+        a = predict(pairs, x)
+        np.testing.assert_allclose(a, x + 0.5)
+        x[60:] += 4
+        np.testing.assert_allclose(predict(pairs, x)[:60], a[:60])
+        with self.assertRaises(ValueError):
+            predict([], x)
