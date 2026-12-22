@@ -82,6 +82,8 @@ Run `make check-policies` with uv and Make to rerun the policy, contact and risk
 
 [Run the G1 standing test](robots_lab/g1/README.md) or [export articulated furniture](studio_engine/catalogue/README.md). The furniture generator makes 2,880 sizes across four designs.
 
+[Parallax Pulse](benchmark/parallax_pulse) reaches **0.66897 SSIM at 128 × 128** on 84 real MemoBench clips excluded from fitting. It improves 55 of 84 clips over Fusion. Scoring only the 80 predicted frames gives 0.66483. [Download Pulse](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-pulse.zip?download=true) · [Paired scores](benchmark/parallax_pulse/scores.csv)
+
 [Parallax Fusion](benchmark/parallax_fusion) raises **128 × 128 SSIM from 0.66049 to 0.66645** on the same 84 real MemoBench clips excluded from fitting. It improves 56 clips and scores 0.66228 when the supplied first frame is excluded. [Download Fusion](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-fusion.zip?download=true) · [Per-clip scores](benchmark/parallax_fusion/scores.csv)
 
 [Parallax Align](benchmark/parallax_align/README.md) improves **128 × 128 SSIM from 0.65081 to 0.66049** on 84 real MemoBench clips outside fitting. The 164-clip mean of 0.67172 includes 80 training clips. [Download the CPU demo](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-align.zip?download=true).

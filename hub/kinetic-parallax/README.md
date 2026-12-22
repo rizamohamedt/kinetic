@@ -30,6 +30,14 @@ On all 164 real MemoBench clips, Detail reached **0.73532 SSIM** and **19.693 dB
 
 Extract the Detail archive, install NumPy and OpenCV, then run `python demo.py` to generate a camera sweep. The v2 command below still runs the original model.
 
+## Parallax Pulse at 128 × 128
+
+[Download Pulse and the CPU demo](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-pulse.zip?download=true) · [Training and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_pulse) · [Paired scores](https://github.com/rizamohamedt/kinetic/blob/main/benchmark/parallax_pulse/scores.csv)
+
+Pulse reached **0.66897 SSIM** on the same 84 real MemoBench clips excluded from fitting, up from 0.66645 for Fusion. It improved 55 of 84 clips. The 81-frame score includes the supplied image. On just the 80 predicted frames, SSIM rose from 0.66228 to **0.66483**. Earlier experiments evaluated these clips, and scenes may overlap.
+
+Pulse estimates camera drift across several time windows and blends detail from seven depth projections. Extract the ZIP, install NumPy and OpenCV and run `python demo.py` to render pulse.mp4. Use `benchmark.parallax_pulse.model.predict` with a single 128 × 128 BGR image, camera path and intrinsics.
+
 ## Parallax Fusion at 128 × 128
 
 [Download Fusion and the CPU demo](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-fusion.zip?download=true) · [Training and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_fusion) · [Paired scores](https://github.com/rizamohamedt/kinetic/blob/main/benchmark/parallax_fusion/scores.csv)
