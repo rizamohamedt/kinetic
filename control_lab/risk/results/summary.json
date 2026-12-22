@@ -1,0 +1,252 @@
+{
+  "allow_all": {
+    "pooled": {
+      "n": 3000,
+      "tp": 0,
+      "fp": 0,
+      "fn": 203,
+      "tn": 2797,
+      "prevalence": 0.06766666666666667,
+      "accuracy": 0.9323333333333333,
+      "recall": 0.0,
+      "precision": null,
+      "held_fraction": 0.0,
+      "admitted": 3000,
+      "admitted_success": 0.9323333333333333
+    },
+    "standard": {
+      "n": 1000,
+      "tp": 0,
+      "fp": 0,
+      "fn": 202,
+      "tn": 798,
+      "prevalence": 0.202,
+      "accuracy": 0.798,
+      "recall": 0.0,
+      "precision": null,
+      "held_fraction": 0.0,
+      "admitted": 1000,
+      "admitted_success": 0.798
+    },
+    "firm": {
+      "n": 1000,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 999,
+      "prevalence": 0.001,
+      "accuracy": 0.999,
+      "recall": 0.0,
+      "precision": null,
+      "held_fraction": 0.0,
+      "admitted": 1000,
+      "admitted_success": 0.999
+    },
+    "precision": {
+      "n": 1000,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1000,
+      "prevalence": 0.0,
+      "accuracy": 1.0,
+      "recall": null,
+      "precision": null,
+      "held_fraction": 0.0,
+      "admitted": 1000,
+      "admitted_success": 1.0
+    }
+  },
+  "hold_all": {
+    "pooled": {
+      "n": 3000,
+      "tp": 203,
+      "fp": 2797,
+      "fn": 0,
+      "tn": 0,
+      "prevalence": 0.06766666666666667,
+      "accuracy": 0.06766666666666667,
+      "recall": 1.0,
+      "precision": 0.06766666666666667,
+      "held_fraction": 1.0,
+      "admitted": 0,
+      "admitted_success": null
+    },
+    "standard": {
+      "n": 1000,
+      "tp": 202,
+      "fp": 798,
+      "fn": 0,
+      "tn": 0,
+      "prevalence": 0.202,
+      "accuracy": 0.202,
+      "recall": 1.0,
+      "precision": 0.202,
+      "held_fraction": 1.0,
+      "admitted": 0,
+      "admitted_success": null
+    },
+    "firm": {
+      "n": 1000,
+      "tp": 1,
+      "fp": 999,
+      "fn": 0,
+      "tn": 0,
+      "prevalence": 0.001,
+      "accuracy": 0.001,
+      "recall": 1.0,
+      "precision": 0.001,
+      "held_fraction": 1.0,
+      "admitted": 0,
+      "admitted_success": null
+    },
+    "precision": {
+      "n": 1000,
+      "tp": 0,
+      "fp": 1000,
+      "fn": 0,
+      "tn": 0,
+      "prevalence": 0.0,
+      "accuracy": 0.0,
+      "recall": null,
+      "precision": 0.0,
+      "held_fraction": 1.0,
+      "admitted": 0,
+      "admitted_success": null
+    }
+  },
+  "support": {
+    "pooled": {
+      "n": 3000,
+      "tp": 202,
+      "fp": 0,
+      "fn": 1,
+      "tn": 2797,
+      "prevalence": 0.06766666666666667,
+      "accuracy": 0.9996666666666667,
+      "recall": 0.9950738916256158,
+      "precision": 1.0,
+      "held_fraction": 0.06733333333333333,
+      "admitted": 2798,
+      "admitted_success": 0.9996426018584703
+    },
+    "standard": {
+      "n": 1000,
+      "tp": 202,
+      "fp": 0,
+      "fn": 0,
+      "tn": 798,
+      "prevalence": 0.202,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "held_fraction": 0.202,
+      "admitted": 798,
+      "admitted_success": 1.0
+    },
+    "firm": {
+      "n": 1000,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 999,
+      "prevalence": 0.001,
+      "accuracy": 0.999,
+      "recall": 0.0,
+      "precision": null,
+      "held_fraction": 0.0,
+      "admitted": 1000,
+      "admitted_success": 0.999
+    },
+    "precision": {
+      "n": 1000,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1000,
+      "prevalence": 0.0,
+      "accuracy": 1.0,
+      "recall": null,
+      "precision": null,
+      "held_fraction": 0.0,
+      "admitted": 1000,
+      "admitted_success": 1.0
+    }
+  },
+  "support_pooled_95": {
+    "accuracy": [
+      0.999,
+      1.0
+    ],
+    "precision": [
+      1.0,
+      1.0
+    ],
+    "recall": [
+      0.984375,
+      1.0
+    ]
+  },
+  "errors": [
+    {
+      "seed": 1400121,
+      "plan": "firm",
+      "error": "miss",
+      "reason": "lifted_while_grasped, inside_goal, supported"
+    }
+  ],
+  "routing": {
+    "standard": {
+      "passed": 798,
+      "layouts": 1000,
+      "success_rate": 0.798,
+      "gains_vs_standard": 0,
+      "losses_vs_standard": 0,
+      "mean_planned_seconds": 8.4,
+      "plan_counts": {
+        "standard": 1000,
+        "firm": 0,
+        "precision": 0
+      }
+    },
+    "firm": {
+      "passed": 999,
+      "layouts": 1000,
+      "success_rate": 0.999,
+      "gains_vs_standard": 201,
+      "losses_vs_standard": 0,
+      "mean_planned_seconds": 11.2,
+      "plan_counts": {
+        "standard": 0,
+        "firm": 1000,
+        "precision": 0
+      }
+    },
+    "precision": {
+      "passed": 1000,
+      "layouts": 1000,
+      "success_rate": 1.0,
+      "gains_vs_standard": 202,
+      "losses_vs_standard": 0,
+      "mean_planned_seconds": 14.3,
+      "plan_counts": {
+        "standard": 0,
+        "firm": 0,
+        "precision": 1000
+      }
+    },
+    "first_allowed": {
+      "passed": 999,
+      "layouts": 1000,
+      "success_rate": 0.999,
+      "gains_vs_standard": 201,
+      "losses_vs_standard": 0,
+      "mean_planned_seconds": 8.9656,
+      "plan_counts": {
+        "standard": 798,
+        "firm": 202,
+        "precision": 0
+      }
+    }
+  }
+}

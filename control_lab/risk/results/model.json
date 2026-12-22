@@ -1,0 +1,68 @@
+{
+  "train_failures": {
+    "standard": 436,
+    "firm": 3,
+    "precision": 0
+  },
+  "validation_candidates": [
+    {
+      "miss_cost": 1,
+      "cutoffs_n": {
+        "standard": 7.163516949152544,
+        "firm": 20.270466601178782,
+        "precision": null
+      },
+      "tp": 207,
+      "fp": 2,
+      "fn": 2,
+      "f2": 0.9904306220095693
+    },
+    {
+      "miss_cost": 2,
+      "cutoffs_n": {
+        "standard": 7.163516949152544,
+        "firm": 20.270466601178782,
+        "precision": null
+      },
+      "tp": 207,
+      "fp": 2,
+      "fn": 2,
+      "f2": 0.9904306220095693
+    },
+    {
+      "miss_cost": 5,
+      "cutoffs_n": {
+        "standard": 7.163516949152544,
+        "firm": 20.270466601178782,
+        "precision": null
+      },
+      "tp": 207,
+      "fp": 2,
+      "fn": 2,
+      "f2": 0.9904306220095693
+    },
+    {
+      "miss_cost": 10,
+      "cutoffs_n": {
+        "standard": 7.163516949152544,
+        "firm": 20.270466601178782,
+        "precision": null
+      },
+      "tp": 207,
+      "fp": 2,
+      "fn": 2,
+      "f2": 0.9904306220095693
+    }
+  ],
+  "selected_cost": 1,
+  "cutoffs_n": {
+    "standard": 7.163516949152544,
+    "firm": 20.270466601178782,
+    "precision": null
+  },
+  "source_sha256": {
+    "stress": "df58d2256b658c88f169c59bf7cb3ff0469392668e54617d399ccfcc5aeec2c6",
+    "stress2": "2ff0438254ac3afd8bb05e6e1eebf385ae12ec6adbaf9f7d1b9abba8adfd6bf7",
+    "fresh": "500c8b58cba7643b94ad7fdb5dbb4253021daf127a3006b97284ead6d581bb26"
+  }
+}

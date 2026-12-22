@@ -64,3 +64,9 @@ check-browser:
 
 serve-browser:
 	$(PY) -m http.server 8798 --bind 127.0.0.1 --directory .derived/browser
+
+.PHONY: check-policies
+check-policies:
+	uv run --python 3.12 --with-requirements rl/requirements.txt python -m unittest \
+		robots_lab.rover_rl.test_rover control_lab.grip_rl.test_grip \
+		robots_lab.rover_il.test_study control_lab.risk.test_risk tests.test_tactile_capture

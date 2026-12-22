@@ -1,0 +1,66 @@
+{
+  "training": {
+    "raw": {
+      "episodes": 200,
+      "examples": 20064,
+      "by_source": {
+        "original": 100,
+        "tuned": 100
+      }
+    },
+    "passed_only": {
+      "episodes": 110,
+      "examples": 9424,
+      "by_source": {
+        "original": 10,
+        "tuned": 100
+      }
+    },
+    "random_subset": {
+      "episodes": 110,
+      "examples": 11155,
+      "by_source": {
+        "original": 58,
+        "tuned": 52
+      }
+    }
+  },
+  "held_out": {
+    "replay": {
+      "successes": 0,
+      "trials": 200,
+      "median_miss_m": 0.5368124686736746,
+      "mean_peak_m_s": 0.8586578598779953
+    },
+    "raw": {
+      "successes": 200,
+      "trials": 200,
+      "median_miss_m": 0.012562301721894091,
+      "mean_peak_m_s": 0.787269454807386
+    },
+    "passed_only": {
+      "successes": 200,
+      "trials": 200,
+      "median_miss_m": 0.009967315218141986,
+      "mean_peak_m_s": 0.8412806982900514
+    },
+    "random_subset": {
+      "successes": 200,
+      "trials": 200,
+      "median_miss_m": 0.012276980019014045,
+      "mean_peak_m_s": 0.768315046589754
+    },
+    "original": {
+      "successes": 22,
+      "trials": 200,
+      "median_miss_m": 0.013496305560596795,
+      "mean_peak_m_s": 0.6128867188187518
+    },
+    "tuned": {
+      "successes": 200,
+      "trials": 200,
+      "median_miss_m": 0.00942939924556302,
+      "mean_peak_m_s": 0.8568853168912921
+    }
+  }
+}
