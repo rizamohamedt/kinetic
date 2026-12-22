@@ -76,6 +76,13 @@ The rover follows supplied waypoints. The gripper adjusts the jaws while a scrip
 
 Run `make check-policies` with uv and Make to rerun the policy, contact and risk tests. These are CPU simulations. [See which features run in the browser, on desktop and on recorded data.](docs/studio-and-data.md#product-coverage)
 
+## Cloth and real recordings
+
+[Rotate the sheet and switch paths](https://rizamohamed.com/kinetic/#cloth) to see where the near edge lands. With the rear corners fixed and both front corners already held, the longer path passed [50 of 50 simulated settings](cloth_lab/README.md). The shorter path passed five.
+
+- [Real camera motion](benchmark/adaptive/README.md) · An optional detail model improved square SSIM from 0.63993 to 0.64035 on 152 clips outside fitting. PSNR fell by 0.049 dB.
+- [Recorded SO-101 actions](benchmark/pilots/robot_v2/README.md#joint-response) · Calibrating each joint reduced mean absolute error on all 34 evaluation episodes.
+
 ## Interactive replays
 
 | <a name="one-motion-two-outcomes"></a>[One motion, two outcomes](https://rizamohamed.com/kinetic/) | <a name="parallax-v2"></a>[Parallax v2](https://rizamohamed.com/kinetic/#parallax) |

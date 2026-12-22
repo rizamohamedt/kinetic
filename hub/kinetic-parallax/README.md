@@ -16,11 +16,17 @@ tags:
 
 Render a handheld camera move from one image and a known path. On 164 real MemoBench clips at 640 × 360, Parallax reached **0.73100 SSIM** across the 80 frames after the input. Twelve clips guided development.
 
-![A wide calibration chart stays fixed on the left as the camera turns and returns on the right](./demo.gif)
+![A wide calibration chart stays fixed on the left as the camera turns and returns on the right](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/demo.gif)
 
 The wide demo uses a synthetic calibration chart. Watch the small lettering soften during the turn or [scrub through the frames](https://rizamohamed.com/kinetic/#parallax).
 
 [Inspect the 164 clips](https://rizamohamed.com/kinetic/#comparison) · [Source and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/parallax_v2) · [Kinetic collection](https://huggingface.co/collections/rizamohamed/kinetic-6b24057713635b33e9981ee6)
+
+## Optional detail model for 128 × 128
+
+[Download the CPU model and scores](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/kinetic-adaptive.zip?download=true) · [Training and evaluation](https://github.com/rizamohamedt/kinetic/tree/main/benchmark/adaptive)
+
+The 163-parameter model adjusts fine detail using camera motion and local contrast. Across 164 real MemoBench clips, SSIM rose from 0.64769 to 0.64813. Twelve clips were used for fitting. On the other 152, SSIM rose from 0.63993 to 0.64035 and PSNR fell from 19.999 to 19.950 dB. The default package below retains v2.
 
 ## Run on CPU
 
@@ -69,7 +75,7 @@ Each run uses the same 164 real [MemoBench](https://huggingface.co/datasets/tony
 
 At 128 × 128, the average SSIM gain over v1 was small. Its paired 95% interval includes zero. Return-view PSNR rose from 18.963 to 19.215 dB. At 640 × 360, v2 improved SSIM on 158 of 164 clips against Pose. Compare rows at the same resolution. The SSIM window covers a different part of the image at each size.
 
-The score includes frame zero. Removing it gives 0.64328 SSIM at 128 × 128 and 0.73100 at 640 × 360. Twelve real clips guided development. Earlier experiments used the full release. The remaining 152 clips scored 0.63993 and 0.72973 respectively. See [scores](../../benchmark/parallax_v2/scores/clips.csv), [summary](../../benchmark/parallax_v2/scores/summary.json), [controls](../../benchmark/parallax_v2/scores/controls.csv) and [output hashes](../../benchmark/parallax_v2/scores/outputs.csv).
+The score includes frame zero. Removing it gives 0.64328 SSIM at 128 × 128 and 0.73100 at 640 × 360. Twelve real clips guided development. Earlier experiments used the full release. The remaining 152 clips scored 0.63993 and 0.72973 respectively. See [scores](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/clips.csv), [summary](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/summary.json), [controls](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/controls.csv) and [output hashes](https://huggingface.co/rizamohamed/kinetic-parallax/resolve/main/outputs.csv).
 
 ## Where it fails
 

@@ -43,3 +43,13 @@ python3.12 -m venv .venv
 ```
 
 Omit `--download` to reuse the cache. The tests verify causality, frame accounting, scores and exact parity with the original six-episode pilot. Decoder and OpenCV versions can change rounding. The [machine results](results/results.json) record versions, hashes and summaries. The [per-frame table](results/frames.csv) contains errors and edge F1 for each method.
+
+## Joint response
+
+Run `python telemetry.py /path/to/cache` from this directory with the footage dependencies to regenerate [the episode scores](telemetry.csv). The script reads recorded actions, states and video. It never sends commands to a robot.
+
+On episodes 0–5, we selected a delay of 0–6 samples and a response gain of 0.10–1.00 per joint by minimizing mean absolute error. Predictions start at the first command and move a fraction of the remaining distance toward the delayed command at each step. Recorded states serve as targets only.
+
+On episodes 6–39 (10,754 future frames), mean absolute error in dataset units was 2.325 for direct commands, 1.905 for a fixed three-sample delay and 0.42 gain, and 1.838 after fitting. Each episode has equal weight. The fitted response improved on the fixed response in all 34 episodes.
+
+The existing video predictor runs independently of that calibration. Its grayscale SSIM averaged 0.81600 versus 0.77207 for repeating the first image, winning on 33 episodes. Both scores exclude the input frame. This test measures offline prediction on one collection.
