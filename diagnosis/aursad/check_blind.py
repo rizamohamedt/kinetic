@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import contact
+import envelope
 import kernel
 import phase
 import seating
@@ -60,24 +61,20 @@ def check(folder):
                 for row in csv.DictReader(f)
             ]
 
-    expected_votes = phase_votes(phase.ROOT)
-    with (
-        tempfile.TemporaryDirectory() as tmp,
-        patch.object(phase, "assignments", return_value=hidden),
-        patch.object(phase, "ROOT", Path(tmp)),
-        patch.object(phase, "score", return_value=None),
-    ):
-        phase.run(folder)
-        assert phase_votes(Path(tmp)) == expected_votes
-    expected_kernel = phase_votes(kernel.ROOT, "kernel.csv")
-    with (
-        tempfile.TemporaryDirectory() as tmp,
-        patch.object(kernel, "assignments", return_value=hidden),
-        patch.object(kernel, "ROOT", Path(tmp)),
-        patch.object(kernel, "score", return_value=None),
-    ):
-        kernel.run(folder)
-        assert phase_votes(Path(tmp), "kernel.csv") == expected_kernel
+    for model, name in [
+        (envelope, "envelope.csv"),
+        (phase, "phase.csv"),
+        (kernel, "kernel.csv"),
+    ]:
+        expected_scores = phase_votes(model.ROOT, name)
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(model, "assignments", return_value=hidden),
+            patch.object(model, "ROOT", Path(tmp)),
+            patch.object(model, "score", return_value=None),
+        ):
+            model.run(folder)
+            assert phase_votes(Path(tmp), name) == expected_scores
     print("Predictions unchanged with test labels masked")
 
 

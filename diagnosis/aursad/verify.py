@@ -6,14 +6,34 @@ from collections import Counter
 
 import numpy as np
 
+import envelope
 from benchmark import COUNTS, LABELS, ROOT, score, split, unique_roles
 from kernel import decide
-from phase import FAULTS, predict
+from phase import FAULTS, candidates, predict
 
 
 def read(name):
     with (ROOT / name).open() as f:
         return list(csv.DictReader(f))
+
+
+def alarm_bound(truth, inputs, checks, budget=3):
+    """Audit fixed rankings. No decision thresholds are fitted or returned."""
+    proposed = np.array(FAULTS)[candidates(inputs)]
+    caps = []
+    for j, label in enumerate(FAULTS):
+        group = proposed == label
+        healthy = checks[group & (truth == LABELS[0]), j]
+        correct = checks[group & (truth == label), j]
+        # Accepting a true diagnosis also accepts all normal scores at least as high.
+        costs = (healthy[:, None] >= correct[None, :]).sum(axis=0)
+        caps.append([int(np.sum(costs <= k)) for k in range(budget + 1)])
+    bound = max(
+        caps[0][a] + caps[1][b] + caps[2][budget - a - b]
+        for a in range(budget + 1)
+        for b in range(budget - a + 1)
+    )
+    return caps, bound
 
 
 def main():
@@ -63,6 +83,7 @@ def main():
     for stem, cutoff_field, classifier in [
         ("phase", "margin_by_fault", predict),
         ("kernel", "cutoffs", decide),
+        ("envelope", "cutoffs", envelope.decide),
     ]:
         votes = read(f"{stem}.csv")
         assert [(r["episode"], r["truth"]) for r in votes] == [
@@ -74,7 +95,17 @@ def main():
             [[float(row[k]) for k in [*FAULTS, LABELS[0]]] for row in votes]
         )
         assert np.allclose(inputs.sum(1), 1) and (inputs >= 0).all()
-        decisions = classifier(inputs, margins)
+        if stem == "envelope":
+            checks = np.array(
+                [[float(row["check_" + k]) for k in FAULTS] for row in votes]
+            )
+            decisions = classifier(inputs, checks, margins)
+            caps, bound = alarm_bound(truth, inputs, checks)
+            assert caps == [[7, 9, 22, 24], [12, 12, 12, 15], [14, 37, 49, 49]]
+            assert bound == 71
+            print("Upper bound at three false alarms:", bound)
+        else:
+            decisions = classifier(inputs, margins)
         assert list(decisions) == [row["prediction"] for row in votes]
         assert score(truth, decisions) == report["test"]
     print("Verified", len(predictions), "held-out predictions")

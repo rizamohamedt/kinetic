@@ -1,5 +1,44 @@
 # Physical fault diagnosis on a UR3e
 
+**Envelope correctly named 88 of 106 faults with 10 false alarms on 270 normal cycles.** It matched the kernel model’s diagnosis count and raised one more false alarm. The kernel model remains the better choice on those two measures. No model here exceeded 91 correct diagnoses while holding false alarms to three or fewer.
+
+| Same 376 cycles | Envelope | Kernel | Phase |
+|---|---:|---:|---:|
+| Damaged screws correct | 24/34 | 23/34 | 26/34 |
+| Extra parts correct | 15/23 | 16/23 | 16/23 |
+| Missing screws correct | 49/49 | 49/49 | 49/49 |
+| Fault type correct | 88/106 | 88/106 | 91/106 |
+| Extra-part false alarms | 4/270 | 5/270 | 12/270 |
+| All false alarms | 10/270 | 9/270 | 17/270 |
+| Overall correct | 348/376 | 349/376 | 344/376 |
+| Macro F1 | 0.847 | 0.852 | 0.831 |
+
+[Decisions and evidence by cycle](envelope.csv) · [Validation and test matrices](envelope.json) · [Model](envelope.py)
+
+## What limits performance at three false alarms?
+
+With Envelope’s fixed candidate labels and evidence scores, changing only its three acceptance thresholds can yield **at most 71 correct diagnoses** at three or fewer false alarms on this holdout. This is a retrospective upper bound for these scores. It does not limit other models or estimate performance on a new robot.
+
+The [verification script](verify.py) counts normal cycles that proposed the same fault and scored at least as high as each correct candidate. A threshold that accepts that candidate must also accept those normal cycles. This gives the following per-class upper bounds.
+
+| False alarms allowed for that class | 0 | 1 | 2 | 3 |
+|---|---:|---:|---:|---:|
+| Damaged screw | 7 | 9 | 22 | 24 |
+| Extra part | 12 | 12 | 12 | 15 |
+| Missing screw | 14 | 37 | 49 | 49 |
+
+The three classes share one budget. The largest sum is 22 + 12 + 37 = 71. This audit runs after prediction and never feeds back into training or threshold selection.
+
+## One rule across all cycles
+
+Envelope compares moving averages and fluctuations in torque, axial force and wrist moment around contact, peak torque and release. It also follows load oscillations across wrench channels during fastening. Two new support-vector models compare these patterns with the training cycles. The event model contributes 10% to fault ranking alongside 80% from Phase and 10% from the original support-vector scores. We keep the Phase ranking multipliers.
+
+Each cycle gets one proposed fault. A damaged screw requires enough support relative to half the normal score. Extra parts use a separate score combining Phase, the original support-vector model and the new fastening model with weights of 30%, 40% and 30%. Missing screws use the Phase vote. If the chosen fault fails its check the cycle is classified as normal. The CSV includes both the ranking votes and all three check scores.
+
+Five-fold predictions on the 1,103 training cycles guided feature and weight selection. We chose the highest cutoffs retaining 67 damaged screws, 54 extra parts and 141 missing screws in those folds. Correct fault labels rose from 258 to 262 in development and false alarms fell from 37 to 36. Those gains did not carry over to the reused 376-cycle holdout. The masked-label check repeats fitting with all nontraining labels replaced by normal and compares every decision and score.
+
+## Kernel and Phase
+
 **The kernel model cleared seven of the 12 extra-part false alarms** without losing any of the 16 correct extra-part diagnoses. Across all fault types it made nine false alarms and named 88 faults. Phase still leads on correct fault diagnoses. Neither model exceeds 91 with three or fewer false alarms.
 
 | Same 376 cycles | Kernel model | Phase |
@@ -147,6 +186,7 @@ python3.12 -m venv /tmp/kinetic-aur
 /tmp/kinetic-aur/bin/python seating.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python phase.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python kernel.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python envelope.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python verify.py
 /tmp/kinetic-aur/bin/python check_blind.py /tmp/aur-data
 ```
