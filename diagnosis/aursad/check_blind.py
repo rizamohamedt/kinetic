@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import contact
+import phase
 import seating
 
 
@@ -50,6 +51,23 @@ def check(folder):
     ):
         seating.run(folder)
         assert modes(Path(tmp)) == expected_modes
+
+    def phase_votes(root):
+        with (root / "phase.csv").open() as f:
+            return [
+                {k: v for k, v in row.items() if k != "truth"}
+                for row in csv.DictReader(f)
+            ]
+
+    expected_votes = phase_votes(phase.ROOT)
+    with (
+        tempfile.TemporaryDirectory() as tmp,
+        patch.object(phase, "assignments", return_value=hidden),
+        patch.object(phase, "ROOT", Path(tmp)),
+        patch.object(phase, "score", return_value=None),
+    ):
+        phase.run(folder)
+        assert phase_votes(Path(tmp)) == expected_votes
     print("Predictions unchanged with test labels masked")
 
 

@@ -1,5 +1,32 @@
 # Physical fault diagnosis on a UR3e
 
+**91 of 106 faults correctly named, with 17 false alarms on 270 normal cycles.** Adding the timing of load oscillations identified one additional extra part. The three-alarm target remains open.
+
+| Same 376 cycles | Phase | Previous blend |
+|---|---:|---:|
+| Damaged screw | 26/34 | 26/34 |
+| Extra part | 16/23 | 15/23 |
+| Missing screw | 49/49 | 49/49 |
+| Fault type correct | 91/106 | 90/106 |
+| Any fault flagged | 96/106 | 94/106 |
+| False alarms | 17/270 | 17/270 |
+| Overall correct | 344/376 | 343/376 |
+| Macro F1 | 0.831 | 0.826 |
+
+[Predictions and class votes](phase.csv) · [Confusion matrices and margins](phase.json) · [Classifier](phase.py)
+
+Six predictions changed. Phase caught one previously missed extra part and flagged one damaged screw as an extra part. Two previous false alarms cleared and two new ones appeared. Of the 17 false alarms, 12 were extra-part predictions, three were damaged screws and two were missing screws. This small gain on a reused holdout needs independent confirmation.
+
+## One decision rule for every cycle
+
+Phase tracks oscillations near 5.75 Hz in tool torque, axial force and wrist moment. It measures how the signal phase changes between first load, peak torque and release. The estimates describe sensor cycles and do not directly measure screw rotations. A third random forest combines these features with timing and local measurements around those events. Its class votes contribute half the total. Contact and the previous timing forest each contribute a quarter.
+
+For each cycle, rank damaged screw, extra part and missing screw using vote multipliers of 1.25, 1.5 and 1.5 respectively. Compare the top fault's unweighted vote share minus the normal share with its fixed margin. Below that margin, return normal. The same rule yields both the diagnosis count and the false alarms.
+
+Model and margin selection used only five-fold predictions on the 1,103 training cycles. We chose the highest margins retaining at least the previous 65 damaged and 141 missing diagnoses and increasing extra parts from 50 to 51. That reduced training-fold false alarms from 69 to 50. The reduction did not carry over to the test set. The [masked-label check](check_blind.py) retrains with all nontraining labels replaced by normal and checks every test vote and prediction. The [verification script](verify.py) reconstructs decisions from the published votes and margins.
+
+## Earlier operating points
+
 The two-model blend correctly named **90 of 106 faults**, four more than Contact alone. It raised **17 false alarms on 270 normal cycles**, down from 19. The strict settings cut that to two, but each named just 57 faults. No single setting improved on 86 and kept false alarms at three or fewer.
 
 | Setting | Damaged /34 | Extra /23 | Missing /49 | Named /106 | False alarms /270 | Correct /376 |
@@ -90,6 +117,7 @@ python3.12 -m venv /tmp/kinetic-aur
 /tmp/kinetic-aur/bin/python benchmark.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python contact.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python seating.py /tmp/aur-data
+/tmp/kinetic-aur/bin/python phase.py /tmp/aur-data
 /tmp/kinetic-aur/bin/python verify.py
 /tmp/kinetic-aur/bin/python check_blind.py /tmp/aur-data
 ```
