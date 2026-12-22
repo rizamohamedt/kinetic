@@ -1,0 +1,460 @@
+{
+  "selected": "ars99",
+  "tasks": {
+    "standard": {
+      "policies": {
+        "stock": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 4.4,
+          "median_error_cm": 1.2989,
+          "min_clearance_cm": 13.1212296,
+          "mean_peak_speed_m_s": 0.6111,
+          "mean_rms_command_rad_s": 6.0217
+        },
+        "initial": {
+          "n": 100,
+          "passed": 0,
+          "failures": {
+            "markers": 100,
+            "clearance": 0,
+            "docked": 100,
+            "stopped": 0
+          },
+          "median_park_s_success": null,
+          "median_error_cm": 174.5598,
+          "min_clearance_cm": 43.7709734,
+          "mean_peak_speed_m_s": 0.0154,
+          "mean_rms_command_rad_s": 0.5854
+        },
+        "ars97": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 2.95,
+          "median_error_cm": 0.2229,
+          "min_clearance_cm": 12.7971063,
+          "mean_peak_speed_m_s": 0.9155,
+          "mean_rms_command_rad_s": 7.3197
+        },
+        "ars98": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 3.5,
+          "median_error_cm": 0.4303,
+          "min_clearance_cm": 13.9089219,
+          "mean_peak_speed_m_s": 0.8337,
+          "mean_rms_command_rad_s": 7.4237
+        },
+        "ars99": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 2.95,
+          "median_error_cm": 0.1836,
+          "min_clearance_cm": 13.2322955,
+          "mean_peak_speed_m_s": 0.9155,
+          "mean_rms_command_rad_s": 7.3398
+        }
+      },
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "difference_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "both_pass": 100,
+        "mean_park_change_s": -1.436,
+        "mean_clearance_change_cm": -0.105
+      }
+    },
+    "hairpin": {
+      "policies": {
+        "stock": {
+          "n": 100,
+          "passed": 15,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 20,
+            "stopped": 85
+          },
+          "median_park_s_success": 5.75,
+          "median_error_cm": 1.3432,
+          "min_clearance_cm": 6.2154996,
+          "mean_peak_speed_m_s": 0.6131,
+          "mean_rms_command_rad_s": 6.7767
+        },
+        "initial": {
+          "n": 100,
+          "passed": 0,
+          "failures": {
+            "markers": 100,
+            "clearance": 0,
+            "docked": 100,
+            "stopped": 2
+          },
+          "median_park_s_success": null,
+          "median_error_cm": 56.0112,
+          "min_clearance_cm": 43.5521803,
+          "mean_peak_speed_m_s": 0.0161,
+          "mean_rms_command_rad_s": 0.6074
+        },
+        "ars97": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 3.95,
+          "median_error_cm": 0.1385,
+          "min_clearance_cm": 12.1335829,
+          "mean_peak_speed_m_s": 0.9149,
+          "mean_rms_command_rad_s": 8.7001
+        },
+        "ars98": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 4.4,
+          "median_error_cm": 0.3353,
+          "min_clearance_cm": 8.9121196,
+          "mean_peak_speed_m_s": 0.8631,
+          "mean_rms_command_rad_s": 8.4583
+        },
+        "ars99": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 3.95,
+          "median_error_cm": 0.1829,
+          "min_clearance_cm": 11.0894831,
+          "mean_peak_speed_m_s": 0.9145,
+          "mean_rms_command_rad_s": 8.7287
+        }
+      },
+      "paired": {
+        "gains": 85,
+        "losses": 0,
+        "difference_pp": 85.0,
+        "interval_pp": [
+          78.0,
+          92.0
+        ],
+        "both_pass": 15,
+        "mean_park_change_s": -1.9233,
+        "mean_clearance_change_cm": 4.3553
+      }
+    },
+    "cross_lane": {
+      "policies": {
+        "stock": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 5.175000000000001,
+          "median_error_cm": 1.3057,
+          "min_clearance_cm": 13.4281244,
+          "mean_peak_speed_m_s": 0.6137,
+          "mean_rms_command_rad_s": 6.624
+        },
+        "initial": {
+          "n": 100,
+          "passed": 0,
+          "failures": {
+            "markers": 100,
+            "clearance": 0,
+            "docked": 100,
+            "stopped": 2
+          },
+          "median_park_s_success": null,
+          "median_error_cm": 180.6226,
+          "min_clearance_cm": 43.6639864,
+          "mean_peak_speed_m_s": 0.016,
+          "mean_rms_command_rad_s": 0.6369
+        },
+        "ars97": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 3.45,
+          "median_error_cm": 0.2199,
+          "min_clearance_cm": 10.3917555,
+          "mean_peak_speed_m_s": 0.9155,
+          "mean_rms_command_rad_s": 8.1243
+        },
+        "ars98": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 4.0,
+          "median_error_cm": 0.3708,
+          "min_clearance_cm": 14.3901703,
+          "mean_peak_speed_m_s": 0.8631,
+          "mean_rms_command_rad_s": 8.0632
+        },
+        "ars99": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 3.5,
+          "median_error_cm": 0.2547,
+          "min_clearance_cm": 10.53945,
+          "mean_peak_speed_m_s": 0.9156,
+          "mean_rms_command_rad_s": 8.1485
+        }
+      },
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "difference_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "both_pass": 100,
+        "mean_park_change_s": -1.707,
+        "mean_clearance_change_cm": -1.5738
+      }
+    },
+    "backwards": {
+      "policies": {
+        "stock": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 5.1,
+          "median_error_cm": 1.284,
+          "min_clearance_cm": 15.0832987,
+          "mean_peak_speed_m_s": 0.6114,
+          "mean_rms_command_rad_s": 6.3022
+        },
+        "initial": {
+          "n": 100,
+          "passed": 0,
+          "failures": {
+            "markers": 100,
+            "clearance": 0,
+            "docked": 100,
+            "stopped": 62
+          },
+          "median_park_s_success": null,
+          "median_error_cm": 178.8773,
+          "min_clearance_cm": 43.7952008,
+          "mean_peak_speed_m_s": 0.0437,
+          "mean_rms_command_rad_s": 3.5805
+        },
+        "ars97": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 3.425,
+          "median_error_cm": 0.2028,
+          "min_clearance_cm": 11.8814771,
+          "mean_peak_speed_m_s": 0.9154,
+          "mean_rms_command_rad_s": 7.9835
+        },
+        "ars98": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 3.4,
+          "median_error_cm": 0.3842,
+          "min_clearance_cm": 9.0594661,
+          "mean_peak_speed_m_s": 0.864,
+          "mean_rms_command_rad_s": 7.0969
+        },
+        "ars99": {
+          "n": 100,
+          "passed": 100,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 3.4,
+          "median_error_cm": 0.1925,
+          "min_clearance_cm": 12.6301497,
+          "mean_peak_speed_m_s": 0.9155,
+          "mean_rms_command_rad_s": 7.9809
+        }
+      },
+      "paired": {
+        "gains": 0,
+        "losses": 0,
+        "difference_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ],
+        "both_pass": 100,
+        "mean_park_change_s": -1.6805,
+        "mean_clearance_change_cm": -2.6117
+      }
+    },
+    "unseen": {
+      "policies": {
+        "stock": {
+          "n": 300,
+          "passed": 215,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 20,
+            "stopped": 85
+          },
+          "median_park_s_success": 5.15,
+          "median_error_cm": 1.3121,
+          "min_clearance_cm": 6.2154996,
+          "mean_peak_speed_m_s": 0.6128,
+          "mean_rms_command_rad_s": 6.5676
+        },
+        "initial": {
+          "n": 300,
+          "passed": 0,
+          "failures": {
+            "markers": 300,
+            "clearance": 0,
+            "docked": 300,
+            "stopped": 66
+          },
+          "median_park_s_success": null,
+          "median_error_cm": 178.3635,
+          "min_clearance_cm": 43.5521803,
+          "mean_peak_speed_m_s": 0.0253,
+          "mean_rms_command_rad_s": 1.6083
+        },
+        "ars97": {
+          "n": 300,
+          "passed": 300,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 3.55,
+          "median_error_cm": 0.185,
+          "min_clearance_cm": 10.3917555,
+          "mean_peak_speed_m_s": 0.9153,
+          "mean_rms_command_rad_s": 8.2693
+        },
+        "ars98": {
+          "n": 300,
+          "passed": 300,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 4.0,
+          "median_error_cm": 0.3716,
+          "min_clearance_cm": 8.9121196,
+          "mean_peak_speed_m_s": 0.8634,
+          "mean_rms_command_rad_s": 7.8728
+        },
+        "ars99": {
+          "n": 300,
+          "passed": 300,
+          "failures": {
+            "markers": 0,
+            "clearance": 0,
+            "docked": 0,
+            "stopped": 0
+          },
+          "median_park_s_success": 3.55,
+          "median_error_cm": 0.2044,
+          "min_clearance_cm": 10.53945,
+          "mean_peak_speed_m_s": 0.9152,
+          "mean_rms_command_rad_s": 8.286
+        }
+      },
+      "paired": {
+        "gains": 85,
+        "losses": 0,
+        "difference_pp": 28.3333,
+        "interval_pp": [
+          26.0,
+          30.6667
+        ],
+        "both_pass": 215,
+        "mean_park_change_s": -1.7098,
+        "mean_clearance_change_cm": 0.0566
+      }
+    }
+  }
+}

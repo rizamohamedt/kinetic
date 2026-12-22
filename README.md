@@ -6,6 +6,7 @@
 <p align="center">
   <a href="https://rizamohamed.com/kinetic/">website</a> ·
   <a href="https://huggingface.co/spaces/rizamohamed/kinetic">studio</a> ·
+  <a href="https://rizamohamed.com/kinetic/#rl">RL replay</a> ·
   <a href="#benchmarks">benchmarks</a> ·
   <a href="https://rizamohamed.com/kinetic/docs/">docs</a> ·
   <a href="https://rizamohamed.com/kinetic/docs/#models">models</a>
@@ -14,6 +15,12 @@
 <p align="center">
   <a href="https://rizamohamed.com/kinetic/"><img src="web/replay.png" width="850" alt="Open the interactive replay of a Panda arm lifting a red mug over a bowl"></a>
 </p>
+
+## Kinetic RL
+
+[Race the rover against two scripted controllers](https://rizamohamed.com/kinetic/#rl) and compare gripper forces across three new tasks. The selected policies passed **300/300 routes** and **300/300 transfers** in simulation. Tuned feedback matched the rover’s success rate. The learned rover parked 0.21 s sooner on average with higher peak speed. The learned gripper used 20.2% less mean pad force than a load-aware rule that also passed all 300 transfers.
+
+[**Run on CPU**](rl/README.md) · [**Hugging Face**](https://huggingface.co/rizamohamed/kinetic-rl) · [**Download ZIP**](https://huggingface.co/rizamohamed/kinetic-rl/resolve/main/kinetic-rl.zip?download=true) · [Rover results](robots_lab/rover_rl/README.md) · [Gripper results](control_lab/grip_rl/README.md)
 
 ## Parallax v2
 
@@ -56,7 +63,7 @@ Use [uv](https://docs.astral.sh/uv/), Python 3.12, Make and a C++17 compiler. Th
 
 </details>
 
-Kinetic runs locally after installation. The controllers use known simulator state. The main predictors use geometry and the supplied camera or robot motion. No policy or neural network was trained for these results.
+Kinetic runs locally after installation. Studio’s scripted controllers use known simulator state. The camera predictors use geometry and supplied camera or robot motion. The separately trained [RL policies](rl/README.md) run from the command line.
 
 ### Recordings
 
@@ -208,7 +215,7 @@ All **29,160 frames** are included in the first row. Of the 360 clips, 211 excee
 | Frozen foreground depth | 0.54615 | 18.733 | 0.54048 | 17.730 |
 | **Parallax** | **0.55335** | **18.871** | **0.54777** | **17.869** |
 
-[Original 11 methods](benchmark/scores/summary.csv) round each clip to four decimals before reducing. [Parallax](benchmark/research/scores/summary.csv) keeps full precision. Both optional depth controls use existing Depth Anything V2 weights on the first image. All five distributed models run without learned weights.
+[Original 11 methods](benchmark/scores/summary.csv) round each clip to four decimals before reducing. [Parallax](benchmark/research/scores/summary.csv) keeps full precision. Both optional depth controls use existing Depth Anything V2 weights on the first image. All five camera predictors run without learned weights.
 
 ### Resolution sensitivity
 
@@ -421,7 +428,7 @@ Use this table to decide which experiments the studio can support before collect
 |---|---|---|
 | Room and furniture generation | Kitchen, lab and warehouse layouts, props, lights and colors | Three procedural environments with a common tabletop |
 | Task generation | Mug, cylinder or block to bowl, bin, tray or pedestal, 12 colors, direction, mass and friction | One pick and place per instruction. Check parser output for unsupported details. |
-| Demonstrations | Seeded batches with per-check validation, successful-only export and failure inspection | Scripted privileged-state controllers. No learned closed-loop policy or hardware deployment. |
+| Demonstrations | Seeded batches with per-check validation, successful-only export and failure inspection | Scripted controllers with simulator state. The separate RL experiments run in simulation only. |
 | Touch | Bilateral contact, per-cell pressure, force history and feedback experiments | Solver-derived normal loads. No physical sensor or shear measurement. |
 | Prediction | Camera-conditioned image models, action-conditioned SO-101 video and replay of full simulator state | Each uses different inputs. No general-purpose text-to-video predictor. |
 | Dataset formats | HDF5 for all robots and LeRobot v3 for Panda | Calibration and full state live in HDF5. The export maps a documented subset. |

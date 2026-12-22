@@ -1,5 +1,7 @@
 # Three robot experiments
 
+For the learned rover controller, see [Kinetic RL](rover_rl/README.md). The experiments below use the original scripted controllers.
+
 Run these commands in the directory containing `robots_lab`. Python 3.12, NumPy 2.5.5, MuJoCo 4.2.0 and h5py 3.16.0 were used for the included results. Image capture needs a working OpenGL context. The physics checks can run without one.
 
 ```sh
