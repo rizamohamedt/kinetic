@@ -53,3 +53,28 @@ class TestFold(unittest.TestCase):
                     rms, float(p.stderr.split()[0]) * 1000, delta=0.9
                 )
                 self.assertEqual(rms < 45, ratio == ".98")
+
+    def test_midpoint_correction(self):
+        with tempfile.TemporaryDirectory() as d:
+            exe = Path(d) / "fold"
+            subprocess.run(
+                ["c++", "-std=c++17", "-O3", str(ROOT / "fold.cpp"), "-o", exe],
+                check=True,
+            )
+
+            def replay(travel, feedback):
+                result = subprocess.run(
+                    [exe, travel, ".13", ".00015", ".325", "1", feedback],
+                    capture_output=True,
+                    check=True,
+                )
+                return np.fromstring(result.stdout.decode(), sep=" ").reshape(
+                    61, 28, 40, 3
+                )
+
+            short = replay(".76", "0")
+            fixed = replay(".76", "1")
+            np.testing.assert_equal(short[:19], fixed[:19])
+            self.assertLess(short[36, 0, 0, 1], 260)
+            self.assertGreater(fixed[36, 0, 0, 1], 310)
+            np.testing.assert_equal(replay(".97", "0"), replay(".97", "1"))

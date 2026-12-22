@@ -29,3 +29,13 @@ python -m unittest cloth_lab.test_fold
 ```
 
 Each trajectory text file contains 61 snapshots of XYZ in millimeters, row-major with the near hem first. The CSV includes every trial and diagnostic. Small differences can arise across compilers.
+
+## Midpoint correction
+
+What happens when the grips start out on a path that stops short? At 0.9 seconds, the controller measures the two attached corners. The motion profile is halfway through its travel, so twice the mean displacement estimates the planned endpoint. If the predicted gap exceeds 45 mm, a smooth adjustment moves the endpoint to 98% of the sheet length. The controller uses no future mesh positions.
+
+On [32 further combinations](recovery.csv), the original motion passed 16 times. Enabling correction rescued all 16 misses and preserved the 16 passes. Median hem error fell from **42.23 to 6.49 mm**. The largest observed edge extension fell from 43.4% to 18.2%.
+
+Run `python cloth_lab/recovery.py` from the repository root to regenerate the 64 trials. Each pair shares travel (76%, 83%, 90% or 97%), lift (130 or 145 mm), bend compliance (0.00015 or 0.0004) and friction (0.325 or 0.625). The same pass criteria apply. These settings differ from the first grid. Both studies use the same sheet and solver.
+
+The attachments follow the commanded path exactly. This makes the endpoint predictable from the plan alone. The exercise tests correction of an underspecified reach with a known motion profile. It does not establish recovery from grip slip, sensor noise or a dropped corner.

@@ -80,7 +80,7 @@ struct Cloth {
       head[cell] = i + 1;
     }
   }
-  void advance(int tick, double travel, double lift) {
+  void advance(int tick, double travel, double lift, double correction) {
     old = p;
     w.fill(1);
     for (int i = 0; i < N; i++) {
@@ -94,7 +94,8 @@ struct Cloth {
         double t = min(1., tick / (1.8 * hz));
         t = t * t * (3 - 2 * t);
         w[i] = 0;
-        p[i] = {step * i, lengthY * travel * t,
+        double u = max(0., 2 * t - 1);
+        p[i] = {step * i, lengthY * travel * t + correction * u * u * (3 - 2 * u),
                 diam * .5 + lift * sin(3.141592653589793 * t) + diam * t};
       }
     }
@@ -135,7 +136,7 @@ struct Cloth {
   }
 };
 int main(int argc, char **argv) {
-  if (argc != 6)
+  if (argc != 6 && argc != 7)
     return 2;
   double travel = stod(argv[1]), lift = stod(argv[2]), bend = stod(argv[3]),
          friction = stod(argv[4]);
@@ -146,9 +147,16 @@ int main(int argc, char **argv) {
   bool log = stoi(argv[5]);
   if (log)
     sheet.snapshot();
-  double peak = 0;
+  double peak = 0, correction = 0;
+  bool feedback = argc == 7 && stoi(argv[6]) == 1;
   for (int t = 1; t <= 3 * hz; t++) {
-    sheet.advance(t, travel, lift);
+    sheet.advance(t, travel, lift, correction);
+    // At half phase, extrapolate the endpoint from both attached corners.
+    if (feedback && t == 9 * hz / 10) {
+      double projected = sheet.p[0].y + sheet.p[W - 1].y;
+      if (abs(lengthY - projected) > .045)
+        correction = .98 * lengthY - projected;
+    }
     for (auto e : sheet.edges)
       if (e.rest < step * 1.01)
         peak = max(peak, (sheet.p[e.i] - sheet.p[e.j]).norm() / e.rest - 1);
